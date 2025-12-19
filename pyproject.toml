@@ -1,0 +1,192 @@
+[project]
+name = "src"
+version = "0.0.0"
+description = ""
+authors = [{name = "Francis Pelletier", email = "francis.pelletier@mila.quebec"}]
+requires-python = ">=3.12,<3.13"
+license = "MIT"
+readme = "README.md"
+dependencies = [
+    "mkdocs>=1.6.1",
+    "mkdocs-autorefs>=1.4.3",
+    "mkdocs-awesome-pages-plugin>=2.10.1",
+    "mkdocs-literate-nav>=0.6.2",
+    "mkdocs-material>=9.7.1",
+    "mkdocs-section-index>=0.3.10",
+]
+
+[dependency-groups]
+dev = [
+    "bump-my-version>=1.2.5",
+]
+
+[project.optional-dependencies]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+#
+# Scripts
+#
+[project.scripts]
+
+#
+# Tools
+#
+
+[tool.bumpversion]
+current_version = "0.0.0"
+commit = true
+message = "Version {new_version} released."
+tag = true
+tag_name = "{new_version}"
+parse = '(?P<major>\d+)\.(?P<minor>\d+)\.(?P<patch>\d+) (?P<releaseTime>.*)?'
+serialize = [
+    "{major}.{minor}.{patch}"
+]
+
+[[tool.bumpversion.files]]
+filename = "CHANGES.md"
+search = '''
+## [Unreleased](https://github.com/RolnickLab/best-practices-documentation/tree/main) (latest)
+
+______________________________________________________________________
+'''
+replace = '''
+## [Unreleased](https://github.com/RolnickLab/best-practices-documentation/tree/main) (latest)
+
+______________________________________________________________________
+
+<!-- (New changes here in list form) -->
+
+## [{new_version}](REPOSITORY_URL/tree/{new_version}) ({utcnow:%Y-%m-%d})
+
+______________________________________________________________________
+'''
+
+[[tool.bumpversion.files]]
+filename = "pyproject.toml"
+search = 'version = "{current_version}"'
+replace = 'version = "{new_version}"'
+
+[[tool.bumpversion.files]]
+filename = "Makefile.variables"
+search = "APP_VERSION := {current_version}"
+replace = "APP_VERSION := {new_version}"
+
+[tool.autoflake]
+remove-all-unused-imports = true
+in-place = true
+ignore-init-module-imports = true
+remove-unused-variables = true
+recursive = true
+
+[tool.autopep8]
+max_line_length = 120
+in-place = true
+aggressive = 2
+ignore = ["W503", "E203", "E501"]
+recursive = true
+
+[tool.flake8]
+max-line-length = 120
+ignore = ["E203", "E266", "E501", "W503"]
+docstring-convention = "numpy"
+max-complexity = 20
+per-file-ignores = []
+exclude = [
+    ".git",
+    "migrations",
+    "__pycache__"
+]
+
+[tool.pylint]
+disable = "C0114,C0115,C0116,R0903,R1710,W1203"
+max-line-length = 120
+max-locals = 20
+max-args = 16
+max-positional-arguments = 16
+max-attributes = 20
+
+[tool.black]
+line-length = 120
+target-version = ["py312"]
+
+[tool.isort]
+profile = "black"
+
+[tool.flynt]
+line-length = 120
+transform-concats = true
+verbose = true
+
+[tool.docformatter]
+style = "numpy"
+pre-summary-newline = true
+wrap-descriptions = 120
+wrap-summaries = 120
+blank = false
+exclude = []
+recursive = true
+
+[tool.ruff]
+line-length = 120
+
+target-version = "py311"
+
+exclude = [
+  ".git",
+  "migrations",
+  "__pycache__",
+]
+
+[tool.ruff.lint]
+select = [
+    "A",   # Flake8 Built ins
+    "E",   # Error (Flake8)
+    "F",   # Pyflakes (Flake8)
+    "W",   # Warning (Flake8)
+    "I",   # isort (import sorting)
+    "N",   # Naming conventions (Pylint, etc.)
+    "C90", # mccabe complexity (replaces flake8 --max-complexity and mccabe)
+    "B",   # Bugbear (common linting issues)
+    "UP",  # pyupgrade (suggests modern Python syntax)
+    "PLR", # Pylint refactor
+    "PLE", # Pylint error (specific Pylint error rules)
+    "PLW", # Pylint warning (specific Pylint warning rules)
+    "PLC", # Pylint convention (specific Pylint convention rules)
+    "R",   # Refactor (Pylint refactoring suggestions)
+    "TID", # TO DO comments
+    "FAST",# FastAPI
+    "C4",  # List and dict comprehensions
+    "DJ",  # Django
+    "PIE", # Returns and unnecessary returns
+    "Q",   # Double quotes
+    "RET", # Fix return statements
+    "PTH", # Enforce pathlib
+    "ARG", # Unused argument
+    "FLY", # Flynt
+    "NPY", # Numpy specific
+    "PD",  # Pandas specific
+    "RUF", # Ruff specific
+]
+
+ignore = [
+  "E203",  # whitespace before ':', Black already handles this
+  "E266",  # too many leading '#' for comments
+  "E501",  # line too long (we enforce via line-length instead)
+  "RET504",
+  "RUF013",
+  "PTH123"
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google" # Corresponds to flake8's docstring-convention and docformatter style.
+
+[tool.ruff.lint.pylint]
+max-args = 16
+
+[tool.ruff.lint.mccabe]
+# cyclomatic complexity
+max-complexity = 18

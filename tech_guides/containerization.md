@@ -1,5 +1,0 @@
-# Containerization
-
-## Singularity - Apptainer
-
-## Docker

@@ -1,0 +1,13 @@
+{
+  "ignorePatterns": [
+    {
+      "pattern": "http://localhost"
+    },
+    {
+      "pattern": "https://github.com/RolnickLab/best-practices-documentation"
+    },
+    {
+      "pattern": "https://github.com/RolnickLab/lab-advanced-template"
+    }
+  ]
+}
