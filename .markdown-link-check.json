@@ -8,6 +8,27 @@
     },
     {
       "pattern": "https://github.com/RolnickLab/lab-advanced-template"
+    },
+    {
+      "pattern": "https://github.com/RolnickLab/lab-basic-template"
+    },
+    {
+      "pattern": "https://github.com/RolnickLab/overriding-functions-and-classes"
+    },
+    {
+      "pattern": "https://github.com/RolnickLab/relative-imports-exploration"
+    },
+    {
+      "pattern": "https://github.com/RolnickLab/lab-template-documentation"
+    },
+    {
+      "pattern": "https://github.com/orgs/RolnickLab/projects/"
+    },
+    {
+      "pattern": "mailto*"
+    },
+    {
+      "pattern": "https://info.figshare.com"
     }
   ]
 }
