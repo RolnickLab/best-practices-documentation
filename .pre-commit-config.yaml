@@ -1,4 +1,4 @@
-exclude: ^docs/|/migrations/|Makefile*
+exclude: /migrations/|Makefile*
 default_stages: [pre-commit]
 
 repos:
@@ -69,6 +69,7 @@ repos:
     - mdformat-gfm
     - mdformat-gfm-alerts
     - mdformat-mkdocs
+    exclude: docs/SUMMARY.md
 
 
 # sets up .pre-commit-ci.yaml to ensure pre-commit dependencies stay up to date
