@@ -1,3 +1,5 @@
+# Managing Paths and Other File and Folder Wizardry
+
 ## Managing Paths
 
 [Pathlib](https://docs.python.org/3/library/pathlib.html) is strongly recommended for everything that is path manipulation, getting filenames, extensions, parent folder, etc.
@@ -60,9 +62,9 @@ This is where [symbolic links](https://en.wikipedia.org/wiki/Symbolic_link), of 
 
 Let's examine a potential scenario:
 
-* I have a dataset in a folder on my scratch partition, like so : `$SCRATCH/my_dataset`
-* I have my repository cloned here on the cluster : `$HOME/projects/my_repository`
-  * I have a `data/` folder in my repository : `$HOME/projects/my_repository/data`
+- I have a dataset in a folder on my scratch partition, like so : `$SCRATCH/my_dataset`
+- I have my repository cloned here on the cluster : `$HOME/projects/my_repository`
+    - I have a `data/` folder in my repository : `$HOME/projects/my_repository/data`
 
 To solve my data access problem, I can create a symlink between my dataset folder and my repository:
 
@@ -71,7 +73,7 @@ ln -s $SCRATCH/my_dataset $HOME/projects/my_repository/data
 ```
 
 I will now have a new folder in my repository that links to my dataset on scratch `$HOME/projects/my_repository/data/my_dataset`:
- 
+
 ```bash
 $ ls $HOME/projects/my_repository/data
 
@@ -90,9 +92,10 @@ dataset_path = DATA_DIR / dataset_name
 
 # Do something with dataset_path
 ```
+
 The same could also be done for individual files.
 
-Yes, individual team members will need to create their own symlinks to start working, but it is only necessary once per environment and extremely easy to document. 
+Yes, individual team members will need to create their own symlinks to start working, but it is only necessary once per environment and extremely easy to document.
 
 One single shell command line during a project's onboarding is a small price to pay for a code base that will just work everywhere, for everyone in a project 😄 !
 
