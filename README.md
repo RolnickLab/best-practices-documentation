@@ -4,6 +4,8 @@ Documentation for software and ML engineering best practices
 
 You can access the published Github Pages here: [](<>)
 
+For additions, modifications or mistake correction, [please open an issue here](https://github.com/RolnickLab/best-practices-documentation/issues), or implement it yourself by [opening a pull requests](https://github.com/RolnickLab/best-practices-documentation/pulls)
+
 ## Wiki
 
 Most of the sensitive information is contained in this [repository's Wiki here!](https://github.com/RolnickLab/best-practices-documentation/wiki)

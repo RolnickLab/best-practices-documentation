@@ -5,8 +5,7 @@
 The contents are continuously update, as new tools and methods are developed and used by
 lab members.
 
-This being said, if you notice problems or sections not up to date,
-please reach out.
+For additions, modifications or mistake correction, [please open an issue here](https://github.com/RolnickLab/best-practices-documentation/issues), or implement it yourself by [opening a pull requests](https://github.com/RolnickLab/best-practices-documentation/pulls) **(Requires being a member of the [RolnickLab Organization](https://github.com/RolnickLab))**
 
 ## Welcome to the lab's documentation GitHub Pages!
 

@@ -7,6 +7,12 @@
       "pattern": "tps://github.com/RolnickLab/best-practices-documentation/tree"
     },
     {
+      "pattern": "tps://github.com/RolnickLab/best-practices-documentation/issues"
+    },
+    {
+      "pattern": "tps://github.com/RolnickLab/best-practices-documentation/pulls"
+    },
+    {
       "pattern": "https://github.com/RolnickLab/best-practices-documentation/wiki"
     },
     {
