@@ -1,0 +1,32 @@
+# Pystac Documentation
+
+## Documentation:
+
+- [Main Site](https://stacspec.org/en)
+- [STAC Item spec](https://github.com/radiantearth/stac-spec/blob/master/item-spec/README.md)
+- [Collection spec](https://github.com/radiantearth/stac-spec/blob/master/collection-spec/README.md)
+- [Catalog spec](https://github.com/radiantearth/stac-spec/blob/master/catalog-spec/README.md)
+- [STAC catalog/collections examples](https://github.com/stac-utils/stac-examples)
+- [Planetary Computer examples](https://github.com/microsoft/PlanetaryComputerExamples)
+
+## Tutorials
+
+- [Pystac basics](https://stacspec.org/en/tutorials/1-read-stac-python/)
+- [Creating a STAC Catalog using Python](https://stacspec.org/en/tutorials/2-create-stac-catalog-python/)
+- [STAC with EO extension](https://stacspec.org/en/tutorials/3-create-stac-item-with-extension/)
+- [USGS Basic tutorial](https://stac.astrogeology.usgs.gov/docs/tutorials/basicpython/)
+
+## Tools
+
+- [PySTAC](https://pystac.readthedocs.io/en/stable/) - Main tool that does pretty much anything, including creation and validation
+    - [Quickstart](https://pystac.readthedocs.io/en/stable/quickstart.html)
+- [STAC Tools](https://stactools-packages.github.io/)
+    - [STAC-Validator](https://github.com/stac-utils/stac-validator) - Other tool for stac validation
+- [STAC Extensions](https://stac-extensions.github.io/)
+    - [Label extension example](https://github.com/stac-extensions/label)
+- [Leafmap](https://leafmap.org/) - For small sample visualization
+    - [COG STAC](https://leafmap.org/notebooks/03_cog_stac/)
+    - [STAC Search](https://leafmap.org/notebooks/64_stac_search/)
+    - [Custom STAC](https://leafmap.org/notebooks/73_custom_stac/)
+- [QGIS STAC Browser](https://stacspec.org/en/tutorials/2-intro-to-stac-api-browser-qgis-plugin/)
+    - (Requires [QGIS](https://www.qgis.org/))
