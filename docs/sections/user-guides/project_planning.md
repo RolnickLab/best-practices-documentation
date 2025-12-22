@@ -8,7 +8,7 @@ It just so happens that we have a GitHub Project template to help you!
 
 You can [find it here](https://github.com/orgs/RolnickLab/projects/17/views/1), or on the RolnickLab org in GitHub
 
-<img width="1083" height="363" alt="image" src="../../img/projects_homepage.png" />
+![image](../../img/projects_homepage.png)
 
 ## What is the template about?
 
@@ -27,11 +27,11 @@ You can [find it here](https://github.com/orgs/RolnickLab/projects/17/views/1), 
 
 - Click on the project template
 
-    <img width="1083" height="363" alt="image" src="../../img/projects_homepage_click.png" />
+    ![image](../../img/projects_homepage_click.png)
 
 - Click the _**Use this template**_ button
 
-    <img width="1256" height="236" alt="image" src="../../img/projects_use_template.png" />
+    ![image](../../img/projects_use_template.png)
 
 ## How to use it
 

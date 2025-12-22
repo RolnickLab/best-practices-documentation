@@ -15,7 +15,7 @@ The Mila cluster is hosted in the province of Quebec. It is mainly aimed for reg
 - [Official description of the Mila cluster](https://docs.mila.quebec/Information_roles_and_resources.html)
 - [How to use the Mila cluster](https://docs.mila.quebec/Userguide_quick_start.html)
 
-<img width="671" height="372" alt="mila_cluster" src="../../img/mila_cluster_pros_and_cons.png" />
+![image](../../img/mila_cluster_pros_and_cons.png){width="671" height="372"}
 
 ## DRAC Clusters
 
@@ -36,4 +36,4 @@ Scheduling is based on the PI account (ex. Yoshua's or David's) instead of indiv
 - [About storage and file management](https://docs.alliancecan.ca/wiki/Storage_and_file_management)
 - [Using Python on DRAC](https://docs.alliancecan.ca/wiki/Python)
 
-<img width="521" height="1391" alt="drac_cluster_vertical" src="../../img/drac_clusters_pros_and_cons.png" />
+![image](../../img/drac_clusters_pros_and_cons.png){width="521" height="1391"}

@@ -702,6 +702,7 @@ dependencies = [
     { name = "mkdocs-material" },
     { name = "mkdocs-section-index" },
     { name = "pre-commit" },
+    { name = "pymdown-extensions" },
 ]
 
 [package.dev-dependencies]
@@ -718,6 +719,7 @@ requires-dist = [
     { name = "mkdocs-material", specifier = ">=9.7.1" },
     { name = "mkdocs-section-index", specifier = ">=0.3.10" },
     { name = "pre-commit", specifier = ">=4.5.1" },
+    { name = "pymdown-extensions", specifier = ">=10.19.1" },
 ]
 
 [package.metadata.requires-dev]
