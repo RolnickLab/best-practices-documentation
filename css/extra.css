@@ -1,0 +1,10 @@
+.video {
+  aspect-ratio: 16/9;
+  border: none;
+  width: 100%;
+  /*max-width: 900px;*/
+}
+/*.wy-nav-content {*/
+/*  max-width: none;*/
+/*  width: 100%;*/
+/*}*/
