@@ -1,7 +1,5 @@
 # Hosting Datasets for Publications
 
-*If you spot mistakes, wrong or out of date information, or if you’d like to contribute other hosting providers, please contact [Francis Pelletier](mailto:francis.pelletier@mila.quebec), comment and edit the documentation directly.*
-
 ## Is this documentation for me?
 
 - Will you be publishing your work at some point?
@@ -75,7 +73,7 @@ It can also be great for [model development, versioning](https://huggingface.co/
 - [Command Line Interface tool (CLI)](https://huggingface.co/docs/huggingface_hub/en/guides/cli)
 - [API documentation to upload data](https://huggingface.co/docs/huggingface_hub/en/guides/upload) (if need be or CLI doesn’t work for your use case)
 
-To know more about how to create datasets and fully profit from HuggingFace's features, [see this page](https://github.com/RolnickLab/best-practices-documentation/wiki/HuggingFace).
+To know more about how to create datasets and fully profit from HuggingFace's features, [see this page](hugging_face.md).
 
 #### Size of dataset
 

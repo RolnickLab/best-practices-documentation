@@ -24,7 +24,7 @@ The DRAC clusters are spread throughout Canada, and managed by different entitie
 Scheduling is based on the PI account (ex. Yoshua's or David's) instead of individual user. Partitions on DRAC are time based; see [DRAC's scheduling policies](https://docs.alliancecan.ca/wiki/Job_scheduling_policies)
 
 - [Getting started on the DRAC clusters](https://docs.alliancecan.ca/wiki/Getting_started)
-- [Getting access to DRAC](https://github.com/RolnickLab/best-practices-documentation/wiki/DRAC-%E2%80%90-Compute-Canada)
+- [Getting access to DRAC](setting_up_drac_account.md)
 - [Running jobs on DRAC](https://docs.alliancecan.ca/wiki/Running_jobs)
 - The different clusters:
     - [Rorqual](https://docs.alliancecan.ca/wiki/Rorqual/en)

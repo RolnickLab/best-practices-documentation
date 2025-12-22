@@ -6,7 +6,7 @@ The contents are continuously update, as new tools and methods are developed and
 lab members.
 
 This being said, if you notice problems or sections not up to date,
-please reach out to [Francis Pelletier](mailtofrancis.pelletier@mila.quebec).
+please reach out.
 
 ## Welcome to the lab's documentation GitHub Pages!
 
@@ -14,11 +14,11 @@ please reach out to [Francis Pelletier](mailtofrancis.pelletier@mila.quebec).
 
 - [Starting a new repository - Guide to the Lab Templates](https://github.com/RolnickLab/lab-template-documentation/blob/main/README.md)
 - [Mila Cluster Quick Start](https://docs.mila.quebec/Userguide_quick_start.html)
-- [Dataset Hosting for Publications](https://github.com/RolnickLab/best-practices-documentation/wiki/Dataset-Hosting-for-Publications)
-- [DRAC ‐ Compute Canada : Set up your DRAC account](https://github.com/RolnickLab/best-practices-documentation/wiki/DRAC-%E2%80%90-Compute-Canada)
-- [Which compute cluster should you use?](https://github.com/RolnickLab/best-practices-documentation/wiki/Which-compute-cluster-should-you-use%3F)
-- [How to write a good README](https://github.com/RolnickLab/best-practices-documentation/wiki/How-to-write-a-README-%E2%80%90-Lab-Edition)
-- [General Python Resources](https://github.com/RolnickLab/best-practices-documentation/wiki/General-Good-Advice-and-Resources-for-Programming)
+- [Dataset Hosting for Publications](sections/documentation/hosting_datasets_for_publications.md)
+- [DRAC ‐ Compute Canada : Set up your DRAC account](sections/documentation/setting_up_drac_account.md)
+- [Which compute cluster should you use?](sections/documentation/which_cluster_should_i_use.md)
+- [How to write a good README](sections/user-guides/how_to_write_a_good_readme.md)
+- [General Python Resources](sections/documentation/python_programming_resources.md)
 
 ### Slack Channels You Should Join!
 

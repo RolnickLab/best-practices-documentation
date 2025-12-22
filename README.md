@@ -2,7 +2,7 @@
 
 Documentation for software and ML engineering best practices
 
-In this repository, you will find the following.
+You can access the published Github Pages here: [](<>)
 
 ## Wiki
 
@@ -66,12 +66,6 @@ make install
 # Works for uv, poetry, and conda configurations
 eval $(make uv-activate)
 ```
-
-## 📖 Project Usage
-
-\<INSERT_YOUR_INSTRUCTIONS_HERE>
-
-(e.g., How to run your main scripts, what the package does, basic examples)
 
 ## 🌐 Environment & Portability Note
 

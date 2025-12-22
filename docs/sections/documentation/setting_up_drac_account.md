@@ -1,7 +1,5 @@
 # Setting up your DRAC account
 
-*If you spot mistakes, wrong or out of date information, or if you’d like to contribute other hosting providers, please contact [Francis Pelletier](mailto:francis.pelletier@mila.quebec), comment and edit the documentation directly.*
-
 You can follow the same instructions that are here, modified accordingly (to your position) : [https://docs.mila.quebec/Extra_compute.html#digital-research-alliance-of-canada-clusters](https://docs.mila.quebec/Extra_compute.html#digital-research-alliance-of-canada-clusters)
 
 **Be sure to create your account with your MILA email account.**
