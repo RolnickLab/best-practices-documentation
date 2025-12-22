@@ -1154,19 +1154,19 @@ the possibilities. Most products/services have an <a href="https://cloud.google.
 <p>If on the cluster, make sure to use the <em>Linux</em> approach, and download the utils via curl and choose the Linux 64-bit(x86_64) package:</p>
 <p><img alt="image" src="../../../img/gc_install_cli.png" /></p>
 <p>Then you can follow the directions while going through these commands:</p>
-<pre><code class="language-shell">curl -O https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-cli-linux-x86_64.tar.gz
-</code></pre>
-<pre><code class="language-shell">tar -xf google-cloud-cli-linux-x86_64.tar.gz
-</code></pre>
-<pre><code class="language-shell">./google-cloud-sdk/install.sh
-</code></pre>
+<div class="language-shell highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>curl<span class="w"> </span>-O<span class="w"> </span>https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-cli-linux-x86_64.tar.gz
+</span></code></pre></div>
+<div class="language-shell highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>tar<span class="w"> </span>-xf<span class="w"> </span>google-cloud-cli-linux-x86_64.tar.gz
+</span></code></pre></div>
+<div class="language-shell highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>./google-cloud-sdk/install.sh
+</span></code></pre></div>
 <p><strong>This last command will connect you to your GCP account and create the credentials i your Cluster user's account.</strong></p>
-<pre><code class="language-shell">./google-cloud-sdk/bin/gcloud init
-</code></pre>
+<div class="language-shell highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>./google-cloud-sdk/bin/gcloud<span class="w"> </span>init
+</span></code></pre></div>
 <h3 id="installing-python-tools">Installing python tools<a class="headerlink" href="#installing-python-tools" title="Permanent link">#</a></h3>
 <p>First, create or activate a virtual environment. Then, install the appropriate library:</p>
-<pre><code class="language-shell">pip install google-cloud-storage
-</code></pre>
+<div class="language-shell highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>pip<span class="w"> </span>install<span class="w"> </span>google-cloud-storage
+</span></code></pre></div>
 <p>You will still need to configure authentification if going through python, and the easiest way is through the Google CLI tools above.</p>
 <h2 id="how-to-interact-with-google-storage-buckets">How to interact with Google storage buckets<a class="headerlink" href="#how-to-interact-with-google-storage-buckets" title="Permanent link">#</a></h2>
 <p>For the following, we'll be using a <a href="https://cloud.google.com/storage/docs/public-datasets/landsat">Google's public landsat data</a></p>
@@ -1174,22 +1174,22 @@ the possibilities. Most products/services have an <a href="https://cloud.google.
 <p>Using the browser console, it can be viewed here : <a href="https://console.cloud.google.com/storage/browser/gcp-public-data-landsat">https://console.cloud.google.com/storage/browser/gcp-public-data-landsat</a></p>
 <h3 id="gsutils-and-gcloud">gsutils and gcloud<a class="headerlink" href="#gsutils-and-gcloud" title="Permanent link">#</a></h3>
 <p>You can view and navigate the contents of the bucket like this:</p>
-<pre><code class="language-shell">gsutil ls gs://gcp-public-data-landsat/
-</code></pre>
+<div class="language-shell highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>gsutil<span class="w"> </span>ls<span class="w"> </span>gs://gcp-public-data-landsat/
+</span></code></pre></div>
 <p>We can also view a specific landsat scene:</p>
-<pre><code class="language-shell">gsutil ls gs://gcp-public-data-landsat/LC08/01/038/001/LC08_L1TP_038001_20210919_20210925_01_T1/
-</code></pre>
+<div class="language-shell highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>gsutil<span class="w"> </span>ls<span class="w"> </span>gs://gcp-public-data-landsat/LC08/01/038/001/LC08_L1TP_038001_20210919_20210925_01_T1/
+</span></code></pre></div>
 <h4 id="downloading">Downloading<a class="headerlink" href="#downloading" title="Permanent link">#</a></h4>
 <p>We can download with the following commands:</p>
 <p>With <code>gsutil</code></p>
-<pre><code class="language-shell">gsutil cp gs://gcp-public-data-landsat/LC08/01/038/001/LC08_L1TP_038001_20210919_20210925_01_T1/LC08_L1TP_038001_20210919_20210925_01_T1_B1.TIF .
-</code></pre>
+<div class="language-shell highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>gsutil<span class="w"> </span>cp<span class="w"> </span>gs://gcp-public-data-landsat/LC08/01/038/001/LC08_L1TP_038001_20210919_20210925_01_T1/LC08_L1TP_038001_20210919_20210925_01_T1_B1.TIF<span class="w"> </span>.
+</span></code></pre></div>
 <p>or with <code>gcloud</code></p>
-<pre><code class="language-shell">gcloud storage cp gs://gcp-public-data-landsat/LC08/01/038/001/LC08_L1TP_038001_20210919_20210925_01_T1/LC08_L1TP_038001_20210919_20210925_01_T1_B1.TIF .
-</code></pre>
+<div class="language-shell highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>gcloud<span class="w"> </span>storage<span class="w"> </span>cp<span class="w"> </span>gs://gcp-public-data-landsat/LC08/01/038/001/LC08_L1TP_038001_20210919_20210925_01_T1/LC08_L1TP_038001_20210919_20210925_01_T1_B1.TIF<span class="w"> </span>.
+</span></code></pre></div>
 <p>We can also download a whole directory:</p>
-<pre><code class="language-shell">gsutil cp -r gs://gcp-public-data-landsat/LC08/01/038/001/LC08_L1TP_038001_20210919_20210925_01_T1/ .
-</code></pre>
+<div class="language-shell highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>gsutil<span class="w"> </span>cp<span class="w"> </span>-r<span class="w"> </span>gs://gcp-public-data-landsat/LC08/01/038/001/LC08_L1TP_038001_20210919_20210925_01_T1/<span class="w"> </span>.
+</span></code></pre></div>
 <p>See the official documentation for other ways to access storage:</p>
 <ul>
 <li><a href="https://cloud.google.com/storage/docs/listing-objects#command-line">Listing content</a></li>
@@ -1199,8 +1199,8 @@ the possibilities. Most products/services have an <a href="https://cloud.google.
 <p>You first need to setup billing in your account : <a href="https://cloud.google.com/billing/docs/how-to/manage-billing-account">https://cloud.google.com/billing/docs/how-to/manage-billing-account</a>.</p>
 <p>After this, all you need to do is to specify the billing project.</p>
 <p>For example, if my project is name <code>base-project</code>, then I would do the above commands with the <code>-u</code> flag:</p>
-<pre><code class="language-shell">gsutil -u base-project ls gs://gcp-public-data-landsat/LC08/01/038/001/LC08_L1TP_038001_20210919_20210925_01_T1/
-</code></pre>
+<div class="language-shell highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>gsutil<span class="w"> </span>-u<span class="w"> </span>base-project<span class="w"> </span>ls<span class="w"> </span>gs://gcp-public-data-landsat/LC08/01/038/001/LC08_L1TP_038001_20210919_20210925_01_T1/
+</span></code></pre></div>
 <p>For more information about the <em>Requester Pays</em> function, see the following :
 <a href="https://cloud.google.com/storage/docs/requester-pays">https://cloud.google.com/storage/docs/requester-pays</a></p>
 

@@ -973,49 +973,49 @@ management strategies.</p>
 </ul>
 <h2 id="sync-from-cache-approach">Sync from cache approach<a class="headerlink" href="#sync-from-cache-approach" title="Permanent link">#</a></h2>
 <p>I used the following test script to try the <code>uv sync --offline</code> approach:</p>
-<pre><code class="language-bash">#!/bin/bash
-#SBATCH --account=ctb-drolnick
-#SBATCH --ntasks=1
-#SBATCH --gres=gpu:1
-#SBATCH --mem-per-cpu=8G
-#SBATCH --cpus-per-task=1
-#SBATCH --time=0-01:15
-#SBATCH --tmp=5G
-#SBATCH --output=sync-env-%j.txt
-
-module load python/3.11.5
-
-echo &quot;&quot;
-echo &quot;### Step 1 : Create venv in SLURM_TMPDIR&quot;
-
-virtualenv $SLURM_TMPDIR/.venv
-
-echo &quot;&quot;
-echo &quot;### Step 2 : Activating SLURM_TMPDIR&quot;
-
-source $SLURM_TMPDIR/.venv/bin/activate
-which python3
-
-echo &quot;&quot;
-echo &quot;### Step 3 : Proceeding to installation&quot;
-
-#
-# Change line below to reflect your own setup
-#
-cd ~/git-repositories/test-uv &amp;&amp; UV_PROJECT_ENVIRONMENT=$SLURM_TMPDIR/.venv uv sync --no-progress --link-mode=copy --offline
-
-echo &quot;&quot;
-echo &quot;### Step 4 : Testing installation&quot;
-
-which python3
-python3 --version
-python3 -c &quot;import torch; print(torch.cuda.is_available()); t = torch.rand(10, 10).cuda(); print(t.device)&quot;
-
-echo &quot;&quot;
-echo &quot;### Step 5 : Forceful script exit&quot;
-
-exit 0
-</code></pre>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="ch">#!/bin/bash</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="c1">#SBATCH --account=ctb-drolnick</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="c1">#SBATCH --ntasks=1</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1">#SBATCH --gres=gpu:1</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="c1">#SBATCH --mem-per-cpu=8G</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="c1">#SBATCH --cpus-per-task=1</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="c1">#SBATCH --time=0-01:15</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="c1">#SBATCH --tmp=5G</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="c1">#SBATCH --output=sync-env-%j.txt</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>module<span class="w"> </span>load<span class="w"> </span>python/3.11.5
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;&quot;</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;### Step 1 : Create venv in SLURM_TMPDIR&quot;</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>virtualenv<span class="w"> </span><span class="nv">$SLURM_TMPDIR</span>/.venv
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;&quot;</span>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;### Step 2 : Activating SLURM_TMPDIR&quot;</span>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="nb">source</span><span class="w"> </span><span class="nv">$SLURM_TMPDIR</span>/.venv/bin/activate
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>which<span class="w"> </span>python3
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;&quot;</span>
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;### Step 3 : Proceeding to installation&quot;</span>
+</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>
+</span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="c1">#</span>
+</span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a><span class="c1"># Change line below to reflect your own setup</span>
+</span><span id="__span-0-29"><a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a><span class="c1">#</span>
+</span><span id="__span-0-30"><a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a><span class="nb">cd</span><span class="w"> </span>~/git-repositories/test-uv<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nv">UV_PROJECT_ENVIRONMENT</span><span class="o">=</span><span class="nv">$SLURM_TMPDIR</span>/.venv<span class="w"> </span>uv<span class="w"> </span>sync<span class="w"> </span>--no-progress<span class="w"> </span>--link-mode<span class="o">=</span>copy<span class="w"> </span>--offline
+</span><span id="__span-0-31"><a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>
+</span><span id="__span-0-32"><a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;&quot;</span>
+</span><span id="__span-0-33"><a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;### Step 4 : Testing installation&quot;</span>
+</span><span id="__span-0-34"><a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>
+</span><span id="__span-0-35"><a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>which<span class="w"> </span>python3
+</span><span id="__span-0-36"><a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>python3<span class="w"> </span>--version
+</span><span id="__span-0-37"><a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a>python3<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;import torch; print(torch.cuda.is_available()); t = torch.rand(10, 10).cuda(); print(t.device)&quot;</span>
+</span><span id="__span-0-38"><a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a>
+</span><span id="__span-0-39"><a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;&quot;</span>
+</span><span id="__span-0-40"><a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;### Step 5 : Forceful script exit&quot;</span>
+</span><span id="__span-0-41"><a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a>
+</span><span id="__span-0-42"><a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a><span class="nb">exit</span><span class="w"> </span><span class="m">0</span>
+</span></code></pre></div>
 <p><code>UV_PROJECT_ENVIRONMENT</code> is key here, as outlined in this PR : <a href="https://github.com/astral-sh/uv/pull/6834">https://github.com/astral-sh/uv/pull/6834</a></p>
 <p>In my case, I created a very simple <code>pyproject.toml</code> and <code>uv.lock</code> files with only <code>torch</code> and <code>numpy</code> as dependencies.</p>
 <p>The script sometimes hangs at the install step, haven't found exactly why though. Maybe heavy read/write operations
@@ -1031,52 +1031,52 @@ dependency list (a few minutes usually).</p>
 <li>the <code>sed</code> line is very important below in step 2, as it makes the necessary change to the copied activate
     script (since I copied my original venv)</li>
 </ul>
-<pre><code class="language-bash">#!/bin/bash
-#SBATCH --account=ctb-drolnick
-#SBATCH --ntasks=1
-#SBATCH --gres=gpu:1
-#SBATCH --mem-per-cpu=8G
-#SBATCH --cpus-per-task=1
-#SBATCH --time=0-00:30
-#SBATCH --tmp=5G
-#SBATCH --output=copy-env-%j.txt
-
-module load python/3.11.5
-
-echo &quot;&quot;
-echo &quot;### Step 1 : Create venv in SLURM_TMPDIR&quot;
-
-#
-# Change line below to reflect your own setup
-#
-cp ~/git-repositories/test-uv/venv.zip $SLURM_TMPDIR/venv.zip
-
-unzip -q $SLURM_TMPDIR/venv.zip -d $SLURM_TMPDIR/
-rm $SLURM_TMPDIR/venv.zip
-
-echo &quot;&quot;
-echo &quot;### Step 2 : Activating SLURM_TMPDIR&quot;
-
-ls -la $SLURM_TMPDIR/
-new_value=&quot;$SLURM_TMPDIR/.venv&quot;
-sed -i '/^VIRTUAL_ENV=/c\VIRTUAL_ENV=$new_value' $SLURM_TMPDIR/.venv/bin/activate
-source $SLURM_TMPDIR/.venv/bin/activate
-
-echo &quot;&quot;
-echo &quot;### Step 3 : Skipping - No install phase&quot;
-
-echo &quot;&quot;
-echo &quot;### Step 4 : Testing installation&quot;
-
-which python3
-python3 --version
-python3 -c &quot;import torch; print(torch.cuda.is_available()); t = torch.rand(10, 10).cuda(); print(t.device)&quot;
-
-echo &quot;&quot;
-echo &quot;### Step 5 : Forceful script exit&quot;
-
-exit 0
-</code></pre>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="ch">#!/bin/bash</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="c1">#SBATCH --account=ctb-drolnick</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="c1">#SBATCH --ntasks=1</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c1">#SBATCH --gres=gpu:1</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="c1">#SBATCH --mem-per-cpu=8G</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="c1">#SBATCH --cpus-per-task=1</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="c1">#SBATCH --time=0-00:30</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="c1">#SBATCH --tmp=5G</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="c1">#SBATCH --output=copy-env-%j.txt</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>module<span class="w"> </span>load<span class="w"> </span>python/3.11.5
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;&quot;</span>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;### Step 1 : Create venv in SLURM_TMPDIR&quot;</span>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="c1">#</span>
+</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="c1"># Change line below to reflect your own setup</span>
+</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="c1">#</span>
+</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>cp<span class="w"> </span>~/git-repositories/test-uv/venv.zip<span class="w"> </span><span class="nv">$SLURM_TMPDIR</span>/venv.zip
+</span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>
+</span><span id="__span-1-21"><a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>unzip<span class="w"> </span>-q<span class="w"> </span><span class="nv">$SLURM_TMPDIR</span>/venv.zip<span class="w"> </span>-d<span class="w"> </span><span class="nv">$SLURM_TMPDIR</span>/
+</span><span id="__span-1-22"><a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>rm<span class="w"> </span><span class="nv">$SLURM_TMPDIR</span>/venv.zip
+</span><span id="__span-1-23"><a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a>
+</span><span id="__span-1-24"><a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;&quot;</span>
+</span><span id="__span-1-25"><a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;### Step 2 : Activating SLURM_TMPDIR&quot;</span>
+</span><span id="__span-1-26"><a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a>
+</span><span id="__span-1-27"><a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a>ls<span class="w"> </span>-la<span class="w"> </span><span class="nv">$SLURM_TMPDIR</span>/
+</span><span id="__span-1-28"><a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a><span class="nv">new_value</span><span class="o">=</span><span class="s2">&quot;</span><span class="nv">$SLURM_TMPDIR</span><span class="s2">/.venv&quot;</span>
+</span><span id="__span-1-29"><a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a>sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">&#39;/^VIRTUAL_ENV=/c\VIRTUAL_ENV=$new_value&#39;</span><span class="w"> </span><span class="nv">$SLURM_TMPDIR</span>/.venv/bin/activate
+</span><span id="__span-1-30"><a id="__codelineno-1-30" name="__codelineno-1-30" href="#__codelineno-1-30"></a><span class="nb">source</span><span class="w"> </span><span class="nv">$SLURM_TMPDIR</span>/.venv/bin/activate
+</span><span id="__span-1-31"><a id="__codelineno-1-31" name="__codelineno-1-31" href="#__codelineno-1-31"></a>
+</span><span id="__span-1-32"><a id="__codelineno-1-32" name="__codelineno-1-32" href="#__codelineno-1-32"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;&quot;</span>
+</span><span id="__span-1-33"><a id="__codelineno-1-33" name="__codelineno-1-33" href="#__codelineno-1-33"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;### Step 3 : Skipping - No install phase&quot;</span>
+</span><span id="__span-1-34"><a id="__codelineno-1-34" name="__codelineno-1-34" href="#__codelineno-1-34"></a>
+</span><span id="__span-1-35"><a id="__codelineno-1-35" name="__codelineno-1-35" href="#__codelineno-1-35"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;&quot;</span>
+</span><span id="__span-1-36"><a id="__codelineno-1-36" name="__codelineno-1-36" href="#__codelineno-1-36"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;### Step 4 : Testing installation&quot;</span>
+</span><span id="__span-1-37"><a id="__codelineno-1-37" name="__codelineno-1-37" href="#__codelineno-1-37"></a>
+</span><span id="__span-1-38"><a id="__codelineno-1-38" name="__codelineno-1-38" href="#__codelineno-1-38"></a>which<span class="w"> </span>python3
+</span><span id="__span-1-39"><a id="__codelineno-1-39" name="__codelineno-1-39" href="#__codelineno-1-39"></a>python3<span class="w"> </span>--version
+</span><span id="__span-1-40"><a id="__codelineno-1-40" name="__codelineno-1-40" href="#__codelineno-1-40"></a>python3<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;import torch; print(torch.cuda.is_available()); t = torch.rand(10, 10).cuda(); print(t.device)&quot;</span>
+</span><span id="__span-1-41"><a id="__codelineno-1-41" name="__codelineno-1-41" href="#__codelineno-1-41"></a>
+</span><span id="__span-1-42"><a id="__codelineno-1-42" name="__codelineno-1-42" href="#__codelineno-1-42"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;&quot;</span>
+</span><span id="__span-1-43"><a id="__codelineno-1-43" name="__codelineno-1-43" href="#__codelineno-1-43"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;### Step 5 : Forceful script exit&quot;</span>
+</span><span id="__span-1-44"><a id="__codelineno-1-44" name="__codelineno-1-44" href="#__codelineno-1-44"></a>
+</span><span id="__span-1-45"><a id="__codelineno-1-45" name="__codelineno-1-45" href="#__codelineno-1-45"></a><span class="nb">exit</span><span class="w"> </span><span class="m">0</span>
+</span></code></pre></div>
 <p>One major caveat, however. As you can see, my tests are somewhat superficial, so I don't know if these approaches have deeper errors waiting to be discovered.</p>
 
 
