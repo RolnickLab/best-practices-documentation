@@ -14,7 +14,7 @@ Relative paths are fragile and hard coded paths don't work for other people/envi
 
 Using dynamically created paths allow everyone in a project to use internally created variables that work for everyone, regardless of their environment or setup.
 
-Here is an example of how it is used in the [lab's templates](https://github.com/RolnickLab/lab-basic-template/blob/main/src/__init__.py), which make the variables usable anywhere in your package AND usable by different users without customization.
+Here is an example of how it is used in the [lab's templates](https://github.com/RolnickLab/lab-uv-template/blob/main/src/__init__.py), which make the variables usable anywhere in your package AND usable by different users without customization.
 
 ```python
 #

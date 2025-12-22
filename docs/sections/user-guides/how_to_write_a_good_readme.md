@@ -93,8 +93,7 @@ namespaces (different folders in your package).
 
 - [https://github.com/banesullivan/README](https://github.com/banesullivan/README) :
     Very good example. Comes with a list of example repositories and a template!
-- The lab templates! [https://github.com/RolnickLab/lab-basic-template](https://github.com/RolnickLab/lab-basic-template)
-    - They are on the verbose side of things, but their purpose is also to be somewhat thorough documentation.
+- The lab templates! [https://github.com/RolnickLab/lab-template-documentation](https://github.com/RolnickLab/lab-template-documentation)
 - [https://dev.to/merlos/how-to-write-a-good-readme-bog](https://dev.to/merlos/how-to-write-a-good-readme-bog) :
     A longer blog post about writing READMEs
 - Some of your favorite python libraries!
