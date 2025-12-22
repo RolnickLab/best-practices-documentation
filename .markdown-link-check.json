@@ -4,7 +4,13 @@
       "pattern": "http://localhost"
     },
     {
-      "pattern": "https://github.com/RolnickLab/best-practices-documentation"
+      "pattern": "tps://github.com/RolnickLab/best-practices-documentation/tree"
+    },
+    {
+      "pattern": "https://github.com/RolnickLab/best-practices-documentation/wiki"
+    },
+    {
+      "pattern": "https://github.com/RolnickLab/best-practices-documentation/wiki/DRAC-%E2%80%90-Compute-Canada"
     },
     {
       "pattern": "https://github.com/RolnickLab/lab-advanced-template"
@@ -23,9 +29,6 @@
     },
     {
       "pattern": "https://github.com/orgs/RolnickLab/projects/"
-    },
-    {
-      "pattern": "mailto*"
     },
     {
       "pattern": "https://info.figshare.com"
