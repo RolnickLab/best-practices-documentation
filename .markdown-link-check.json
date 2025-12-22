@@ -22,7 +22,10 @@
       "pattern": "https://github.com/RolnickLab/lab-advanced-template"
     },
     {
-      "pattern": "https://github.com/RolnickLab/lab-basic-template"
+      "pattern": "https://github.com/RolnickLab/lab-uv-template"
+    },
+    {
+      "pattern": "https://github.com/RolnickLab/lab-poetry-template"
     },
     {
       "pattern": "https://github.com/RolnickLab/overriding-functions-and-classes"

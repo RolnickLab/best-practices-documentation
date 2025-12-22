@@ -2,9 +2,9 @@
 
 Documentation for software and ML engineering best practices
 
-You can access the published Github Pages here: [](<>)
+You can access the published Github Pages here: [https://rolnicklab.github.io/best-practices-documentation/](https://rolnicklab.github.io/best-practices-documentation/)
 
-For additions, modifications or mistake correction, [please open an issue here](https://github.com/RolnickLab/best-practices-documentation/issues), or implement it yourself by [opening a pull requests](https://github.com/RolnickLab/best-practices-documentation/pulls)
+For additions, modifications or mistake correction, [please open an issue here](https://github.com/RolnickLab/best-practices-documentation/issues), or implement it yourself by [opening a pull request](https://github.com/RolnickLab/best-practices-documentation/pulls)
 
 ## Wiki
 
@@ -27,7 +27,7 @@ You can read more about the makefile [here](.make/README.md).
 
 ## ⚡ Quick Start
 
-First, make sure that either the project's [Makefile.variables](Makefile.variables) or [Makefile.private](Makefile.private) your choice of configuration.
+First, make sure that either the project's [Makefile.variables](Makefile.variables) or your copy of the `Makefile.private` file ([Makefile.private.example](Makefile.private.example)) reflect your choice of configuration.
 
 You can review your current active configurations using this command:
 

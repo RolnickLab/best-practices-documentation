@@ -1,11 +1,9 @@
 # Rolnick Lab Documentation
 
-! DISCLAIMER - This documentation is a work in progress !
-
 The contents are continuously update, as new tools and methods are developed and used by
 lab members.
 
-For additions, modifications or mistake correction, [please open an issue here](https://github.com/RolnickLab/best-practices-documentation/issues), or implement it yourself by [opening a pull requests](https://github.com/RolnickLab/best-practices-documentation/pulls) **(Requires being a member of the [RolnickLab Organization](https://github.com/RolnickLab))**
+For additions, modifications or mistake correction, [please open an issue here](https://github.com/RolnickLab/best-practices-documentation/issues), or implement it yourself by [opening a pull request](https://github.com/RolnickLab/best-practices-documentation/pulls) **(Requires being a member of the [RolnickLab Organization](https://github.com/RolnickLab))**
 
 ## Welcome to the lab's documentation GitHub Pages!
 
@@ -49,8 +47,9 @@ For additions, modifications or mistake correction, [please open an issue here](
 
 #### Monitoring your jobs
 
-- [Monitoring your Jobs/nodes - Mila](https://docs.mila.quebec/Information.html#monitoring)
+- [Monitoring your Jobs/nodes - Mila](https://docs.mila.quebec/Information_monitoring.html)
 - [Narval(DRAC) User Portal](https://portail.narval.calculquebec.ca/)
+- [DRAC Job Monitoring documentation](https://docs.alliancecan.ca/wiki/Monitoring_jobs)
 
 #### MILA Cheat Sheet (Always keep one handy)
 
@@ -62,8 +61,10 @@ Tech Talk presentations can be found on our [Google Drive here!](https://drive.g
 
 ### Useful repositories
 
-- [Basic Lab Template](https://github.com/RolnickLab/lab-basic-template)
-- [Advanced Lab Template](https://github.com/RolnickLab/lab-advanced-template)
+- [Lab Templates Documentation](https://github.com/RolnickLab/lab-template-documentation)
+    - [Basic UV Template](https://github.com/RolnickLab/lab-uv-template)
+    - [Basic Poetry Template](https://github.com/RolnickLab/lab-poetry-template)
+    - [Advanced Lab Template](https://github.com/RolnickLab/lab-advanced-template)
 - [Toolbox for geospatial functions and classes](https://github.com/RolnickLab/geospatial-tools)
 - [How to override functions and classes](https://github.com/RolnickLab/overriding-functions-and-classes)
 - [Sandbox : Exploring relative imports](https://github.com/RolnickLab/relative-imports-exploration)
