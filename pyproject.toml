@@ -13,6 +13,7 @@ dependencies = [
     "mkdocs-literate-nav>=0.6.2",
     "mkdocs-material>=9.7.1",
     "mkdocs-section-index>=0.3.10",
+    "pre-commit>=4.5.1",
 ]
 
 [dependency-groups]
