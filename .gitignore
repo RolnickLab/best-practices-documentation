@@ -127,6 +127,7 @@ venv/
 ENV/
 env.bak/
 venv.bak/
+Makefile.private
 
 # Spyder project settings
 .spyderproject
