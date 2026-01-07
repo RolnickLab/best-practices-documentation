@@ -93,7 +93,7 @@
 - Profiling Machine Learning
     - [Pytorch profiler](https://pytorch.org/tutorials/beginner/profiler.html)
     - [Pytorch Lightning basic profiler](https://lightning.ai/docs/pytorch/stable/tuning/profiler_basic.html)
-    - [Pytorch Lightning advanded profiler](https://lightning.ai/docs/pytorch/stable/api/lightning.pytorch.profilers.PyTorchProfiler.html)
+    - [Pytorch Lightning advanced profiler](https://lightning.ai/docs/pytorch/stable/api/lightning.pytorch.profilers.PyTorchProfiler.html)
     - [Tensorboard profiler](https://pytorch.org/tutorials/intermediate/tensorboard_profiler_tutorial.html)
 - Optimizing Machine Learning
     - [GPU Optimization](https://neptune.ai/blog/optimizing-gpu-usage-during-model-training-with-neptune)

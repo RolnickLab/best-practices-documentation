@@ -64,7 +64,7 @@ as most users will just want to know how to use it.
     - Don't state the obvious, like Pytorch and Numpy.
     - Very specific research libraries, or repositories from previous publications are ok
 - Good place to mention projects/libraries that where crucially influential to your project
-- This section makes more sense in a research context, but can also have it's place in
+- This section makes more sense in a research context, but can also have its place in
     libraries and packages.
 
 If your repository actually **contains** code from external sources, it should be
