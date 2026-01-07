@@ -2,7 +2,7 @@
 
 ## Things to search for
 
-All of the following should be searched for and verified, for you AND your co-authors:
+All the following should be searched for and verified, for you AND your co-authors:
 
 - Your names
 - Your various usernames (Mila, Mila cluster, DRAC, Github, etc.)
@@ -23,8 +23,8 @@ Useful regex patterns:
 - Emails : `\b[A-Za-z0-9._%+-]+@(?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,}\b`
 - Listing multiple names/affiliations (in this case, foo, bar and baz) : `\b(?:foo|bar|baz)\b`
 - Paths, filenames and url-like : `\b(?:[\w\-. ]+[/\\])+[\w\-. ]*[/\\]?\b`
-    - This one is a bit more messy and can gives lots of false positives, and might miss others
+    - This one is a bit more messy and can give lots of false positives, and might miss others
 
 ## Useful tools
 
-[Anonymous Github](https://anonymous.4open.science/) can be a great tool and can be a great way to anonymise your code, but do take great care when defining your list of terms and ALWAYS VERIFY!
+[Anonymous Github](https://anonymous.4open.science/) can be a great tool and can be a great way to anonymize your code, but do take great care when defining your list of terms and ALWAYS VERIFY!

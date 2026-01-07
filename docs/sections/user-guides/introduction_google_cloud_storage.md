@@ -153,7 +153,7 @@ See the official documentation for other ways to access storage:
 
 ### Accessing Requester Pays buckets
 
-You first need to setup billing in your account : [https://cloud.google.com/billing/docs/how-to/manage-billing-account](https://cloud.google.com/billing/docs/how-to/manage-billing-account).
+You first need to set up billing in your account : [https://cloud.google.com/billing/docs/how-to/manage-billing-account](https://cloud.google.com/billing/docs/how-to/manage-billing-account).
 
 After this, all you need to do is to specify the billing project.
 

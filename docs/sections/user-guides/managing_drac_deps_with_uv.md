@@ -2,7 +2,7 @@
 
 [Link to uv package](https://github.com/astral-sh/uv)
 
-This small write up is to explore ways to manage environments inside running jobs on DRAC, when our projects
+This small write-up is to explore ways to manage environments inside running jobs on DRAC, when our projects
 require either newer or missing versions of the dependencies than are available in the DRAC pre-built wheels.
 
 Since Rorqual compute nodes are not connected to the internet, we can't simply install them inside a running job.
@@ -87,10 +87,10 @@ exit 0
 
 In my case, I created a very simple `pyproject.toml` and `uv.lock` files with only `torch` and `numpy` as dependencies.
 
-The script sometimes hangs at the install step, haven't found exactly why though. Maybe heavy read/write operations
+The script sometimes hangs at the installation step, haven't found exactly why though. Maybe heavy read/write operations
 by other users on the same nodes/drives?
 
-I does work with a fuller dependency list and corresponding `uv.lock` file, but it can easily take
+It does work with a fuller dependency list and corresponding `uv.lock` file, but it can easily take
 around 45 minutes or more in my tests...
 
 ## Copy `.venv` to `SLURM_TMPDIR` approach

@@ -102,7 +102,7 @@ The procedure can be found here : <https://docs.mila.quebec/Userguide_datasets.h
 
 Do note that the **Academic Torrent** is not available for the time being.
 
-Mila’s Google Drive can be very simple and relatively quick as the upload is done directly from the Cluster’s storage drives by the ID team (Innovation and Development team). It does come with limitations however.
+Mila’s Google Drive can be very simple and relatively quick as the upload is done directly from the Cluster’s storage drives by the ID team (Innovation and Development team). It does come with limitations, however.
 
 #### Size of dataset
 
@@ -118,7 +118,7 @@ No restrictions on license choice, but must be added manually (either as a file 
 
 Datasets are shared through a user account belonging to an ID team member. This kind of sharing is therefore not anonymous and there is currently no procedure to make it so.
 
-Mila’s Google Drive is therefore not recommended for publications like Neurips for the double blind review phase.
+Mila’s Google Drive is therefore not recommended for publications like Neurips for the double-blind review phase.
 
 ### Zenodo
 
@@ -146,7 +146,7 @@ No restrictions on license choice.
 
 #### Privacy and anonymity
 
-Anonymity is possible as the user name is not visible, and author name is editable.
+Anonymity is possible as the username is not visible, and author name is editable.
 
 However, privacy goes through user permissions. Therefore, to conform to the accessibility requirements for publications like Neurips, your Dataset needs to be public (at least for the review period).
 
@@ -173,7 +173,7 @@ Non-commercial licenses aren’t available by default on the free license, and y
 
 #### Privacy and anonymity
 
-Anonymity is possible as the user name is not visible, and author name is editable.
+Anonymity is possible as the username is not visible, and author name is editable.
 
 Contrary to Zenodo, it is possible to share draft datasets that can be accessible without the need for the reviewer to create a user account  (through the use of private links), while also not being discoverable.
 
@@ -199,6 +199,6 @@ No restrictions of license choice, but must be added manually (either as a file 
 
 #### Privacy and anonymity
 
-Anonymity is possible, but only by creating an new/anonymous account that can’t be linked back to you. This is because the user name used to upload the dataset will be visible by the person downloading it.
+Anonymity is possible, but only by creating a new/anonymous account that can’t be linked back to you. This is because the username used to upload the dataset will be visible by the person downloading it.
 
 The download links are truly private however, since they are available only through the links and not *discoverable*, either via search engines

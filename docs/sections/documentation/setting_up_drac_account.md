@@ -60,7 +60,7 @@ In the case of dependencies you will have to use either Modules or pre-built pyt
         - [Scripts example](https://docs.mila.quebec/Extra_compute.html#script-example)
 - Whatever the system chosen:
     - Which storage to use : [https://docs.mila.quebec/Extra_compute.html#drac-storage](https://docs.mila.quebec/Extra_compute.html#drac-storage)
-        - You'll find a folder bearing your user name in:
+        - You'll find a folder bearing your username in:
             - `projects/def-bengio`
             - `projects/def-drolnick`
             - `projects/rrg-bengio`
@@ -75,7 +75,7 @@ In the case of dependencies you will have to use either Modules or pre-built pyt
         - See [How to run Jobs on the DRAC cluster](https://docs.alliancecan.ca/wiki/Running_jobs)
     - On Rorqual
         - You get to choose between `ctb-drolnick` (our lab's GPU time allocation) and `rrg-bengioy-ad` (Mila GPUs for Compute Canada)
-        - On David's allocation, we have a total of 55 RGUs (Around equivalent of a full H100 node, for 4 years), so do use it sparingly! Think of it more like a faster lane when time is short or you need an interactive session with GPU rapidly to debug things.
+        - On David's allocation, we have a total of 55 RGUs (Around equivalent of a full H100 node, for 4 years), so do use it sparingly! Think of it more like a faster lane when time is short, or you need an interactive session with GPU rapidly to debug things.
     - On Fir
         - `def-drolnick` for opportunistic GPU (meaning we don't have priority) and `rrg-bengioy-ad` (Mila GPUs for Compute Canada)
     - To see which allocations are available to you, log in to your DRAC account here and consult the **My Resources and Allocations** section : [https://ccdb.alliancecan.ca/](https://ccdb.alliancecan.ca/)
