@@ -948,7 +948,7 @@
 
 <h1 id="managing-dependencies-and-environments-on-drac-with-uv">Managing Dependencies and Environments on DRAC with UV<a class="headerlink" href="#managing-dependencies-and-environments-on-drac-with-uv" title="Permanent link">#</a></h1>
 <p><a href="https://github.com/astral-sh/uv">Link to uv package</a></p>
-<p>This small write up is to explore ways to manage environments inside running jobs on DRAC, when our projects
+<p>This small write-up is to explore ways to manage environments inside running jobs on DRAC, when our projects
 require either newer or missing versions of the dependencies than are available in the DRAC pre-built wheels.</p>
 <p>Since Rorqual compute nodes are not connected to the internet, we can't simply install them inside a running job.
 We need to build an environment on the login nodes and re-use it in our jobs (which can cause slowdowns/performance
@@ -1018,9 +1018,9 @@ management strategies.</p>
 </span></code></pre></div>
 <p><code>UV_PROJECT_ENVIRONMENT</code> is key here, as outlined in this PR : <a href="https://github.com/astral-sh/uv/pull/6834">https://github.com/astral-sh/uv/pull/6834</a></p>
 <p>In my case, I created a very simple <code>pyproject.toml</code> and <code>uv.lock</code> files with only <code>torch</code> and <code>numpy</code> as dependencies.</p>
-<p>The script sometimes hangs at the install step, haven't found exactly why though. Maybe heavy read/write operations
+<p>The script sometimes hangs at the installation step, haven't found exactly why though. Maybe heavy read/write operations
 by other users on the same nodes/drives?</p>
-<p>I does work with a fuller dependency list and corresponding <code>uv.lock</code> file, but it can easily take
+<p>It does work with a fuller dependency list and corresponding <code>uv.lock</code> file, but it can easily take
 around 45 minutes or more in my tests...</p>
 <h2 id="copy-venv-to-slurm_tmpdir-approach">Copy <code>.venv</code> to <code>SLURM_TMPDIR</code> approach<a class="headerlink" href="#copy-venv-to-slurm_tmpdir-approach" title="Permanent link">#</a></h2>
 <p>I also tried to just copy my existing <code>.venv</code> to <code>SLURM_TMPDIR</code> and it was quite quick, even with a full
