@@ -34,6 +34,7 @@ For additions, modifications or mistake correction, [please open an issue here](
 
 - [Mila Cluster User's Guide](https://docs.mila.quebec/Userguide_quick_start.html)
 - [DRAC - Compute Canada Technical Documentation](https://docs.alliancecan.ca/wiki/Getting_started)
+- [AI & Biodiversity Change (ABC) Global Center Guide](https://abc-center.github.io/ABC-guide/)
 
 #### Best practices (MILA - DRAC)
 
