@@ -75,6 +75,38 @@ This template is designed for reproducibility using the `lock` files (`uv.lock`)
 
 ## 🛠️ Development Workflow
 
+### 📰 Adding content to the MkDocs Pages
+
+Follow these steps to update documentation or add new guides.
+
+#### 1. Create a Branch
+
+Create a new branch for your changes.
+
+#### 2. Add or Modify Content
+
+Navigate to the relevant directory and create/update your Markdown (`.md`) files.
+
+| Directory                      | Content Type          | Behavior                                                                                       |
+| :----------------------------- | :-------------------- | :--------------------------------------------------------------------------------------------- |
+| `docs/index.md`                | Landing Page          | Updates the root homepage.                                                                     |
+| `docs/sections/documentation/` | Generic Documentation | Files are automatically aggregated under the **Documentation** nav section.                    |
+| `docs/sections/user-guides/`   | User Guides           | Structured *how-to*s and reports. Files are automatically added to the **Guides** nav section. |
+
+#### 3. Local Validation
+
+Before committing, ensure the site builds correctly and passes linting checks ([See pre-commit below](#pre-commit)).
+
+**Preview changes:**
+
+```bash
+make preview-docs
+```
+
+#### 4. Create and merge a your Pull Request
+
+One the pull request is reviewed and merged, it will automatically be deployed to the live GitHub page.
+
 ### Adding Dependencies
 
 To add new dependencies, see the [Contributing guidelines](CONTRIBUTING.md#adding-dependencies).
@@ -96,7 +128,7 @@ This project uses `pre-commit` for automated code formatting and linting. The ho
 
 **Note about `markdown-link-check`**:
 
-This pre-commit uses a tool called [markdown-link-check](https://github.com/tcort/markdown-link-check). It's a great tool to make sure all your links are up and accessible. Il you need to modify the exception list, say, because you are linking to a private repository and the check keeps failing, add it to the ignore patterns [here](.markdown-link-check.json)
+This pre-commit uses a tool called [markdown-link-check](https://github.com/tcort/markdown-link-check). It's a great tool to make sure all your links are up and accessible. Il you need to modify the exception list, say, because you are linking to a private repository and the check keeps failing, add it to the ignore patterns [here](.markdown-link-check.json).
 
 ### Contributing
 
