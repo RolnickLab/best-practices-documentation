@@ -4,16 +4,16 @@ We have access to two types of compute clusters.
 
 Below you'll find information about the Mila cluster, and the DRAC clusters.
 
-To get an idea of what IS a compute cluster, please consult the following: [What is a compute cluster](https://docs.mila.quebec/Theory_cluster.html)
+To get an idea of what IS a compute cluster, please consult the following: [What is a compute cluster](https://docs.mila.quebec/Theory_cluster_parts/)
 
-**Consult the [Cheat Sheet](https://docs.mila.quebec/Cheatsheet.html) when using the different clusters.**
+**Consult the [Cheat Sheet](https://docs.mila.quebec/Cheatsheet/) when using the different clusters.**
 
 ## Mila Cluster
 
-The Mila cluster is hosted in the province of Quebec. It is mainly aimed for regular development and running relatively small number of jobs per user at the same time (< 5). Scheduling is user-based. Priority is also influence by [the partitions used](https://docs.mila.quebec/Userguide_running_code.html#partitioning).
+The Mila cluster is hosted in the province of Quebec. It is mainly aimed for regular development and running relatively small number of jobs per user at the same time (< 5). Scheduling is user-based. Priority is also influence by [the partitions used](https://docs.mila.quebec/Userguide_running_code/#partitioning).
 
-- [Official description of the Mila cluster](https://docs.mila.quebec/Information_roles_and_resources.html)
-- [How to use the Mila cluster](https://docs.mila.quebec/Userguide_quick_start.html)
+- [Official description of the Mila cluster](https://docs.mila.quebec/Information_roles_and_resources/)
+- [How to use the Mila cluster](https://docs.mila.quebec/Userguide_quick_start/)
 
 ![image](../../img/mila_cluster_pros_and_cons.png){width="671" height="372"}
 

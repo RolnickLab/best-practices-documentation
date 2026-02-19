@@ -1,6 +1,6 @@
 # Setting up your DRAC account
 
-You can follow the same instructions that are here, modified accordingly (to your position) : [https://docs.mila.quebec/Extra_compute.html#digital-research-alliance-of-canada-clusters](https://docs.mila.quebec/Extra_compute.html#digital-research-alliance-of-canada-clusters)
+You can follow the same instructions that are here, modified accordingly (to your position) : [https://docs.mila.quebec/Extra_compute/#digital-research-alliance-of-canada-clusters](https://docs.mila.quebec/Extra_compute/#digital-research-alliance-of-canada-clusters)
 
 **Be sure to create your account with your MILA email account.**
 
@@ -37,7 +37,7 @@ For example:
 
 ## General Guidelines and Documentation
 
-*This is the documentation for the DRAC cluster. For more information on the Mila Cluster, see : [https://docs.mila.quebec/Userguide_quick_start.html](https://docs.mila.quebec/Userguide_quick_start.html)*
+*This is the documentation for the DRAC cluster. For more information on the Mila Cluster, see : [https://docs.mila.quebec/Userguide_quick_start/](https://docs.mila.quebec/Userguide_quick_start/)*
 
 One of the main differences between both clusters is that Compute Canada does not allow Conda. Dependencies should therefore be managed with pip and through the module command.
 
@@ -55,11 +55,11 @@ In the case of dependencies you will have to use either Modules or pre-built pyt
         - [Fir](https://docs.alliancecan.ca/wiki/Fir)
     - General SSH instructions for Compute Canada : [SSH on DRAC](https://docs.alliancecan.ca/wiki/SSH)
         - [Milatools can also be used to help with DRAC cluster access and ssh configuration](https://github.com/mila-iqia/milatools#mila-init)
-    - [Mila guide to the different systems](https://docs.mila.quebec/Extra_compute.html)
-        - [Available systems and links to their documentation](https://docs.mila.quebec/Extra_compute.html#clusters)
-        - [Scripts example](https://docs.mila.quebec/Extra_compute.html#script-example)
+    - [Mila guide to the different systems](https://docs.mila.quebec/Extra_compute/)
+        - [Available systems and links to their documentation](https://docs.mila.quebec/Extra_compute/#clusters)
+        - [Scripts example](https://docs.mila.quebec/Extra_compute/#script-example)
 - Whatever the system chosen:
-    - Which storage to use : [https://docs.mila.quebec/Extra_compute.html#drac-storage](https://docs.mila.quebec/Extra_compute.html#drac-storage)
+    - Which storage to use : [https://docs.mila.quebec/Extra_compute/#drac-storage](https://docs.mila.quebec/Extra_compute/#drac-storage)
         - You'll find a folder bearing your username in:
             - `projects/def-bengio`
             - `projects/def-drolnick`

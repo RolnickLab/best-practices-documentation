@@ -10,7 +10,7 @@ For additions, modifications or mistake correction, [please open an issue here](
 ### Important links
 
 - [Starting a new repository - Guide to the Lab Templates](https://github.com/RolnickLab/lab-template-documentation/blob/main/README.md)
-- [Mila Cluster Quick Start](https://docs.mila.quebec/Userguide_quick_start.html)
+- [Mila Cluster Quick Start](https://docs.mila.quebec/Userguide_quick_start/)
 - [Dataset Hosting for Publications](sections/documentation/hosting_datasets_for_publications.md)
 - [DRAC ‐ Compute Canada : Set up your DRAC account](sections/documentation/setting_up_drac_account.md)
 - [Which compute cluster should you use?](sections/documentation/which_cluster_should_i_use.md)
@@ -32,29 +32,29 @@ For additions, modifications or mistake correction, [please open an issue here](
 
 #### General
 
-- [Mila Cluster User's Guide](https://docs.mila.quebec/Userguide_quick_start.html)
+- [Mila Cluster User's Guide](https://docs.mila.quebec/Userguide_quick_start/)
 - [DRAC - Compute Canada Technical Documentation](https://docs.alliancecan.ca/wiki/Getting_started)
 - [AI & Biodiversity Change (ABC) Global Center Guide](https://abc-center.github.io/ABC-guide/)
 
 #### Best practices (MILA - DRAC)
 
-- [Mila Compute Infrastructure and Policies](https://docs.mila.quebec/Information.html)
-- [How to share data on the Mila Cluster](https://docs.mila.quebec/Userguide_sharing_data.html#sharing-data-with-acls)
-- [Advanced SLURM, Multi GPU, Preemption, etc.](https://docs.mila.quebec/Userguide_multigpu.html#advanced-slurm-usage-and-multiple-gpu-jobs)
-- [Mila Cluster FAQ](https://docs.mila.quebec/Userguide_faq.html)
-- [Mila Good Practices](https://docs.mila.quebec/examples/good_practices/index.html)
+- [Mila Compute Infrastructure and Policies](https://docs.mila.quebec/Information/)
+- [How to share data on the Mila Cluster](https://docs.mila.quebec/Userguide_sharing_data/#sharing-data-with-acls)
+- [Advanced SLURM, Multi GPU, Preemption, etc.](https://docs.mila.quebec/Userguide_multigpu/#advanced-slurm-usage-and-multiple-gpu-jobs)
+- [Mila Cluster FAQ](https://docs.mila.quebec/Userguide_faq/)
+- [Mila Good Practices](https://docs.mila.quebec/examples/good_practices/)
 - [Running Jobs (DRAC specific, but useful for Mila)](https://docs.alliancecan.ca/wiki/Running_jobs)
 - [Best practices for Job Submission (DRAC specific, but useful for Mila)](https://docs.alliancecan.ca/wiki/Best_practices_for_job_submission)
 
 #### Monitoring your jobs
 
-- [Monitoring your Jobs/nodes - Mila](https://docs.mila.quebec/Information_monitoring.html)
+- [Monitoring your Jobs/nodes - Mila](https://docs.mila.quebec/Information_monitoring/)
 - [Narval(DRAC) User Portal](https://portail.narval.calculquebec.ca/)
 - [DRAC Job Monitoring documentation](https://docs.alliancecan.ca/wiki/Monitoring_jobs)
 
 #### MILA Cheat Sheet (Always keep one handy)
 
-- [Cheat Sheet](https://docs.mila.quebec/Cheatsheet.html)
+- [Cheat Sheet](https://docs.mila.quebec/Cheatsheet/)
 
 ### Tech Talk Presentations
 
