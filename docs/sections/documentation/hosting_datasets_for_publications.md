@@ -98,7 +98,7 @@ Public datasets appear on the [Datasets page](https://huggingface.co/datasets) a
 
 ### Mila’s Google Drive
 
-The procedure can be found here : <https://docs.mila.quebec/Userguide_datasets.html#publicly-share-a-mila-dataset>
+The procedure can be found here : <https://docs.mila.quebec/Userguide_datasets/#publicly-share-a-mila-dataset>
 
 Do note that the **Academic Torrent** is not available for the time being.
 
