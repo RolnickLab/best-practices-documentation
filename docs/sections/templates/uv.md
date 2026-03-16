@@ -82,9 +82,9 @@ uv venv --python 3.12
 ### DRAC problems with uv venv
 
 Creating an environment using `uv` on DRAC can create problems, most probably because
-of the custom indexing and python wheels (exact reason has not been confirmed yet).
+of the custom indexing and Python wheels (exact reason has not been confirmed yet).
 
-On the DRAC cluster, it is therefore preferred to load the python module and then create the environment
+On the DRAC cluster, it is therefore preferred to load the Python module and then create the environment
 manually:
 
 ```shell

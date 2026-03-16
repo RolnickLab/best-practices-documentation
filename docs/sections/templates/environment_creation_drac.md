@@ -14,7 +14,7 @@ DRAC cluster.
 The preferred method of creating a virtual environment for the DRAC cluster is
 with `virtualenv`
 
-First, a python module is loaded by default on DRAC.
+First, a Python module is loaded by default on DRAC.
 
 To see the available modules:
 
@@ -22,7 +22,7 @@ To see the available modules:
 module avail python
 ```
 
-To load a particular model (assuming 3.11.5 is available):
+To load a particular module (assuming 3.11.5 is available):
 
 ```
 module load python/3.11.5
@@ -43,7 +43,7 @@ to get things working.
 
 ## Pre-built Python wheels and available modules
 
-DRAC offers pre-build Python wheels for commonly used libraries. You can [consult them
+DRAC offers pre-built Python wheels for commonly used libraries. You can [consult them
 here](https://docs.alliancecan.ca/wiki/Available_Python_wheels).
 
 However, many libraries, or newer versions of those libraries, are not available through
@@ -58,7 +58,7 @@ the latest versions might be better overall.
 
 While there are generally no problems with building your virtual environment with
 Pypi versions of the libraries on DRAC, sometimes this can lead to poorer performance and/or
-runtime errors. What's more, you also won't be available to build your environment
+runtime errors. What's more, you also won't be able to build your environment
 inside your
 job ([like recommended here](https://docs.alliancecan.ca/wiki/Python#Creating_virtual_environments_inside_of_your_jobs)),
 unless you are working on Cedar, since its nodes have access to internet.
@@ -78,12 +78,12 @@ instead to ensure reproducibility across different environments.
 
 ### The three choices
 
-- Don't use pre-build wheels at all
+- Don't use pre-built wheels at all
 - Limit yourself exclusively to DRAC's pre-built wheels, and code anything that's
     missing yourself.
 - Use a mix of the 2.
 
-The first 2 are pretty straight forward, but using a mix of dependency sources will
+The first 2 are pretty straightforward, but using a mix of dependency sources will
 require careful tracking and documentation.
 
 Dependencies intended to be installed from pre-built wheels should go in the main
@@ -92,9 +92,9 @@ dependencies should be added to an optional dependency group, which can then be 
 with `poetry` or `uv`.
 
 For example, in a project using `poetry`, dependencies intended to be installed from
-DRAC's pre-build wheels should be added manually in the `[tool.poetry.dependencies]`
+DRAC's pre-built wheels should be added manually in the `[tool.poetry.dependencies]`
 section of the `pyproject.toml` file and installed using the `pip install -e . --no-index`
-command from the root of your repository root.
+command from the root of your repository.
 
 For the other dependencies, an optional dependency group should be created in the
 `pyproject.toml` file.
@@ -110,7 +110,7 @@ For example, the requests library *on July 24th, 2024*
 - Full version name (what we see with `pip list`) : `requests==2.31.0+computecanada`
     - This version is not available outside DRAC
 - How to add it to the pyproject.toml:
-    - If not on DRAC, you can use poetry to add it using `poetry add "requests>=2.31.0,<2.32.0`
+    - If not on DRAC, you can use poetry to add it using `poetry add "requests>=2.31.0,<2.32.0"`
     - If on DRAC, add it manually to the pyproject.toml file under the `[tool.poetry.dependencies]` section :
         `requests = ">=2.31.0,<2.32.0"`
 

@@ -16,12 +16,12 @@ To install:
 
 ```bash
 # Download
-wget "https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-$(uname)-$(uname -m).sh
+wget "https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-$(uname)-$(uname -m).sh"
 bash Miniforge3-$(uname)-$(uname -m).sh -b -p $HOME/.miniforge3
 ```
 
 ```bash
-# Adding [mamba] and [conda} to your '$HOME/.local/bin' directory
+# Adding [mamba] and [conda] to your '$HOME/.local/bin' directory
 mkdir -p $HOME/.local/bin
 ln -s $HOME/.miniforge3/condabin/conda $HOME/.local/bin/conda
 ln -s $HOME/.miniforge3/condabin/mamba $HOME/.local/bin/mamba
@@ -64,7 +64,7 @@ module load anaconda/3
 Create an empty environment:
 
 ```
-conda env create python=3.11 -n <name_of_env>
+conda create -n <name_of_env> python=3.11
 ```
 
 You can also create an environment from an environment file:

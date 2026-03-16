@@ -2,11 +2,11 @@
 
 ## 🚀 Description
 
-Repository templates that focuses on simplicity and ease of use. This is ideal for quick projects, experiments, or code publication.
+Repository templates that focus on simplicity and ease of use. This is ideal for quick projects, experiments, or code publication.
 
 The purpose of these templates is to help with **code quality**, **project structure**, and **reproducibility**.
 
-These templates are not intended for large-scale libraries or applications that will be maintained over time. Several things are missing (like detailed change logs, issue templates, and advanced coding standards), though it can be expanded for such uses.
+These templates are not intended for large-scale libraries or applications that will be maintained over time. Several things are missing (like detailed change logs, issue templates, and advanced coding standards), though they can be expanded for such uses.
 
 ## ✨ Features
 
@@ -44,7 +44,7 @@ ______________________________________________________________________
 
 ## 🏁 Getting Started
 
-Follow these in the *Template Initialization* steps found in each repository's README.md to get your project up and running.
+Follow the *Template Initialization* steps found in each repository's README.md to get your project up and running.
 
 ### 1. Set Up Your Environment
 

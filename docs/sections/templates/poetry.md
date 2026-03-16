@@ -160,8 +160,8 @@ on running processes on login nodes, but works on Fir, albeit slower.
 If you encounter such issues, please try reinstalling `poetry` at a lesser version:
 `pipx install "poetry<2.0.0"`.
 
-If working on DRAC, you are probably better of using `uv` for the time being, or
-downgrade to
+If working on DRAC, you are probably better off using `uv` for the time being, or
+downgrading to an older version.
 
 ## Cache management
 
