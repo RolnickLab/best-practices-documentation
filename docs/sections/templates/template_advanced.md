@@ -75,7 +75,7 @@ Depending on your chosen stack, install the necessary system tools using the pro
 
 - For **uv**: `make uv-install`
 - For **Poetry**: `make poetry-install`
-- For **Conda/Mamba**: `make mamba-install`
+- For **Conda/Mamba**: `make conda-install`
 
 *Note for cluster users: Ensure you have loaded a base Python module or created a base environment before installing these standalone tools.*
 

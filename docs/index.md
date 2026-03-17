@@ -9,7 +9,7 @@ For additions, modifications or mistake correction, [please open an issue here](
 
 ### Important links
 
-- [Starting a new repository - Guide to the Lab Templates](https://github.com/RolnickLab/lab-template-documentation/blob/main/README.md)
+- [Starting a new repository - Guide to the Lab Templates](sections/templates/index.md)
 - [Mila Cluster Quick Start](https://docs.mila.quebec/Userguide_quick_start/)
 - [Dataset Hosting for Publications](sections/documentation/hosting_datasets_for_publications.md)
 - [DRAC ‐ Compute Canada : Set up your DRAC account](sections/documentation/setting_up_drac_account.md)
