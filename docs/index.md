@@ -62,7 +62,7 @@ Tech Talk presentations can be found on our [Google Drive here!](https://drive.g
 
 ### Useful repositories
 
-- [Lab Templates Documentation](https://github.com/RolnickLab/lab-template-documentation)
+- [Lab Templates Documentation](sections/templates/index.md)
     - [Basic UV Template](https://github.com/RolnickLab/lab-uv-template)
     - [Basic Poetry Template](https://github.com/RolnickLab/lab-poetry-template)
     - [Advanced Lab Template](https://github.com/RolnickLab/lab-advanced-template)
