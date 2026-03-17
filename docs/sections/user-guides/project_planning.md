@@ -20,7 +20,7 @@ You can [find it here](https://github.com/orgs/RolnickLab/projects/17/views/1), 
 
 - Instructions to help you create a plan and evaluate if it’s feasible
 - A Board view with suggested tasks for a publication-type project
-- A Task List view of the same suggested tasks (because it can be easier for some people)
+- A Task List view of the same suggested tasks (because it can be more intuitive for some people)
 - A Roadmap view to help with planning if you want to get in the details
 
 ## How to create a new GitHub Project using the template:
@@ -37,7 +37,7 @@ You can [find it here](https://github.com/orgs/RolnickLab/projects/17/views/1), 
 
 First, read through the _**Instructions**_ tab's Draft issues, they will help you understand why and how planning can help you.
 
-As in all things, you will need to adapt the template to your own needs. Your project planning structure should be just stiff enough to hold yourself accountable to your goals, but flexible enough not to become an obstacle itself!
+As in all things, you will need to adapt the template to your own needs. Your project planning structure should be stiff enough to hold yourself accountable to your goals, but flexible enough not to become an obstacle itself!
 
 ## GitHub Project Documentation
 

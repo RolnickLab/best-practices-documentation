@@ -30,7 +30,7 @@ In our context, it should have the following sections:
 
 If the repository aims to be a library used by others more than a repository that is
 cloned, then the **How to install** section should be after the **How to use** section,
-as most users will just want to know how to use it.
+as most users will want to know how to use it.
 
 ### How to use
 
@@ -61,7 +61,7 @@ as most users will just want to know how to use it.
 ### Acknowledgements / Sources
 
 - What is this work based on, or what made this repository possible.
-    - Don't state the obvious, like Pytorch and Numpy.
+    - Don't state standard libraries, like PyTorch and NumPy.
     - Very specific research libraries, or repositories from previous publications are ok
 - Good place to mention projects/libraries that where crucially influential to your project
 - This section makes more sense in a research context, but can also have its place in
