@@ -5,8 +5,8 @@
 - Building a package
 
     - UV, Poetry, Setuptools, etc.
-        - [uv](https://docs.astral.sh/uv/)
-        - [Poetry](https://python-poetry.org/)
+        - [uv](../templates/pkg_uv.md)
+        - [Poetry](../templates/pkg_poetry.md)
         - [Setuptools](https://setuptools.pypa.io/en/latest/setuptools.html)
 
 - Requirements in pyproject.toml
@@ -102,8 +102,12 @@
         - [Numpy Memory Mapping](https://numpy.org/doc/stable/reference/generated/numpy.memmap.html)
         - [Using workers with Pytorch](https://pytorch.org/docs/stable/data.html)
         - General memory optimization strategies:
-            - Data chunking
+            - Data chunking and sharding
+                - [What is chunking](<https://en.wikipedia.org/wiki/Chunking_(computing)>)
+                - [What is sharding](<https://en.wikipedia.org/wiki/Shard_(database_architecture)>) (Database concept that also applies to some data formats)
+                - [Using chunks with xarray](https://docs.xarray.dev/en/stable/user-guide/dask.html)
+                - [Chunking and sharding using the Zarr format](https://zarr.readthedocs.io/en/latest/user-guide/performance/#chunk-size-and-shape)
             - Batch processing/loading
             - Good management of closing files (using the "with" statement instead of manually opening and closing files)
             - Using advanced data modules and dataloaders (like in the case of Pytorch) that already take batch/chunking into account
-            - Making sure only required data/elements are kept in memory/saved
+            - Making sure only required data/elements are kept in memory or saved
