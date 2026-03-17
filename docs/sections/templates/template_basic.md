@@ -61,17 +61,17 @@ You must have a specific version of Python available to create your environment.
 
 Once you have a base environment (or even just a base Python install), you need to install `uv` or `poetry`.
 
-- [How to install uv](uv.md#install-uv)
-- [How to install poetry](poetry.md#installing-poetry)
-    - **Cluster Users:** Please read the [Poetry on a cluster](poetry.md#considerations-when-using-poetry-in-a-compute-cluster-environment) guide.
+- [How to install uv](pkg_uv.md#install-uv)
+- [How to install poetry](pkg_poetry.md#installing-poetry)
+    - **Cluster Users:** Please read the [Poetry on a cluster](pkg_poetry.md#considerations-when-using-poetry-in-a-compute-cluster-environment) guide.
 
 ### 2. Environment Creation Guides
 
 For detailed instructions on creating a base environment in different systems, see the documentation:
 
-- [How to create a Conda environment](conda.md)
-- [How to create a virtual environment for the Mila cluster](environment_creation_mila.md)
-- [How to create an environment for the DRAC cluster](environment_creation_drac.md)
+- [How to create a Conda environment](env_creation_conda.md)
+- [How to create a virtual environment for the Mila cluster](env_creation_mila.md)
+- [How to create an environment for the DRAC cluster](env_creation_drac.md)
 
 ### 3. Install Dependencies
 
@@ -123,9 +123,9 @@ Working on compute clusters often requires special considerations.
 
 ### General Cluster Documentation
 
-- [Environment Creation on Mila](environment_creation_mila.md)
-- [Environment Creation on DRAC](environment_creation_drac.md)
-- [Migrating to DRAC](migrating_to_drac.md)
+- [Environment Creation on Mila](env_creation_mila.md)
+- [Environment Creation on DRAC](env_creation_drac.md)
+- [Migrating to DRAC](env_migrating_to_drac.md)
 
 ### DRAC Specific Installation Directives
 
@@ -135,7 +135,7 @@ This process follows the official [DRAC documentation](https://docs.alliancecan.
 
 It is common practice, though not enforced, to re-create your Python environment inside your job submission script.
 
-1. Create your environment as specified in [environment_creation_drac.md](environment_creation_drac.md). This typically involves loading a Python module and creating a `venv`.
+1. Create your environment as specified in [env_creation_drac.md](env_creation_drac.md). This typically involves loading a Python module and creating a `venv`.
 
 2. Activate the environment.
 

@@ -1,4 +1,4 @@
-# Conda Environment
+# Creating a Conda Environment
 
 First, read the [Conda section](https://docs.mila.quebec/Userguide_python/?h=conda#conda)
 in Mila's documentation.

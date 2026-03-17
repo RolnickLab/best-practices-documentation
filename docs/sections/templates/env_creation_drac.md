@@ -36,7 +36,7 @@ virtualenv <PATH_TO_ENV>
 
 ## Recommended build tool on DRAC
 
-For the time being, [uv](uv.md) works better and faster on DRAC than [poetry](poetry.md)
+For the time being, [uv](pkg_uv.md) works better and faster on DRAC than [poetry](pkg_poetry.md)
 
 You can still, of course, use `poetry`, just expect the need to use some workarounds
 to get things working.

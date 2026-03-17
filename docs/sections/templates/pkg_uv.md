@@ -1,4 +1,4 @@
-# UV Package Manager
+# Package Managers - UV
 
 `uv` is an alternative tool for dependency management, like `poetry` and `conda`.
 It is blazingly fast and also comes with the possibility of easily getting access to

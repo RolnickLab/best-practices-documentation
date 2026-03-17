@@ -1,22 +1,24 @@
-# Poetry Package Manager
+# Package Managers - Poetry
+
+Poetry is a robust, proven and well maintained package and python version management tool. It is well known in both the ML and the software community.
 
 ## Installing Poetry
 
 Once you know where you will be developing, `poetry` needs to be installed if it
 is not already available on your system.
 
-For more information on [Poetry](https://python-poetry.org/docs/)
+For more information on `poetry` itself [see the official documentation](https://python-poetry.org/docs/)
 
 *Disclaimer for those that already know a lot about Poetry...*
 
 > Yes, `poetry` can manage environments directly and there are a lot of other more advanced
 > uses that are not explored in this repository. This is done on purpose, as an introduction
 > to this tool in a context that is familiar for most users (i.e., creating virtual environments
-> with venv/virtualenv/conda). If you are comfortable with `poetry` and especially its use
-> on compute clusters, feel free to disregard the recommendations below. Remember
-> to document its use for the project!
+> with venv/virtualenv/conda).
 
-Optionally, you can also configure `poetry` to create your virtual environment in your repository:
+If you are comfortable with `poetry` and especially its use on compute clusters, feel free to disregard the recommendations below. Remember to document its use for the project!
+
+Optionally, you can also configure `poetry` to create your virtual environment in your repository. This is a nice in-between if you still want `poetry` to manage its venv automatically without them being hidden away in the `~/.cache/` directory
 
 ```shell
 # At the root of your repository
@@ -64,9 +66,9 @@ project's dependencies. To the contrary, it can make things even easier to manag
 After this, you can create your project's virtual environment. Consult the following
 documents for more information:
 
-- [How to create a virtual environment for the Mila cluster](environment_creation_mila.md)
-- [How to create an environment for the DRAC cluster](environment_creation_drac.md)
-- [Creating a Conda Environment](conda.md)
+- [How to create a virtual environment for the Mila cluster](env_creation_mila.md)
+- [How to create an environment for the DRAC cluster](env_creation_drac.md)
+- [Creating a Conda Environment](env_creation_conda.md)
 
 Alternatively, you can also use poetry's experimental python management feature:
 
@@ -99,7 +101,7 @@ you are using a python virtual environment or conda environments, respectively.
 ## Installing poetry in a Conda Environment
 
 If the project is using a `conda` environment, `poetry` can also be installed in your
-activated project environment. This should be done as a last resort; you should still
+activated project environment. **This should be done as a last resort**; you should still
 [install poetry as a standalone](#installing-poetry-as-a-standalone-tool) if you can, even if your
 project is using a `conda` environment.
 
@@ -121,7 +123,7 @@ This was a dependency requirement for `poetry` before version 1.6.0. Since `poet
 by `conda`, its own dependency requirements are invisible to itself and installing other
 libraries could update `urllib3` and therefore break `poetry`.
 
-See [Creating a Conda Environment](conda.md) for more
+See [Creating a Conda Environment](env_creation_conda.md) for more
 information on how to get started with `conda`.
 
 ## Using conda with poetry
@@ -150,7 +152,7 @@ to work in that kind of context. This is strongly discouraged.
 
 ### Version concerns on DRAC
 
-As of this writing (November 2025), newer versions of `poetry`, `>=2.0.0` can cause
+As of this writing (March 2026), newer versions of `poetry`, `>=2.0.0` can cause
 problems on DRAC when trying to resolve dependencies when installing projects and adding
 new dependencies.
 
@@ -160,8 +162,7 @@ on running processes on login nodes, but works on Fir, albeit slower.
 If you encounter such issues, please try reinstalling `poetry` at a lesser version:
 `pipx install "poetry<2.0.0"`.
 
-If working on DRAC, you are probably better off using `uv` for the time being, or
-downgrading to an older version.
+**If working on DRAC, you are strongly encouraged to use `uv`**.
 
 ## Cache management
 

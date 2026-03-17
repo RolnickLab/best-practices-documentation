@@ -27,14 +27,11 @@ The project uses a `Makefile` to automate most operations. If `make` is availabl
 
 More information about the different targets [can be found here in the template](https://github.com/RolnickLab/lab-advanced-template/blob/main/.make/README.md).
 
-## ⚖️ Choosing Your Flavor: `uv` vs. `Poetry`
+## ⚖️ Choosing Your Build Tool: `uv` vs. `Poetry`
 
-This template comes in two flavors, each built around a different dependency management tool.
+The advanced template is unified and supports multiple configurations through `Makefile.variables`. You don't need to choose a different repository; instead, you configure your desired stack by setting `DEFAULT_BUILD_TOOL` and `DEFAULT_INSTALL_ENV`.
 
-- [UV Version](https://github.com/RolnickLab/lab-uv-template)
-- [Poetry version](https://github.com/RolnickLab/lab-poetry-template)
-
-To help you choose, here is a comparison:
+To help you choose between the two primary build tools, here is a comparison:
 
 | Feature              | `uv`                                                                | `poetry`                                                                                                                                                                        |
 | :------------------- | :------------------------------------------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -51,7 +48,7 @@ To help you choose, here is a comparison:
 - Use **`poetry`** for its mature ecosystem, especially if you plan to publish your package to PyPI.
 
 > **💡 Note on Non-Python Dependencies:**
-> If you have non-python dependencies, like [gdal](https://gdal.org/en/stable/), [CDO](https://code.mpimet.mpg.de/projects/cdo) or [ESMFpy](https://earthsystemmodeling.org/esmpy/#download-and-install) (generally related to geospatial packages in lab projects), it's usually much easier to install using `conda`. On the Mila cluster, it is often the only way to install them short of using Singularity containers. On the DRAC clusters, they are usually available as modules that can be loaded.
+> If you have non-python dependencies, like [gdal](https://gdal.org/en/stable/), [CDO](https://code.mpimet.mpg.de/projects/cdo) or [ESMFpy](https://earthsystemmodeling.org/esmpy/#download-and-install) (generally related to geospatial packages), it's usually much easier to install using `conda`. On the Mila cluster, it is often the only way to install them short of using Singularity containers. On the DRAC clusters, they are usually available as modules that can be loaded.
 >
 > If you do not have such requirements, both approaches (`uv` or `poetry`) are completely valid.
 
@@ -59,44 +56,76 @@ ______________________________________________________________________
 
 ## 🏁 Getting Started
 
-Follow the *Template Initialization* steps found in the repository's [README.md](https://github.com/RolnickLab/lab-advanced-template/blob/main/README.md) to get your project up and running.
+Follow the *Template Initialization* steps found in the repository's [README.md](https://github.com/RolnickLab/lab-advanced-template/blob/main/README.md) to get your project up and running. This includes an automated initialization step using `make project-init` which will configure your repository.
 
-### 1. Set Up Your Environment
+### 1. Configure Your Stack
 
-Your project requires a virtual environment to manage dependencies.
+Adjust the variables in `Makefile.private` (or `Makefile.variables` for project-wide defaults) to match your desired setup. This allows the template to automatically support your chosen tools without maintaining different branches.
 
-**Python Version Management**
+| Desired Stack                | `DEFAULT_BUILD_TOOL` | `DEFAULT_INSTALL_ENV` |
+| :--------------------------- | :------------------- | :-------------------- |
+| **uv** (Default/Recommended) | `uv`                 | `uv`                  |
+| **Poetry** (Standard)        | `poetry`             | `poetry`              |
+| **Poetry + Conda**           | `poetry`             | `conda`               |
+| **Poetry + Venv**            | `poetry`             | `venv`                |
 
-You must have a specific version of Python available to create your environment.
+### 2. Install System Tools
 
-- On **compute clusters** (Mila, DRAC), you can load different Python versions using `module load python/...`.
-- You can also use `uv`, `poetry`, `conda` or even `pyenv` to manage your available Python versions.
+Depending on your chosen stack, install the necessary system tools using the provided Makefile targets:
 
-#### Choosing your package manager
+- For **uv**: `make uv-install`
+- For **Poetry**: `make poetry-install`
+- For **Conda/Mamba**: `make mamba-install`
 
-Once you have a base environment (or even just a base Python install), you need to install `uv` or `poetry`.
+*Note for cluster users: Ensure you have loaded a base Python module or created a base environment before installing these standalone tools.*
 
-- [How to install uv](uv.md#install-uv)
-- [How to install poetry](poetry.md#installing-poetry)
-    - **Cluster Users:** Please read the [Poetry on a cluster](poetry.md#considerations-when-using-poetry-in-a-compute-cluster-environment) guide.
+Alternatively, you can consult the manual installation guides:
 
-### 2. Environment Creation Guides
-
-For detailed instructions on creating a base environment in different systems, see the documentation:
-
-- [How to create a Conda environment](conda.md)
-- [How to create a virtual environment for the Mila cluster](environment_creation_mila.md)
-- [How to create an environment for the DRAC cluster](environment_creation_drac.md)
+- [How to install uv](pkg_uv.md#install-uv)
+- [How to install poetry](pkg_poetry.md#installing-poetry)
+    - **Cluster Users:** Please read the [Poetry on a cluster](pkg_poetry.md#considerations-when-using-poetry-in-a-compute-cluster-environment) guide.
 
 ### 3. Install Dependencies
 
-There are a few installation targets available through the `Makefile`.
+The advanced template includes a `Makefile` that abstracts away the specific commands of your chosen package manager. **We highly recommend using these Makefile targets as your primary method.**
 
-Generally, `make install` is the most useful, but the others can have their uses. For example, using `make install-package` is great for an environment where you will only be executing your code and do no development.
+To install all dependencies (and create your environment, if you configured `conda` or `venv`), including development tools, in a reproducible way using the lock file (`uv.lock` or `poetry.lock`), run:
 
-Alternatively, with your environment active and your build tool installed, you can install the project dependencies directly.
+```bash
+make install
+```
 
-#### Method 1: Primary (Recommended)
+*(Behind the scenes, this automatically creates the environment and runs `uv sync` or `poetry install` depending on your template configuration.)*
+
+If you need an environment where you will only be executing your code and do no development (e.g., in a production or cluster compute job), you can use:
+
+```bash
+make install-package
+```
+
+### 4. Activating the Environment
+
+The Makefile provides a unified way to activate your environment, regardless of the underlying tool:
+
+```bash
+eval $(make <tool>-activate)
+```
+
+Examples:
+
+- `eval $(make uv-activate)`
+- `eval $(make poetry-activate)`
+- `eval $(make conda-activate)`
+
+Note: If you need to manually create base environments, you can consult the specific guides:
+
+- [How to create a Conda environment](env_creation_conda.md)
+- [How to create a virtual environment for the Mila cluster](env_creation_mila.md)
+- [How to create an environment for the DRAC cluster](env_creation_drac.md)
+
+Alternatively, with your environment active and your build tool installed, you can install the project dependencies directly without the Makefile if you want more control.
+
+#### Method 1: Using the package manager
 
 This method uses the lock file (`uv.lock` or `poetry.lock`) to ensure a reproducible installation of all dependencies, including development tools.
 
@@ -170,7 +199,7 @@ Behind the scenes, the targets in this section make use of the [Nox automation t
 
 The configurations can be found in the [noxfile.py](https://github.com/RolnickLab/lab-advanced-template/blob/main/noxfile.py) file.
 
-For more information about how `nox` is used in this project, see [Nox session descriptions](nox.md).
+For more information about how `nox` is used in this project, see [Nox session descriptions](tools_nox.md).
 
 ### Experimental targets
 
@@ -204,9 +233,9 @@ Working on compute clusters often requires special considerations.
 
 ### General Cluster Documentation
 
-- [Environment Creation on Mila](environment_creation_mila.md)
-- [Environment Creation on DRAC](environment_creation_drac.md)
-- [Migrating to DRAC](migrating_to_drac.md)
+- [Environment Creation on Mila](env_creation_mila.md)
+- [Environment Creation on DRAC](env_creation_drac.md)
+- [Migrating to DRAC](env_migrating_to_drac.md)
 
 ### DRAC Specific Installation Directives
 
@@ -216,7 +245,7 @@ This process follows the official [DRAC documentation](https://docs.alliancecan.
 
 It is common practice, though not enforced, to re-create your Python environment inside your job submission script.
 
-1. Create your environment as specified in [environment_creation_drac.md](environment_creation_drac.md). This typically involves loading a Python module and creating a `venv`.
+1. Create your environment as specified in [env_creation_drac.md](env_creation_drac.md). This typically involves loading a Python module and creating a `venv`.
 
 2. Activate the environment.
 
@@ -235,4 +264,8 @@ It is common practice, though not enforced, to re-create your Python environment
     - This `pip` command will only install your **main dependencies** (from the `[project.dependencies]` section of `pyproject.toml`).
     - It **cannot install optional dependency groups** (like `dev` or `docs`). You must manually install any required development tools (like `pytest`) using the same `pip install <tool> --no-index` command.
 
-Do note that there are also specific workarounds, both for `uv` and `poetry` instead of using `pip` like presented above.
+> **💡 Note on Workarounds:**
+> Instead of using `pip` as presented above, there are specific workarounds available for both package managers:
+>
+> - **For `uv`:** See the [Installing DRAC custom wheels with uv](pkg_uv.md#installing-drac-custom-wheels) section for a more integrated approach using `uv sync --offline`.
+> - **For `poetry`:** Refer to the dependency management notes in [Creating a Virtual Environment on the DRAC clusters](env_creation_drac.md#managing-dependencies-on-drac).

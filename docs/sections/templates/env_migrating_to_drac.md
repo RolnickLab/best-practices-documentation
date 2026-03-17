@@ -6,7 +6,7 @@ It does come with its own requirements: you will have to manage your project dep
 very attentively. Different versions of the same libraries can have different secondary
 dependencies and their behavior can change.
 
-Luckily, [UV](uv.md) and [Poetry](poetry.md) solve this problem for us!
+Luckily, [UV](pkg_uv.md) and [Poetry](pkg_poetry.md) solve this problem for us!
 
 ## Why this is important
 
@@ -32,4 +32,4 @@ because of breaking changes between those versions, you might be better off not
 using the DRAC version if you don't have the time to make these changes (or don't
 want to break your code in other environments outside DRAC).
 
-[See the Environment Creation and Management for DRAC document](environment_creation_drac.md)
+[See the Environment Creation and Management for DRAC document](env_creation_drac.md)
