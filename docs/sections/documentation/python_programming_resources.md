@@ -89,7 +89,7 @@
 
 - How to manage configurations better
     - [Video - General good advice and intro to Hydra](https://www.youtube.com/watch?v=tEsPyYnzt8s)
-    - For a simple approach, the Python dictionaries and configuration file based approaches can be combined (using dictionaries in python files as configuration files)
+    - For a straightforward approach, the Python dictionaries and configuration file based approaches can be combined (using dictionaries in python files as configuration files)
 - Profiling Machine Learning
     - [Pytorch profiler](https://pytorch.org/tutorials/beginner/profiler.html)
     - [Pytorch Lightning basic profiler](https://lightning.ai/docs/pytorch/stable/tuning/profiler_basic.html)

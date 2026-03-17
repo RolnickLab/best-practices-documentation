@@ -24,15 +24,11 @@ Publishing a dataset usually requires 3 elements:
 - Metadata for the dataset
 - A License for the dataset
 
-**DO NOT WAIT UNTIL THE LAST MINUTE!!!**
+## Plan your publication early
 
-- You will have a lot of other things to do as the deadline approaches.
-
-- As soon as your dataset has a *shape*, start to think about how you will publish it.
-
-- Especially for large datasets, hosting it IS NOT TRIVIAL!
-
-- Getting familiar with your chosen hosting provider beforehand will make for a much less stressful experience.
+- Start planning how you will publish your dataset as soon as it takes shape.
+- Hosting large datasets is a complex task.
+- Familiarize yourself with your chosen hosting provider early to ensure a smooth process.
 
 ## Things to consider when choosing where to host your dataset
 
@@ -62,7 +58,7 @@ In the following section, you will find information about:
 
 ### HuggingFace
 
-HuggingFace can be a great choice and currently the one we recommend the most; it is easy to work with, has a good API and tooling, and is already using the [Croissant metadata specification](https://docs.mlcommons.org/croissant/docs/croissant-spec.html), which is now a required standard for Neurips.
+HuggingFace can be a great choice and currently the one we recommend the most; it has a robust API and tooling, and is already using the [Croissant metadata specification](https://docs.mlcommons.org/croissant/docs/croissant-spec.html), which is now a required standard for Neurips.
 
 It also provides versioning for your dataset, which can also be useful while developing your model(s).
 
@@ -102,7 +98,7 @@ The procedure can be found here : <https://docs.mila.quebec/Userguide_datasets/#
 
 Do note that the **Academic Torrent** is not available for the time being.
 
-Mila’s Google Drive can be very simple and relatively quick as the upload is done directly from the Cluster’s storage drives by the ID team (Innovation and Development team). It does come with limitations, however.
+Uploading to Mila’s Google Drive can be fast as the upload is done directly from the Cluster’s storage drives by the ID team (Innovation and Development team). It does come with limitations, however.
 
 #### Size of dataset
 
@@ -122,7 +118,7 @@ Mila’s Google Drive is therefore not recommended for publications like Neurips
 
 ### Zenodo
 
-Great and simple way to share datasets. No license restrictions on what you can assign to your dataset (even custom licenses). Allows for DOI creation/assignment.
+Zenodo is a robust platform to share datasets. No license restrictions on what you can assign to your dataset (even custom licenses). Allows for DOI creation/assignment.
 
 Zenodo also allows for dataset versioning.
 
@@ -154,7 +150,7 @@ Draft datasets on Zenodo cannot be shared with unauthenticated users; they must 
 
 ### Figshare
 
-Great and simple way to share datasets. Allows for DOI creation/assignment and private links.
+Figshare is an effective platform to share datasets. Allows for DOI creation/assignment and private links.
 
 - [What is Figshare](https://info.figshare.com/about/)
 - [Guide on how to publish a dataset for double-blind review using Figshare](https://github.com/dgraziotin/disclose-data-dbr-first-then-opendata?tab=readme-ov-file#double-blind-data-submission-on-figshare)
@@ -179,7 +175,7 @@ Contrary to Zenodo, it is possible to share draft datasets that can be accessibl
 
 ### Google or Dropbox (personal/anonymous accounts)
 
-This option can be considered when there can be no compromise of privacy and anonymity. The UI/UX is easy to manage, but if your dataset is too large to be moved out of the cluster storage it’s in, you will have to upload it using the corresponding API.
+This option can be considered when there can be no compromise of privacy and anonymity. The user interface is intuitive, but if your dataset is too large to be moved out of the cluster storage it’s in, you will have to upload it using the corresponding API.
 
 Be sure to try it out with a smaller file first.
 

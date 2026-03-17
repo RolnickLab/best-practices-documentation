@@ -10,7 +10,7 @@ To get an idea of what IS a compute cluster, please consult the following: [What
 
 ## Mila Cluster
 
-The Mila cluster is hosted in the province of Quebec. It is mainly aimed for regular development and running relatively small number of jobs per user at the same time (< 5). Scheduling is user-based. Priority is also influence by [the partitions used](https://docs.mila.quebec/Userguide_running_code/#partitioning).
+The Mila cluster is hosted in the province of Quebec. It is mainly aimed for regular development and running relatively small number of jobs per user at the same time (< 5). Scheduling is user-based. Priority is also influenced by [the partitions used](https://docs.mila.quebec/Userguide_running_code/#partitioning).
 
 - [Official description of the Mila cluster](https://docs.mila.quebec/Information_roles_and_resources/)
 - [How to use the Mila cluster](https://docs.mila.quebec/Userguide_quick_start/)

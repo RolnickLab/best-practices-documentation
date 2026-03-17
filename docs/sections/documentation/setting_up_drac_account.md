@@ -1,8 +1,8 @@
 # Setting up your DRAC account
 
-You can follow the same instructions that are here, modified accordingly (to your position) : [https://docs.mila.quebec/Extra_compute/#digital-research-alliance-of-canada-clusters](https://docs.mila.quebec/Extra_compute/#digital-research-alliance-of-canada-clusters)
+Follow the [Digital Research Alliance of Canada (DRAC) instructions](https://docs.mila.quebec/Extra_compute/#digital-research-alliance-of-canada-clusters), adapted to your position.
 
-**Be sure to create your account with your MILA email account.**
+**Be sure to create your account with your MILA email address.**
 
 After account creation, you need to apply to a new role in your profile on the Alliance's site (see image below).
 
@@ -16,9 +16,9 @@ The **Position** is your position relative to your Sponsor.
 
 If you get an error message, try some other combination as long as it makes some kind of sense.
 
-It can get confusing really fast if you start to think about it too much. If you are currently a student somewhere, use your current school as institution. If not (ex, interns/hires who finished their degrees), use _McGill University_ as you are hired by the lab. If hired directly by Mila, use _Mila_.
+If you are currently a student, use your current school as your institution. If you are an intern or employee who has finished their degree, use _McGill University_ (as you are hired by the lab). If you were hired directly by Mila, use _Mila_.
 
-In all cased, use _External Collaborator_ if your institution doesn't match the institution of the sponsor you are applying to.
+In all cases, use _External Collaborator_ if your institution doesn't match the institution of the sponsor you are applying to.
 
 For example:
 
