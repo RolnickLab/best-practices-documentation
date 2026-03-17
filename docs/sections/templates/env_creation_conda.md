@@ -1,6 +1,6 @@
-# Creating a Conda Environment
+# How to Create a Conda Environment
 
-First, read the [Conda section](https://docs.mila.quebec/Userguide_python/?h=conda#conda)
+Read the [Conda section](https://docs.mila.quebec/Userguide_python/?h=conda#conda)
 in Mila's documentation.
 
 ## Install Conda
@@ -51,9 +51,9 @@ $HOME/.local/bin/mamba shell init --shell bash --root-prefix=$HOME/.mamba
 
 ## Environment Creation
 
-Creating a Conda Environment is relatively straightforward.
+To create a Conda Environment:
 
-First, if you are on the Mila cluster and want to use the pre-installed `conda`:
+If you are on the Mila cluster and want to use the pre-installed `conda`:
 
 ```
 module load anaconda/3

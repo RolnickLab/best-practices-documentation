@@ -59,7 +59,7 @@ You must have a specific version of Python available to create your environment.
 
 #### Choosing your package manager
 
-Once you have a base environment (or even just a base Python install), you need to install `uv` or `poetry`.
+Once you have a base environment (or a base Python install), you need to install `uv` or `poetry`.
 
 - [How to install uv](pkg_uv.md#install-uv)
 - [How to install poetry](pkg_poetry.md#installing-poetry)
@@ -69,9 +69,45 @@ Once you have a base environment (or even just a base Python install), you need 
 
 For detailed instructions on creating a base environment in different systems, see the documentation:
 
-- [How to create a Conda environment](env_creation_conda.md)
-- [How to create a virtual environment for the Mila cluster](env_creation_mila.md)
-- [How to create an environment for the DRAC cluster](env_creation_drac.md)
+- [How to Create a Conda Environment](env_creation_conda.md)
+- [How to Create a Virtual Environment on the Mila Cluster](env_creation_mila.md)
+- [How to Create a Virtual Environment on DRAC](env_creation_drac.md)
+
+### Using Conda with the Poetry Template
+
+If you need to install non-Python dependencies alongside your Python packages, you can combine Conda and Poetry. This method is common if you already use `conda` or `mamba` as your primary environment manager.
+
+1. **Create the Environment:**
+    First, ensure you edit the `environment.yml` file in your repository to set your desired environment name.
+
+    ```bash
+    # Create the environment (mamba is recommended, but conda works too)
+    mamba env create -f environment.yml
+    ```
+
+2. **Activate the Environment:**
+    Activate your newly created environment (replace `core` with your chosen name if changed):
+
+    ```bash
+    mamba activate core
+    ```
+
+3. **Install Dependencies with Poetry:**
+    Use `poetry` within the active Conda environment to manage your Python packages. Avoid installing Python dependencies with Conda to prevent conflicts.
+
+    ```bash
+    # This will install dependencies from pyproject.toml into the active conda env
+    poetry install
+    ```
+
+4. **Install Pre-Commit Hooks:**
+
+    ```bash
+    # Set up git hooks for automatic code linting/formatting
+    pre-commit install
+    ```
+
+See the [Using conda with poetry](pkg_poetry.md#using-conda-with-poetry) guide for more details on managing conflicts and edge cases.
 
 ### 3. Install Dependencies
 
@@ -123,8 +159,8 @@ Working on compute clusters often requires special considerations.
 
 ### General Cluster Documentation
 
-- [Environment Creation on Mila](env_creation_mila.md)
-- [Environment Creation on DRAC](env_creation_drac.md)
+- [How to Create a Virtual Environment on the Mila Cluster](env_creation_mila.md)
+- [How to Create a Virtual Environment on DRAC](env_creation_drac.md)
 - [Migrating to DRAC](env_migrating_to_drac.md)
 
 ### DRAC Specific Installation Directives

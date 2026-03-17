@@ -1,7 +1,7 @@
 # Package Managers - UV
 
 `uv` is an alternative tool for dependency management, like `poetry` and `conda`.
-It is blazingly fast and also comes with the possibility of easily getting access to
+It is blazingly fast and also comes with the possibility of getting access to
 other versions of Python without tools like `pyenv`.
 
 However, using `conda` together with `uv` can be very cumbersome and is not really recommended,
@@ -18,8 +18,7 @@ you'll find yourself rapidly limited in what you can do.
 
 ## Getting started
 
-The only thing you have to do is start your project off from the template, like
-[described here](template_basic.md#-choosing-your-flavor-uv-vs-poetry),
+The only thing you have to do is start your project off from the template, as described in the [template initialization guide](template_basic.md#-choosing-your-flavor-uv-vs-poetry),
 and then replace the contents of the
 `pyproject.toml` file with the one present in this branch.
 
@@ -59,9 +58,7 @@ pipx ensurepath
 pipx install uv
 ```
 
-The `pipx` way is pretty straightforward, but you can also install `uv`
-in many other ways, which are documented here:
-[uv installation methods](https://docs.astral.sh/uv/getting-started/installation/#installation-methods)
+You can also install `uv` in other ways, as documented in the [uv installation methods](https://docs.astral.sh/uv/getting-started/installation/#installation-methods).
 
 ## Setting up your environment
 
@@ -191,7 +188,7 @@ be necessary, like if you want to use `uv` with existing repositories that use
 `requirements.txt` files.
 
 You will, however, lose one of the most powerful features of `uv` that ensures your
-environment is easily reproducible.
+environment is reproducible.
 
 One more thing that is **very important** to note:
 
@@ -233,7 +230,7 @@ uv run pre-commit run --all-files
 
 ## Converting to uv from poetry manually
 
-You can easily convert your current `poetry` pyproject.toml file to `uv` with the following commands:
+You can convert your current `poetry` pyproject.toml file to `uv` with the following commands:
 
 ```shell
 echo "Creating backup copy of current pyproject.toml file"
@@ -253,7 +250,7 @@ somewhere in your `$HOME` folder, ex. `$HOME/.cache/uv`.
 The cache can get big quite fast. It is also something that can change a lot
 over time, which is not ideal for drives that are backed up regularly, like `/projects/`.
 
-Since a cache is supposed to be temporary by nature, and easy to recreate
+Since a cache is supposed to be temporary by nature, and quick to recreate
 (most of the time), it can make sense to move the cache to `$SCRATCH`,
 as there are very few and limited consequences if it ends up being deleted by the
 `purge` policies.

@@ -1,12 +1,8 @@
 # Migrating to DRAC
 
-Being able to work on multiple clusters is definitely a huge advantage -> Access to more compute! 🖥
+Working on multiple clusters requires careful management of project dependencies. Different versions of the same libraries can have different secondary dependencies and their behavior can change.
 
-It does come with its own requirements: you will have to manage your project dependencies
-very attentively. Different versions of the same libraries can have different secondary
-dependencies and their behavior can change.
-
-Luckily, [UV](pkg_uv.md) and [Poetry](pkg_poetry.md) solve this problem for us!
+[UV](pkg_uv.md) and [Poetry](pkg_poetry.md) help manage these dependencies.
 
 ## Why this is important
 

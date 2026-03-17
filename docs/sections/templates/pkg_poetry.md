@@ -66,9 +66,9 @@ project's dependencies. To the contrary, it can make things even easier to manag
 After this, you can create your project's virtual environment. Consult the following
 documents for more information:
 
-- [How to create a virtual environment for the Mila cluster](env_creation_mila.md)
-- [How to create an environment for the DRAC cluster](env_creation_drac.md)
-- [Creating a Conda Environment](env_creation_conda.md)
+- [How to Create a Virtual Environment on the Mila Cluster](env_creation_mila.md)
+- [How to Create a Virtual Environment on DRAC](env_creation_drac.md)
+- [How to Create a Conda Environment](env_creation_conda.md)
 
 Alternatively, you can also use poetry's experimental python management feature:
 
@@ -123,7 +123,7 @@ This was a dependency requirement for `poetry` before version 1.6.0. Since `poet
 by `conda`, its own dependency requirements are invisible to itself and installing other
 libraries could update `urllib3` and therefore break `poetry`.
 
-See [Creating a Conda Environment](env_creation_conda.md) for more
+See [How to Create a Conda Environment](env_creation_conda.md) for more
 information on how to get started with `conda`.
 
 ## Using conda with poetry
@@ -175,7 +175,7 @@ somewhere in your `$HOME` folder, ex. `$HOME/.cache/pypoetry`.
 The cache can get big quite fast. It is also something that can change a lot
 over time, which is not ideal for drive that are backed up regularly, like `/projects/`.
 
-Since a cache is supposed to be temporary by nature, and easy to recreate
+Since a cache is supposed to be temporary by nature, and quick to recreate
 (most of the time), it can make sense to move the cache to `$SCRATCH`,
 as there are very few and limited consequences if it ends up being deleted by the
 `purge` policies.

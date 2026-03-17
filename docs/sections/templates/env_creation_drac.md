@@ -1,6 +1,6 @@
-# Creating a Virtual Environment on the DRAC clusters
+# How to Create a Virtual Environment on DRAC
 
-First things first, read the amazing [DRAC Python documentation](https://docs.alliancecan.ca/wiki/Python).
+Read the [DRAC Python documentation](https://docs.alliancecan.ca/wiki/Python).
 
 If you are also new to using Slurm clusters, please read
 [Getting started with DRAC](https://docs.alliancecan.ca/wiki/Getting_started) and
@@ -38,13 +38,12 @@ virtualenv <PATH_TO_ENV>
 
 For the time being, [uv](pkg_uv.md) works better and faster on DRAC than [poetry](pkg_poetry.md)
 
-You can still, of course, use `poetry`, just expect the need to use some workarounds
+You can still use `poetry`, expect to use workarounds
 to get things working.
 
 ## Pre-built Python wheels and available modules
 
-DRAC offers pre-built Python wheels for commonly used libraries. You can [consult them
-here](https://docs.alliancecan.ca/wiki/Available_Python_wheels).
+DRAC offers pre-built Python wheels for commonly used libraries. You can consult the [pre-built Python wheels list](https://docs.alliancecan.ca/wiki/Available_Python_wheels).
 
 However, many libraries, or newer versions of those libraries, are not available through
 those wheels.
@@ -83,7 +82,7 @@ instead to ensure reproducibility across different environments.
     missing yourself.
 - Use a mix of the 2.
 
-The first 2 are pretty straightforward, but using a mix of dependency sources will
+The first two approaches are simple, but using a mix of dependency sources will
 require careful tracking and documentation.
 
 Dependencies intended to be installed from pre-built wheels should go in the main

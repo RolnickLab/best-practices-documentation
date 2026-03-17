@@ -1,4 +1,4 @@
-# Creating a Virtual Environment on the Mila Cluster
+# How to Create a Virtual Environment on the Mila Cluster
 
 On the Mila cluster, both `venv` and `virtualenv` can be used to create a virtual
 environment.
@@ -34,6 +34,6 @@ You can then activate your environment using the following commandline:
 source <PATH_TO_ENV>/bin/activate
 ```
 
-Of course, you can also directly use `poetry` or `uv` to manage and create virtual
+You can also directly use `poetry` or `uv` to manage and create virtual
 environments that require other versions of python.
 (See [pkg_uv.md](pkg_uv.md) and [pkg_poetry.md](pkg_poetry.md))

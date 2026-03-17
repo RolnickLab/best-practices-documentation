@@ -23,7 +23,7 @@ The purpose of this template is to help with **code quality**, **project structu
 ### UV
 
 `uv` is an alternative tool for dependency management, like `poetry` and `conda`.
-It is blazingly fast and also comes with the possibility of easily getting access to
+It is blazingly fast and also comes with the possibility of getting access to
 other versions of Python without tools like `pyenv`.
 
 [More about UV](pkg_uv.md)

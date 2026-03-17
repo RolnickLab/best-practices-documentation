@@ -25,7 +25,7 @@ This project has only been tested in a Linux (Debian based) environment and assu
 
 The project uses a `Makefile` to automate most operations. If `make` is available on your machine there's a good chance this will work.
 
-More information about the different targets [can be found here in the template](https://github.com/RolnickLab/lab-advanced-template/blob/main/.make/README.md).
+More information about the different targets [can be found in the template's Makefile documentation](https://github.com/RolnickLab/lab-advanced-template/blob/main/.make/README.md).
 
 ## ⚖️ Choosing Your Build Tool: `uv` vs. `Poetry`
 
@@ -119,9 +119,9 @@ Examples:
 
 Note: If you need to manually create base environments, you can consult the specific guides:
 
-- [How to create a Conda environment](env_creation_conda.md)
-- [How to create a virtual environment for the Mila cluster](env_creation_mila.md)
-- [How to create an environment for the DRAC cluster](env_creation_drac.md)
+- [How to Create a Conda Environment](env_creation_conda.md)
+- [How to Create a Virtual Environment on the Mila Cluster](env_creation_mila.md)
+- [How to Create a Virtual Environment on DRAC](env_creation_drac.md)
 
 Alternatively, with your environment active and your build tool installed, you can install the project dependencies directly without the Makefile if you want more control.
 
@@ -233,8 +233,8 @@ Working on compute clusters often requires special considerations.
 
 ### General Cluster Documentation
 
-- [Environment Creation on Mila](env_creation_mila.md)
-- [Environment Creation on DRAC](env_creation_drac.md)
+- [How to Create a Virtual Environment on the Mila Cluster](env_creation_mila.md)
+- [How to Create a Virtual Environment on DRAC](env_creation_drac.md)
 - [Migrating to DRAC](env_migrating_to_drac.md)
 
 ### DRAC Specific Installation Directives
@@ -268,4 +268,4 @@ It is common practice, though not enforced, to re-create your Python environment
 > Instead of using `pip` as presented above, there are specific workarounds available for both package managers:
 >
 > - **For `uv`:** See the [Installing DRAC custom wheels with uv](pkg_uv.md#installing-drac-custom-wheels) section for a more integrated approach using `uv sync --offline`.
-> - **For `poetry`:** Refer to the dependency management notes in [Creating a Virtual Environment on the DRAC clusters](env_creation_drac.md#managing-dependencies-on-drac).
+> - **For `poetry`:** Refer to the dependency management notes in [How to Create a Virtual Environment on DRAC](env_creation_drac.md#managing-dependencies-on-drac).
