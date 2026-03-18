@@ -33,7 +33,7 @@ One the account created, you want to create a base project for your account.
 
 <br/>
 
-**Choose a simple but unique name and there's no need to select or create an organization:**
+**Choose a short but unique name and there's no need to select or create an organization:**
 
 ![image](../../img/gc_create_new_project_2.png)
 
@@ -100,7 +100,7 @@ First, create or activate a virtual environment. Then, install the appropriate l
 pip install google-cloud-storage
 ```
 
-You will still need to configure authentification if going through python, and the easiest way is through the Google CLI tools above.
+You will still need to configure authentification if going through python, and the most direct way is through the Google CLI tools above.
 
 ## How to interact with Google storage buckets
 

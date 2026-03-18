@@ -3,3 +3,5 @@
         - sections/documentation/*.md
     - [Guides](sections/user-guides/index.md)
         - sections/user-guides/*.md
+    - [Templates and tools](sections/templates/index.md)
+        - sections/templates/*.md

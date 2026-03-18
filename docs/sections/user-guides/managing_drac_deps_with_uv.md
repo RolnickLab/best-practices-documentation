@@ -5,7 +5,7 @@
 This small write-up is to explore ways to manage environments inside running jobs on DRAC, when our projects
 require either newer or missing versions of the dependencies than are available in the DRAC pre-built wheels.
 
-Since Rorqual compute nodes are not connected to the internet, we can't simply install them inside a running job.
+Since Rorqual compute nodes are not connected to the internet, we can't install them directly inside a running job.
 We need to build an environment on the login nodes and re-use it in our jobs (which can cause slowdowns/performance
 issues in some cases, especially compared to building from pre-built wheels).
 
@@ -85,17 +85,17 @@ exit 0
 
 `UV_PROJECT_ENVIRONMENT` is key here, as outlined in this PR : <https://github.com/astral-sh/uv/pull/6834>
 
-In my case, I created a very simple `pyproject.toml` and `uv.lock` files with only `torch` and `numpy` as dependencies.
+In my case, I created a minimal `pyproject.toml` and `uv.lock` files with only `torch` and `numpy` as dependencies.
 
 The script sometimes hangs at the installation step, haven't found exactly why though. Maybe heavy read/write operations
 by other users on the same nodes/drives?
 
-It does work with a fuller dependency list and corresponding `uv.lock` file, but it can easily take
+It does work with a fuller dependency list and corresponding `uv.lock` file, but it can take
 around 45 minutes or more in my tests...
 
 ## Copy `.venv` to `SLURM_TMPDIR` approach
 
-I also tried to just copy my existing `.venv` to `SLURM_TMPDIR` and it was quite quick, even with a full
+I also tried to copy my existing `.venv` to `SLURM_TMPDIR` and it was quite quick, even with a full
 dependency list (a few minutes usually).
 
 2 particularities :

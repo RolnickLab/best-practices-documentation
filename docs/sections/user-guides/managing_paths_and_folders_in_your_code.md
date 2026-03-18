@@ -95,8 +95,8 @@ dataset_path = DATA_DIR / dataset_name
 
 The same could also be done for individual files.
 
-Yes, individual team members will need to create their own symlinks to start working, but it is only necessary once per environment and extremely easy to document.
+Yes, individual team members will need to create their own symlinks to start working, but it is only necessary once per environment and straightforward to document.
 
-One single shell command line during a project's onboarding is a small price to pay for a code base that will just work everywhere, for everyone in a project 😄 !
+One single shell command line during a project's onboarding is a small price to pay for a code base that will work everywhere, for everyone in a project 😄 !
 
 For more information on how to use symlink, [see this tutorial](https://www.freecodecamp.org/news/symlink-tutorial-in-linux-how-to-create-and-remove-a-symbolic-link/).

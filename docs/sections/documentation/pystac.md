@@ -18,7 +18,7 @@
 
 ## Tools
 
-- [PySTAC](https://pystac.readthedocs.io/en/stable/) - Main tool that does pretty much anything, including creation and validation
+- [PySTAC](https://pystac.readthedocs.io/en/stable/) - Main tool for most STAC operations, including creation and validation
     - [Quickstart](https://pystac.readthedocs.io/en/stable/quickstart.html)
 - [STAC Tools](https://stactools-packages.github.io/)
     - [STAC-Validator](https://github.com/stac-utils/stac-validator) - Other tool for stac validation
