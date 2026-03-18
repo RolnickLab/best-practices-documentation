@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.5">
     
     
       
@@ -871,6 +871,320 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../templates/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Templates and tools
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_1_4" id="__nav_1_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Templates and tools
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../templates/env_creation_conda/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to Create a Conda Environment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../templates/env_creation_drac/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to Create a Virtual Environment on DRAC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../templates/env_creation_mila/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to Create a Virtual Environment on the Mila Cluster
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../templates/env_migrating_to_drac/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migrating to DRAC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../templates/pkg_poetry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Package Managers - Poetry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../templates/pkg_uv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Package Managers - UV
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../templates/template_advanced/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project Templates - Advanced
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../templates/template_basic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project Templates - Basic
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../templates/tools_nox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tools - Nox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -950,7 +1264,7 @@
 <p><a href="https://github.com/astral-sh/uv">Link to uv package</a></p>
 <p>This small write-up is to explore ways to manage environments inside running jobs on DRAC, when our projects
 require either newer or missing versions of the dependencies than are available in the DRAC pre-built wheels.</p>
-<p>Since Rorqual compute nodes are not connected to the internet, we can't simply install them inside a running job.
+<p>Since Rorqual compute nodes are not connected to the internet, we can't install them directly inside a running job.
 We need to build an environment on the login nodes and re-use it in our jobs (which can cause slowdowns/performance
 issues in some cases, especially compared to building from pre-built wheels).</p>
 <p>For reference, DRAC recommends using pre-built python wheels and to build virtual environments
@@ -1017,13 +1331,13 @@ management strategies.</p>
 </span><span id="__span-0-42"><a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a><span class="nb">exit</span><span class="w"> </span><span class="m">0</span>
 </span></code></pre></div>
 <p><code>UV_PROJECT_ENVIRONMENT</code> is key here, as outlined in this PR : <a href="https://github.com/astral-sh/uv/pull/6834">https://github.com/astral-sh/uv/pull/6834</a></p>
-<p>In my case, I created a very simple <code>pyproject.toml</code> and <code>uv.lock</code> files with only <code>torch</code> and <code>numpy</code> as dependencies.</p>
+<p>In my case, I created a minimal <code>pyproject.toml</code> and <code>uv.lock</code> files with only <code>torch</code> and <code>numpy</code> as dependencies.</p>
 <p>The script sometimes hangs at the installation step, haven't found exactly why though. Maybe heavy read/write operations
 by other users on the same nodes/drives?</p>
-<p>It does work with a fuller dependency list and corresponding <code>uv.lock</code> file, but it can easily take
+<p>It does work with a fuller dependency list and corresponding <code>uv.lock</code> file, but it can take
 around 45 minutes or more in my tests...</p>
 <h2 id="copy-venv-to-slurm_tmpdir-approach">Copy <code>.venv</code> to <code>SLURM_TMPDIR</code> approach<a class="headerlink" href="#copy-venv-to-slurm_tmpdir-approach" title="Permanent link">#</a></h2>
-<p>I also tried to just copy my existing <code>.venv</code> to <code>SLURM_TMPDIR</code> and it was quite quick, even with a full
+<p>I also tried to copy my existing <code>.venv</code> to <code>SLURM_TMPDIR</code> and it was quite quick, even with a full
 dependency list (a few minutes usually).</p>
 <p>2 particularities :</p>
 <ul>
