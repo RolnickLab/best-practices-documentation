@@ -1,6 +1,6 @@
 [project]
 name = "best-practices"
-version = "0.0.0"
+version = "2024.1.1"
 description = ""
 authors = [{name = "Francis Pelletier", email = "francis.pelletier@mila.quebec"}]
 requires-python = ">=3.12,<3.13"
@@ -41,15 +41,18 @@ packages = ["src/core"]
 #
 
 [tool.bumpversion]
-current_version = "0.0.0"
+current_version = "2026.3.1"
 commit = true
 message = "Version {new_version} released."
 tag = true
 tag_name = "{new_version}"
-parse = '(?P<major>\d+)\.(?P<minor>\d+)\.(?P<patch>\d+) (?P<releaseTime>.*)?'
+parse = '(?P<year>\d{4})\.(?P<month>\d{1,2})\.(?P<build>\d+) (?P<releaseTime>.*)?'
 serialize = [
-    "{major}.{minor}.{patch}"
+    "{year}.{month}.{build}"
 ]
+
+[tool.bumpversion.parts.build]
+independent = true
 
 [[tool.bumpversion.files]]
 filename = "CHANGES.md"

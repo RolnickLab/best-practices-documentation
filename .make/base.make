@@ -29,13 +29,13 @@ CONDA_ENVIRONMENT ?=
 CONDA_YES_OPTION ?=
 
 # Default variables (if Makefile.variables is missing)
-APP_VERSION := 0.0.0
-APPLICATION_NAME := src
+APP_VERSION := 2026.3.1
+APPLICATION_NAME := core
 PYTHON_VERSION := 3.12
 DEFAULT_INSTALL_ENV := uv
 DEFAULT_BUILD_TOOL := uv
 TARGET_GROUPS := lint,test
-CONDA_ENVIRONMENT := src-env
+CONDA_ENVIRONMENT := core-env
 
 # Targets Colors
 _ESC := $(shell printf '\033')
@@ -196,27 +196,24 @@ venv-remove: ## Delete the virtualenv '.venv' at the root of the project folder.
 ## -- Versioning targets -------------------------------------------------------------------------------------------- ##
 
 # Use the "dry" target for a dry-run version bump, ex.
-# make bump-major dry
+# make bump-year dry
 BUMP_ARGS ?= --verbose
 ifeq ($(filter dry, $(MAKECMDGOALS)), dry)
 	BUMP_ARGS := $(BUMP_ARGS) --dry-run --allow-dirty
 endif
 
 .PHONY: dry
-dry: ## Add the dry target for a preview of changes; ex. 'make bump-major dry'
+dry: ## Add the dry target for a preview of changes; ex. 'make bump-year dry'
 	@-echo > /dev/null
 
-.PHONY: bump-major
-bump-major: ## Bump application major version  <X.0.0>
-	@$(ENV_COMMAND_TOOL) $(BUMP_TOOL) bump $(BUMP_ARGS) major
+.PHONY: bump-year
+bump-year: ## Bump application year version  <YYYY.M.B>
+	@$(ENV_COMMAND_TOOL) $(BUMP_TOOL) bump $(BUMP_ARGS) year
 
-.PHONY: bump-minor
-bump-minor: ## Bump application minor version  <0.X.0>
-	@$(ENV_COMMAND_TOOL) $(BUMP_TOOL) bump $(BUMP_ARGS) minor
+.PHONY: bump-month
+bump-month: ## Bump application month version  <YYYY.M.B>
+	@$(ENV_COMMAND_TOOL) $(BUMP_TOOL) bump $(BUMP_ARGS) month
 
-.PHONY: bump-patch
-bump-patch: ## Bump application patch version  <0.0.X>
-	@$(ENV_COMMAND_TOOL) $(BUMP_TOOL) bump $(BUMP_ARGS) patch
-
-
-
+.PHONY: bump-build
+bump-build: ## Bump application build version  <YYYY.M.B>
+	@$(ENV_COMMAND_TOOL) $(BUMP_TOOL) bump $(BUMP_ARGS) build
