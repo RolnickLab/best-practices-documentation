@@ -196,24 +196,16 @@ venv-remove: ## Delete the virtualenv '.venv' at the root of the project folder.
 ## -- Versioning targets -------------------------------------------------------------------------------------------- ##
 
 # Use the "dry" target for a dry-run version bump, ex.
-# make bump-year dry
+# make bump dry
 BUMP_ARGS ?= --verbose
 ifeq ($(filter dry, $(MAKECMDGOALS)), dry)
 	BUMP_ARGS := $(BUMP_ARGS) --dry-run --allow-dirty
 endif
 
 .PHONY: dry
-dry: ## Add the dry target for a preview of changes; ex. 'make bump-year dry'
+dry: ## Add the dry target for a preview of changes; ex. 'make bump dry'
 	@-echo > /dev/null
 
-.PHONY: bump-year
-bump-year: ## Bump application year version  <YYYY.M.B>
-	@$(ENV_COMMAND_TOOL) $(BUMP_TOOL) bump $(BUMP_ARGS) year
-
-.PHONY: bump-month
-bump-month: ## Bump application month version  <YYYY.M.B>
-	@$(ENV_COMMAND_TOOL) $(BUMP_TOOL) bump $(BUMP_ARGS) month
-
-.PHONY: bump-build
-bump-build: ## Bump application build version  <YYYY.M.B>
+.PHONY: bump
+bump: ## Bump application build version  <YYYY.M.B>
 	@$(ENV_COMMAND_TOOL) $(BUMP_TOOL) bump $(BUMP_ARGS) build

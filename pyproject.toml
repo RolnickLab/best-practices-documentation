@@ -46,13 +46,16 @@ commit = true
 message = "Version {new_version} released."
 tag = true
 tag_name = "{new_version}"
-parse = '(?P<year>\d{4})\.(?P<month>\d{1,2})\.(?P<build>\d+) (?P<releaseTime>.*)?'
+parse = '(?P<date>\d{4}\.\d{1,2})\.(?P<build>\d+) (?P<releaseTime>.*)?'
 serialize = [
-    "{year}.{month}.{build}"
+    "{date}.{build}"
 ]
 
+[tool.bumpversion.parts.date]
+calver_format = "{YYYY}.{MM}"
+
 [tool.bumpversion.parts.build]
-independent = true
+independent = false
 
 [[tool.bumpversion.files]]
 filename = "CHANGES.md"
