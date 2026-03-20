@@ -41,7 +41,7 @@ packages = ["src/core"]
 #
 
 [tool.bumpversion]
-current_version = "2026.3.2"
+current_version = "2026.3.3"
 commit = true
 message = "Version {new_version} released."
 tag = true
