@@ -41,7 +41,7 @@ packages = ["src/core"]
 #
 
 [tool.bumpversion]
-current_version = "2026.3.1"
+current_version = "2026.3.2"
 commit = true
 message = "Version {new_version} released."
 tag = true
@@ -71,7 +71,7 @@ ______________________________________________________________________
 
 <!-- (New changes here in list form) -->
 
-## [{new_version}](REPOSITORY_URL/tree/{new_version}) ({utcnow:%Y-%m-%d})
+## [{new_version}](https://github.com/RolnickLab/best-practices-documentation/tree/{new_version}) ({utcnow:%Y-%m-%d})
 
 ______________________________________________________________________
 '''

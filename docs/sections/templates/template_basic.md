@@ -21,7 +21,7 @@ These templates are not intended for large-scale libraries or applications that 
 
 This template comes in two flavors, each built around a different dependency management tool.
 
-- [UV Version](https://github.com/RolnickLab/lab-uv-template)
+- [UV version](https://github.com/RolnickLab/lab-uv-template)
 - [Poetry version](https://github.com/RolnickLab/lab-poetry-template)
 
 To help you choose, here is a comparison:
