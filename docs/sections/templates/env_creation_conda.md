@@ -1,6 +1,6 @@
 # How to Create a Conda Environment
 
-Read the [Conda section](https://docs.mila.quebec/Userguide_python/?h=conda#conda)
+Read the [Conda section](https://docs.mila.quebec/technical_reference/general_theory/python/#conda)
 in Mila's documentation.
 
 ## Install Conda
