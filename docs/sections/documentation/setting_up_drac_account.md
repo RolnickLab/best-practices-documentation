@@ -1,6 +1,6 @@
 # Setting up your DRAC account
 
-Follow the [Digital Research Alliance of Canada (DRAC) instructions](https://docs.mila.quebec/Extra_compute/#digital-research-alliance-of-canada-clusters), adapted to your position.
+Follow the [Digital Research Alliance of Canada (DRAC) instructions](https://docs.mila.quebec/technical_reference/clusters/drac/), adapted to your position.
 
 **Be sure to create your account with your MILA email address.**
 
@@ -37,7 +37,7 @@ For example:
 
 ## General Guidelines and Documentation
 
-*This is the documentation for the DRAC cluster. For more information on the Mila Cluster, see : [https://docs.mila.quebec/Userguide_quick_start/](https://docs.mila.quebec/Userguide_quick_start/)*
+*This is the documentation for the DRAC cluster. For more information on the Mila Cluster, see : [https://docs.mila.quebec/getting_started/](https://docs.mila.quebec/getting_started/)*
 
 One of the main differences between both clusters is that Compute Canada does not allow Conda. Dependencies should therefore be managed with pip and through the module command.
 
@@ -48,18 +48,18 @@ In the case of dependencies you will have to use either Modules or pre-built pyt
 - [General DRAC Guidelines for ML](https://docs.alliancecan.ca/wiki/AI_and_Machine_Learning/en)
 - Python and virtual environments on Compute Canada : [Creating and using a virtual environment](https://docs.alliancecan.ca/wiki/Python#Creating_and_using_a_virtual_environment)
     - You'll also find examples of how to use those environments in `sbatch` scripts
-- Compute Canada Modules, for dependencies outside of pip : [Using modules](https://docs.alliancecan.ca/wiki/Utiliser_des_modules/en)
+- Compute Canada Modules, for dependencies outside of pip :[Using modules](https://docs.alliancecan.ca/wiki/Utiliser_des_modules/en)
 - Choice of systems
     - You should probably choose between **Rorqual** or **Fir**
         - [Rorqual](https://docs.alliancecan.ca/wiki/Fir)
         - [Fir](https://docs.alliancecan.ca/wiki/Fir)
     - General SSH instructions for Compute Canada : [SSH on DRAC](https://docs.alliancecan.ca/wiki/SSH)
         - [Milatools can also be used to help with DRAC cluster access and ssh configuration](https://github.com/mila-iqia/milatools#mila-init)
-    - [Mila guide to the different systems](https://docs.mila.quebec/Extra_compute/)
-        - [Available systems and links to their documentation](https://docs.mila.quebec/Extra_compute/#clusters)
-        - [Scripts example](https://docs.mila.quebec/Extra_compute/#script-example)
+    - [Mila guide to the different systems](https://docs.mila.quebec/technical_reference/clusters/external/)
+        - [Available systems and links to their documentation](https://docs.mila.quebec/technical_reference/clusters/drac/)
+        - [Scripts example](https://docs.mila.quebec/technical_reference/clusters/drac/#script-example)
 - Whatever the system chosen:
-    - Which storage to use : [https://docs.mila.quebec/Extra_compute/#drac-storage](https://docs.mila.quebec/Extra_compute/#drac-storage)
+    - Which storage to use : [https://docs.mila.quebec/technical_reference/clusters/drac/#drac-storage](https://docs.mila.quebec/technical_reference/clusters/drac/#drac-storage)
         - You'll find a folder bearing your username in:
             - `projects/def-bengio`
             - `projects/def-drolnick`
