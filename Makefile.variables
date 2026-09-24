@@ -4,7 +4,7 @@ APPLICATION_NAME := best-practices
 PYTHON_VERSION := 3.12
 DEFAULT_INSTALL_ENV := uv
 DEFAULT_BUILD_TOOL := uv
-APP_VERSION := 2026.3.4
+APP_VERSION := 2026.9.0
 TARGET_GROUPS := lint
 
 # List of targets to run via the 'make lint' target
