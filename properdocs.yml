@@ -1,3 +1,6 @@
+# ProperDocs config (drop-in MkDocs 1.x continuation).
+# TODO(2027-05): migrate to Zensical before Material for MkDocs reaches end of maintenance.
+
 site_name: Rolnick Lab Best Practices
 site_description: Rolnick Lab Best Practices and Documentation
 repo_url: https://github.com/RolnickLab/best-practices-documentation

@@ -4,12 +4,12 @@
 ## -- Docs targets -------------------------------------------------------------------------------------------------- ##
 .PHONY: preview-docs
 preview-docs: ## Preview the documentation site locally
-	@$(ENV_COMMAND_TOOL) mkdocs serve
+	@$(ENV_COMMAND_TOOL) properdocs serve
 
 
 .PHONY: build-docs
 build-docs: ## Build the documentation files locally
-	@$(ENV_COMMAND_TOOL) mkdocs build
+	@$(ENV_COMMAND_TOOL) properdocs build
 
 .PHONY: deploy-docs
 deploy-docs: ## Publish and deploy the documentation to the live Github page
@@ -21,7 +21,7 @@ deploy-docs: ## Publish and deploy the documentation to the live Github page
 	case $$ans in \
 		[Yy]*) \
 			echo""; \
-			$(ENV_COMMAND_TOOL) mkdocs gh-deploy; \
+			$(ENV_COMMAND_TOOL) properdocs gh-deploy; \
 			echo""; \
 			;; \
 		*) \
