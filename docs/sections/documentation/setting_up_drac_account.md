@@ -55,11 +55,11 @@ In the case of dependencies you will have to use either Modules or pre-built pyt
         - [Fir](https://docs.alliancecan.ca/wiki/Fir)
     - General SSH instructions for Compute Canada : [SSH on DRAC](https://docs.alliancecan.ca/wiki/SSH)
         - [Milatools can also be used to help with DRAC cluster access and ssh configuration](https://github.com/mila-iqia/milatools#mila-init)
-    - [Mila guide to the different systems](https://docs.mila.quebec/technical_reference/clusters/external/)
+    - [Mila guide to the different systems](https://docs.mila.quebec/technical_reference/clusters/drac/#digital-research-alliance-of-canada-clusters)
         - [Available systems and links to their documentation](https://docs.mila.quebec/technical_reference/clusters/drac/)
         - [Scripts example](https://docs.mila.quebec/technical_reference/clusters/drac/#script-example)
 - Whatever the system chosen:
-    - Which storage to use : [https://docs.mila.quebec/technical_reference/clusters/drac/#drac-storage](https://docs.mila.quebec/technical_reference/clusters/drac/#drac-storage)
+    - Which storage to use : [https://docs.mila.quebec/technical_reference/clusters/drac/#storage](https://docs.mila.quebec/technical_reference/clusters/drac/#storage)
         - You'll find a folder bearing your username in:
             - `projects/def-bengio`
             - `projects/def-drolnick`
