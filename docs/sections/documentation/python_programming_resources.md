@@ -94,11 +94,10 @@
     - [Pytorch profiler](https://pytorch.org/tutorials/beginner/profiler.html)
     - [Pytorch Lightning basic profiler](https://lightning.ai/docs/pytorch/stable/tuning/profiler_basic.html)
     - [Pytorch Lightning advanced profiler](https://lightning.ai/docs/pytorch/stable/api/lightning.pytorch.profilers.PyTorchProfiler.html)
-    - [Tensorboard profiler](https://pytorch.org/tutorials/intermediate/tensorboard_profiler_tutorial.html)
+    - [PyTorch profiler recipe](https://docs.pytorch.org/tutorials/recipes/recipes/profiler_recipe.html)
 - Optimizing Machine Learning
     - Data, dataloader and memory related
         - [Dask best practice](https://docs.dask.org/en/latest/array-best-practices.html)
-        - [Pytorch ChunkDataset class](https://pytorch.org/cppdocs/api/classtorch_1_1data_1_1datasets_1_1_chunk_dataset.html)
         - [Numpy Memory Mapping](https://numpy.org/doc/stable/reference/generated/numpy.memmap.html)
         - [Using workers with Pytorch](https://pytorch.org/docs/stable/data.html)
         - General memory optimization strategies:

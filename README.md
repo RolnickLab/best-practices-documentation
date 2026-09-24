@@ -10,9 +10,9 @@ For additions, modifications or mistake correction, [please open an issue here](
 
 Most of the sensitive information is contained in this [repository's Wiki here!](https://github.com/RolnickLab/best-practices-documentation/wiki)
 
-## MkDocs files
+## ProperDocs files
 
-In this repository, the markdown files behind the lab's MkDocs documentation Github Pages.
+In this repository, the markdown files behind the lab's ProperDocs documentation Github Pages.
 
 ## 🐍 Python Version
 
@@ -75,7 +75,7 @@ This template is designed for reproducibility using the `lock` files (`uv.lock`)
 
 ## 🛠️ Development Workflow
 
-### 📰 Adding content to the MkDocs Pages
+### 📰 Adding content to the ProperDocs Pages
 
 Follow these steps to update documentation or add new guides.
 
