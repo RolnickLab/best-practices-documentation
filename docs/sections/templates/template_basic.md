@@ -19,7 +19,17 @@ These templates are not intended for large-scale libraries or applications that 
 
 ## ⚖️ Choosing Your Flavor: `uv` vs. `Poetry`
 
-This template comes in two flavors, each built around a different dependency management tool.
+Going forward (September 2026), only the `uv` template will be maintained.
+
+`Poetry` - the tool - can still be used, and converting from `uv` to `poetry` is now relatively
+simple since the standardization of the `pyproject.toml` file format
+(see [PEP621](https://peps.python.org/pep-0735/) and [PEP621](https://peps.python.org/pep-0621/)),
+as well as the use of coding agents like Claude Code.
+
+`Poetry` is still a very valid and useful tool, but for new projects, `uv` is recommended as
+it fits our lab's use cases well.
+
+If your project requires the use of `conda` environments, also consider the [lab-advanced-template](template_advanced.md).
 
 - [UV version](https://github.com/RolnickLab/lab-uv-template)
 - [Poetry version](https://github.com/RolnickLab/lab-poetry-template)
@@ -33,7 +43,7 @@ To help you choose, here is a comparison:
 | **Primary Use**      | Excellent all-in-one replacement for `pip`, `pip-tools`, `venv`.    | Strong, established workflow for **building and publishing** libraries.                                                                                                         |
 | **Environment Sync** | `uv sync` is the primary mechanism. Cannot sync with a `conda` env. | `poetry install` works well with most virtual envs (conda, pyenv, etc.).                                                                                                        |
 | **Python Version**   | **Manages Python versions** itself (e.g., `uv python install`).     | **Up until recently did not** manage Python versions, requiring an external tool (`pyenv`, `conda`). Newer versions allow similar functionality (e.g., `poetry python install`) |
-| **Adoption**         | Gaining adoption very rapidly.                                      | Still extremely popular and a community standard.                                                                                                                               |
+| **Adoption**         | Very strong adoption.                                               | Still extremely popular and a community standard.                                                                                                                               |
 
 **Recommendation:**
 
