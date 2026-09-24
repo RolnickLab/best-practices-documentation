@@ -861,6 +861,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../config_management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../env_creation_conda/" class="md-nav__link">
         
   
@@ -1254,26 +1282,17 @@ the following syntax:</p>
 <ul>
 <li>No session specified; executing <code>nox</code> : Runs the pre-commit configuration</li>
 <li><code>check</code> Runs all checks on the code base without modifying the code</li>
-<li><code>fix</code> : Runs the autoflake, autopep8, black, isort, docformatter and flynt tools on the code base</li>
-<li><code>flake8</code> : Runs the <code>flake8</code> linter</li>
-<li><code>autoflake</code> : Run the <code>autoflake</code> lint fixer to remove unused imports and variables</li>
-<li><code>autopep8</code> : Run the <code>autopep8</code> lint fixer to automatically fix most other <code>flake8</code> warnings</li>
-<li><code>black</code> : Runs the code formatter</li>
-<li><code>isort</code> : Runs the import sorter</li>
-<li><code>flynt</code> : Runs the <code>f-string</code> formatter</li>
-<li><code>mdformat</code> : Runs the Markdown formatter</li>
-<li><code>docformatter</code> : Runs the docstring formatter</li>
-<li><code>test</code> : Runs tests found in the <code>tests/</code> folder with <code>pytest</code></li>
-</ul>
-</li>
-<li>
-<p><code>ruff</code> - Experimental sessions:</p>
-<ul>
-<li><code>ruff-lint</code> : Check lint using the <code>ruff</code> linter. This linter is stricter
-    than <code>flake8</code>, but less than <code>pylint</code></li>
+<li><code>fix</code> : Runs the ruff, docformatter and flynt tools on the code base</li>
+<li><code>ruff-lint</code> : Check lint using the <code>ruff</code> linter. This linter is stricter than <code>flake8</code>, but less than <code>pylint</code></li>
 <li><code>ruff-fix</code> : Check lint using the <code>ruff</code> linter and automatically fix the
     warnings that can be fixed by <code>ruff</code></li>
 <li><code>ruff-format</code> : Format the code using the <code>ruff</code> formatter</li>
+<li><code>pylint</code> : Runs the pylint static code analyzer</li>
+<li><code>flynt</code> : Runs the <code>f-string</code> formatter</li>
+<li><code>mdformat</code> : Runs the Markdown formatter</li>
+<li><code>docformatter</code> : Runs the docstring formatter</li>
+<li><code>mypy</code> : Runs the Mypy type checker</li>
+<li><code>test</code> : Runs tests found in the <code>tests/</code> folder with <code>pytest</code></li>
 </ul>
 </li>
 </ul>

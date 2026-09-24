@@ -863,6 +863,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../config_management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../env_creation_conda/" class="md-nav__link">
         
   
@@ -1835,10 +1863,10 @@ If you have non-python dependencies, like <a href="https://gdal.org/en/stable/">
 <hr />
 <h2 id="useful-makefile-targets-for-development">🛠️ Useful Makefile Targets for Development<a class="headerlink" href="#useful-makefile-targets-for-development" title="Permanent link">#</a></h2>
 <p>The integrated Makefile simplifies many common development tasks.</p>
-<p>To run linting checks with <code>flake8</code>, <code>pylint</code>, <code>black</code>, <code>isort</code> and <code>docformatter</code>:</p>
+<p>To run linting checks with <code>ruff</code>, <code>pylint</code>, <code>mypy</code> and <code>docformatter</code>:</p>
 <div class="language-shell highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>make<span class="w"> </span>check-lint
 </span></code></pre></div>
-<p>To fix linting with <code>autoflake</code>,<code>autopep8</code>,<code>black</code>, <code>isort</code>, <code>flynt</code> and <code>docformatter</code>:</p>
+<p>To fix linting with <code>ruff</code>, <code>flynt</code> and <code>docformatter</code>:</p>
 <div class="language-shell highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>make<span class="w"> </span>fix-lint
 </span></code></pre></div>
 <p>To run a <code>pre-commit</code> check before actually committing:</p>

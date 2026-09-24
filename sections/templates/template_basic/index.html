@@ -863,6 +863,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../config_management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../env_creation_conda/" class="md-nav__link">
         
   
@@ -1589,7 +1617,14 @@
 <li><strong>Cluster-Ready:</strong> Includes detailed documentation for challenging environments like the DRAC and Mila clusters.</li>
 </ul>
 <h2 id="choosing-your-flavor-uv-vs-poetry">⚖️ Choosing Your Flavor: <code>uv</code> vs. <code>Poetry</code><a class="headerlink" href="#choosing-your-flavor-uv-vs-poetry" title="Permanent link">#</a></h2>
-<p>This template comes in two flavors, each built around a different dependency management tool.</p>
+<p>Going forward (September 2026), only the <code>uv</code> template will be maintained.</p>
+<p><code>Poetry</code> - the tool - can still be used, and converting from <code>uv</code> to <code>poetry</code> is now relatively
+simple since the standardization of the <code>pyproject.toml</code> file format
+(see <a href="https://peps.python.org/pep-0735/">PEP621</a> and <a href="https://peps.python.org/pep-0621/">PEP621</a>),
+as well as the use of coding agents like Claude Code.</p>
+<p><code>Poetry</code> is still a very valid and useful tool, but for new projects, <code>uv</code> is recommended as
+it fits our lab's use cases well.</p>
+<p>If your project requires the use of <code>conda</code> environments, also consider the <a href="../template_advanced/">lab-advanced-template</a>.</p>
 <ul>
 <li><a href="https://github.com/RolnickLab/lab-uv-template">UV version</a></li>
 <li><a href="https://github.com/RolnickLab/lab-poetry-template">Poetry version</a></li>
@@ -1631,7 +1666,7 @@
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Adoption</strong></td>
-<td style="text-align: left;">Gaining adoption very rapidly.</td>
+<td style="text-align: left;">Very strong adoption.</td>
 <td style="text-align: left;">Still extremely popular and a community standard.</td>
 </tr>
 </tbody>
