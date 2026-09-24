@@ -99,4 +99,4 @@ namespaces (different folders in your package).
 - Some of your favorite python libraries!
     - [https://github.com/pandas-dev/pandas](https://github.com/pandas-dev/pandas)
     - [https://github.com/pytorch/pytorch](https://github.com/pytorch/pytorch)
-    - [https://github.com/psf/black](https://github.com/psf/black)
+    - [https://github.com/astral-sh/ruff](https://github.com/astral-sh/ruff)

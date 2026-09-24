@@ -51,7 +51,7 @@ those wheels.
 For some libraries, like Pytorch or scientific libraries like Numpy, it can be
 better/simpler to use the pre-built versions.
 
-For secondary or simple utility libraries, like `pytest`, `flake8` or `requests`, using
+For secondary or simple utility libraries, like `pytest`, `ruff` or `requests`, using
 versions from the pre-built wheels might not be critical or even preferred, as using
 the latest versions might be better overall.
 

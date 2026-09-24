@@ -5,6 +5,8 @@
 ______________________________________________________________________
 
 - Switch site generator from MkDocs to ProperDocs (MkDocs 1.x continuation); migration to Zensical needed by 2027-05
+- Add new page `config_management.md` to the template section
+- Update and remove QA tools from documentation to reflect template changes
 
 ## [2026.3.4](https://github.com/RolnickLab/best-practices-documentation/tree/2026.3.4) (2026-03-31)
 

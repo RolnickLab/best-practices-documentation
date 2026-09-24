@@ -169,13 +169,13 @@ ______________________________________________________________________
 
 The integrated Makefile simplifies many common development tasks.
 
-To run linting checks with `flake8`, `pylint`, `black`, `isort` and `docformatter`:
+To run linting checks with `ruff`, `pylint`, `mypy` and `docformatter`:
 
 ```shell
 make check-lint
 ```
 
-To fix linting with `autoflake`,`autopep8`,`black`, `isort`, `flynt` and `docformatter`:
+To fix linting with `ruff`, `flynt` and `docformatter`:
 
 ```shell
 make fix-lint
