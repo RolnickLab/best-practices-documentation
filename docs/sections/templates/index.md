@@ -18,6 +18,13 @@ The purpose of this template is to help with **code quality**, **project structu
 
 [More info about the advanced templates](template_advanced.md)
 
+### Configuration management
+
+Both the `uv` and the advanced templates split configuration into env, app and experiment
+layers.
+
+[How to use the configuration layers](config_management.md)
+
 ## Package managers
 
 ### UV
