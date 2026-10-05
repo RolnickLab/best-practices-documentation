@@ -2,7 +2,7 @@
 
 Working on multiple clusters requires careful management of project dependencies. Different versions of the same libraries can have different secondary dependencies and their behavior can change.
 
-[UV](pkg_uv.md) and [Poetry](pkg_poetry.md) help manage these dependencies.
+[UV](../python/pkg_uv.md) and [Poetry](../python/pkg_poetry.md) help manage these dependencies.
 
 ## Why this is important
 

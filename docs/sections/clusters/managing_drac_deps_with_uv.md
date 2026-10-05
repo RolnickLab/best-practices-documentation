@@ -1,4 +1,4 @@
-# Managing Dependencies and Environments on DRAC with UV
+# How to Manage Dependencies and Environments on DRAC with UV
 
 [Link to uv package](https://github.com/astral-sh/uv)
 

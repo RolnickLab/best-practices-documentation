@@ -66,8 +66,8 @@ project's dependencies. To the contrary, it can make things even easier to manag
 After this, you can create your project's virtual environment. Consult the following
 documents for more information:
 
-- [How to Create a Virtual Environment on the Mila Cluster](env_creation_mila.md)
-- [How to Create a Virtual Environment on DRAC](env_creation_drac.md)
+- [How to Create a Virtual Environment on the Mila Cluster](../clusters/env_creation_mila.md)
+- [How to Create a Virtual Environment on DRAC](../clusters/env_creation_drac.md)
 - [How to Create a Conda Environment](env_creation_conda.md)
 
 Alternatively, you can also use poetry's experimental python management feature:

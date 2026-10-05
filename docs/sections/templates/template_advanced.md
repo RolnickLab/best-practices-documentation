@@ -81,9 +81,9 @@ Depending on your chosen stack, install the necessary system tools using the pro
 
 Alternatively, you can consult the manual installation guides:
 
-- [How to install uv](pkg_uv.md#install-uv)
-- [How to install poetry](pkg_poetry.md#installing-poetry)
-    - **Cluster Users:** Please read the [Poetry on a cluster](pkg_poetry.md#considerations-when-using-poetry-in-a-compute-cluster-environment) guide.
+- [How to install uv](../python/pkg_uv.md#install-uv)
+- [How to install poetry](../python/pkg_poetry.md#installing-poetry)
+    - **Cluster Users:** Please read the [Poetry on a cluster](../python/pkg_poetry.md#considerations-when-using-poetry-in-a-compute-cluster-environment) guide.
 
 ### 3. Install Dependencies
 
@@ -119,9 +119,9 @@ Examples:
 
 Note: If you need to manually create base environments, you can consult the specific guides:
 
-- [How to Create a Conda Environment](env_creation_conda.md)
-- [How to Create a Virtual Environment on the Mila Cluster](env_creation_mila.md)
-- [How to Create a Virtual Environment on DRAC](env_creation_drac.md)
+- [How to Create a Conda Environment](../python/env_creation_conda.md)
+- [How to Create a Virtual Environment on the Mila Cluster](../clusters/env_creation_mila.md)
+- [How to Create a Virtual Environment on DRAC](../clusters/env_creation_drac.md)
 
 Alternatively, with your environment active and your build tool installed, you can install the project dependencies directly without the Makefile if you want more control.
 
@@ -199,7 +199,7 @@ Behind the scenes, the targets in this section make use of the [Nox automation t
 
 The configurations can be found in the [noxfile.py](https://github.com/RolnickLab/lab-advanced-template/blob/main/noxfile.py) file.
 
-For more information about how `nox` is used in this project, see [Nox session descriptions](tools_nox.md).
+For more information about how `nox` is used in this project, see [Nox session descriptions](../python/tools_nox.md).
 
 ### Experimental targets
 
@@ -233,9 +233,9 @@ Working on compute clusters often requires special considerations.
 
 ### General Cluster Documentation
 
-- [How to Create a Virtual Environment on the Mila Cluster](env_creation_mila.md)
-- [How to Create a Virtual Environment on DRAC](env_creation_drac.md)
-- [Migrating to DRAC](env_migrating_to_drac.md)
+- [How to Create a Virtual Environment on the Mila Cluster](../clusters/env_creation_mila.md)
+- [How to Create a Virtual Environment on DRAC](../clusters/env_creation_drac.md)
+- [Migrating to DRAC](../clusters/env_migrating_to_drac.md)
 
 ### DRAC Specific Installation Directives
 
@@ -245,7 +245,7 @@ This process follows the official [DRAC documentation](https://docs.alliancecan.
 
 It is common practice, though not enforced, to re-create your Python environment inside your job submission script.
 
-1. Create your environment as specified in [env_creation_drac.md](env_creation_drac.md). This typically involves loading a Python module and creating a `venv`.
+1. Create your environment as specified in [env_creation_drac.md](../clusters/env_creation_drac.md). This typically involves loading a Python module and creating a `venv`.
 
 2. Activate the environment.
 
@@ -267,5 +267,5 @@ It is common practice, though not enforced, to re-create your Python environment
 > **💡 Note on Workarounds:**
 > Instead of using `pip` as presented above, there are specific workarounds available for both package managers:
 >
-> - **For `uv`:** See the [Installing DRAC custom wheels with uv](pkg_uv.md#installing-drac-custom-wheels) section for a more integrated approach using `uv sync --offline`.
-> - **For `poetry`:** Refer to the dependency management notes in [How to Create a Virtual Environment on DRAC](env_creation_drac.md#managing-dependencies-on-drac).
+> - **For `uv`:** See the [Installing DRAC custom wheels with uv](../python/pkg_uv.md#installing-drac-custom-wheels) section for a more integrated approach using `uv sync --offline`.
+> - **For `poetry`:** Refer to the dependency management notes in [How to Create a Virtual Environment on DRAC](../clusters/env_creation_drac.md#managing-dependencies-on-drac).

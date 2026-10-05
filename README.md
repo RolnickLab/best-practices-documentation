@@ -87,11 +87,17 @@ Create a new branch for your changes.
 
 Navigate to the relevant directory and create/update your Markdown (`.md`) files.
 
-| Directory                      | Content Type          | Behavior                                                                                       |
-| :----------------------------- | :-------------------- | :--------------------------------------------------------------------------------------------- |
-| `docs/index.md`                | Landing Page          | Updates the root homepage.                                                                     |
-| `docs/sections/documentation/` | Generic Documentation | Files are automatically aggregated under the **Documentation** nav section.                    |
-| `docs/sections/user-guides/`   | User Guides           | Structured *how-to*s and reports. Files are automatically added to the **Guides** nav section. |
+| Directory                          | Content                                               |
+| :--------------------------------- | :---------------------------------------------------- |
+| `docs/index.md`                    | Landing page.                                         |
+| `docs/sections/clusters/`          | Mila and DRAC accounts, cluster choice, environments. |
+| `docs/sections/python/`            | Package managers, dev tools, Python resources.        |
+| `docs/sections/templates/`         | Lab project templates and their configuration.        |
+| `docs/sections/research-projects/` | Project planning and publication preparation.         |
+| `docs/sections/data/`              | Data storage, sharing and discovery tools.            |
+
+New files are added to their section's nav automatically (alphabetical order), except in
+`clusters/`, where pages are listed explicitly in `docs/SUMMARY.md` to keep reading order.
 
 #### 3. Local Validation
 

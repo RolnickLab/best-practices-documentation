@@ -18,7 +18,7 @@ you'll find yourself rapidly limited in what you can do.
 
 ## Getting started
 
-The only thing you have to do is start your project off from the template, as described in the [template initialization guide](template_basic.md#-choosing-your-flavor-uv-vs-poetry),
+The only thing you have to do is start your project off from the template, as described in the [template initialization guide](../templates/template_basic.md#-choosing-your-flavor-uv-vs-poetry),
 and then replace the contents of the
 `pyproject.toml` file with the one present in this branch.
 

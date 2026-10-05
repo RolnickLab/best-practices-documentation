@@ -1,6 +1,10 @@
-# Hugging Face Datasets Documentation
+# Publishing Datasets on Hugging Face
 
-## Useful link
+## What is HuggingFace
+
+## Why and how can it be useful
+
+## LINKS
 
 - [Dataset repository structure](https://huggingface.co/docs/datasets/en/repository_structure)
 - [How to fill the Dataset Card (README)](https://huggingface.co/docs/hub/en/datasets-cards)

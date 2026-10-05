@@ -36,4 +36,4 @@ source <PATH_TO_ENV>/bin/activate
 
 You can also directly use `poetry` or `uv` to manage and create virtual
 environments that require other versions of python.
-(See [pkg_uv.md](pkg_uv.md) and [pkg_poetry.md](pkg_poetry.md))
+(See [pkg_uv.md](../python/pkg_uv.md) and [pkg_poetry.md](../python/pkg_poetry.md))

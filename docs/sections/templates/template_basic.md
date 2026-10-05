@@ -71,17 +71,17 @@ You must have a specific version of Python available to create your environment.
 
 Once you have a base environment (or a base Python install), you need to install `uv` or `poetry`.
 
-- [How to install uv](pkg_uv.md#install-uv)
-- [How to install poetry](pkg_poetry.md#installing-poetry)
-    - **Cluster Users:** Please read the [Poetry on a cluster](pkg_poetry.md#considerations-when-using-poetry-in-a-compute-cluster-environment) guide.
+- [How to install uv](../python/pkg_uv.md#install-uv)
+- [How to install poetry](../python/pkg_poetry.md#installing-poetry)
+    - **Cluster Users:** Please read the [Poetry on a cluster](../python/pkg_poetry.md#considerations-when-using-poetry-in-a-compute-cluster-environment) guide.
 
 ### 2. Environment Creation Guides
 
 For detailed instructions on creating a base environment in different systems, see the documentation:
 
-- [How to Create a Conda Environment](env_creation_conda.md)
-- [How to Create a Virtual Environment on the Mila Cluster](env_creation_mila.md)
-- [How to Create a Virtual Environment on DRAC](env_creation_drac.md)
+- [How to Create a Conda Environment](../python/env_creation_conda.md)
+- [How to Create a Virtual Environment on the Mila Cluster](../clusters/env_creation_mila.md)
+- [How to Create a Virtual Environment on DRAC](../clusters/env_creation_drac.md)
 
 ### Using Conda with the Poetry Template
 
@@ -117,7 +117,7 @@ If you need to install non-Python dependencies alongside your Python packages, y
     pre-commit install
     ```
 
-See the [Using conda with poetry](pkg_poetry.md#using-conda-with-poetry) guide for more details on managing conflicts and edge cases.
+See the [Using conda with poetry](../python/pkg_poetry.md#using-conda-with-poetry) guide for more details on managing conflicts and edge cases.
 
 ### 3. Install Dependencies
 
@@ -169,9 +169,9 @@ Working on compute clusters often requires special considerations.
 
 ### General Cluster Documentation
 
-- [How to Create a Virtual Environment on the Mila Cluster](env_creation_mila.md)
-- [How to Create a Virtual Environment on DRAC](env_creation_drac.md)
-- [Migrating to DRAC](env_migrating_to_drac.md)
+- [How to Create a Virtual Environment on the Mila Cluster](../clusters/env_creation_mila.md)
+- [How to Create a Virtual Environment on DRAC](../clusters/env_creation_drac.md)
+- [Migrating to DRAC](../clusters/env_migrating_to_drac.md)
 
 ### DRAC Specific Installation Directives
 
@@ -181,7 +181,7 @@ This process follows the official [DRAC documentation](https://docs.alliancecan.
 
 It is common practice, though not enforced, to re-create your Python environment inside your job submission script.
 
-1. Create your environment as specified in [env_creation_drac.md](env_creation_drac.md). This typically involves loading a Python module and creating a `venv`.
+1. Create your environment as specified in [env_creation_drac.md](../clusters/env_creation_drac.md). This typically involves loading a Python module and creating a `venv`.
 
 2. Activate the environment.
 

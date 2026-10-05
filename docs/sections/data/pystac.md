@@ -1,6 +1,12 @@
-# Pystac Documentation
+# Finding and Cataloging Geospatial Data with STAC (pystac)
 
-## Documentation:
+## What is Pystac
+
+## Why and how can it be useful
+
+## LINKS
+
+### Documentation:
 
 - [Main Site](https://stacspec.org/en)
 - [STAC Item spec](https://github.com/radiantearth/stac-spec/blob/master/item-spec/README.md)
@@ -9,14 +15,14 @@
 - [STAC catalog/collections examples](https://github.com/stac-utils/stac-examples)
 - [Planetary Computer examples](https://github.com/microsoft/PlanetaryComputerExamples)
 
-## Tutorials
+### Tutorials
 
 - [Pystac basics](https://stacspec.org/en/tutorials/1-read-stac-python/)
 - [Creating a STAC Catalog using Python](https://stacspec.org/en/tutorials/2-create-stac-catalog-python/)
 - [STAC with EO extension](https://stacspec.org/en/tutorials/3-create-stac-item-with-extension/)
 - [USGS Basic tutorial](https://stac.astrogeology.usgs.gov/docs/tutorials/basicpython/)
 
-## Tools
+### Tools
 
 - [PySTAC](https://pystac.readthedocs.io/en/stable/) - Main tool for most STAC operations, including creation and validation
     - [Quickstart](https://pystac.readthedocs.io/en/stable/quickstart.html)

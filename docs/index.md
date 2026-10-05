@@ -5,17 +5,34 @@ lab members.
 
 For additions, modifications or mistake correction, [please open an issue here](https://github.com/RolnickLab/best-practices-documentation/issues), or implement it yourself by [opening a pull request](https://github.com/RolnickLab/best-practices-documentation/pulls) **(Requires being a member of the [RolnickLab Organization](https://github.com/RolnickLab))**
 
-## Welcome to the lab's documentation GitHub Pages!
+## Welcome to the lab's documentation GitHub Page!
 
-### Important links
+### Getting Started
 
-- [Starting a new repository - Guide to the Lab Templates](sections/templates/index.md)
-- [Mila Cluster Quick Start](https://docs.mila.quebec/getting_started/)
-- [Dataset Hosting for Publications](sections/documentation/hosting_datasets_for_publications.md)
-- [DRAC ‐ Compute Canada : Set up your DRAC account](sections/documentation/setting_up_drac_account.md)
-- [Which compute cluster should you use?](sections/documentation/which_cluster_should_i_use.md)
-- [How to write a good README](sections/user-guides/how_to_write_a_good_readme.md)
-- [General Python Resources](sections/documentation/python_programming_resources.md)
+- Setting up your accounts
+
+    - [Mila IT Onboarding](https://sites.google.com/mila.quebec/mila-intranet/it-infrastructure/it-onboarding-training) _(must be logged in your Mila Email account)_
+    - [Setting up your DRAC account](sections/clusters/setting_up_drac_account.md)
+
+- Starting your first project
+
+    - [Starting a new repository - Guide to the Lab Templates](sections/templates/index.md)
+    - [Which compute cluster should you use?](sections/clusters/which_cluster_should_i_use.md)
+    - [Mila Cluster - Getting Started](https://docs.mila.quebec/getting_started/)
+    - [DRAC Clusters - Getting Started](https://docs.alliancecan.ca/wiki/Getting_started)
+
+- Stepping up your game
+
+    - [Python Resources](sections/python/python_programming_resources.md)
+    - [Mila Docs How-tos and Guides](https://docs.mila.quebec/userguides/)
+    - [Python Development Guides](sections/python/index.md)
+
+- Getting Ready for a Publication/Conference
+
+    - [How to Plan for a Project](sections/research-projects/project_planning.md)
+    - [Hosting Datasets](sections/research-projects/hosting_datasets_for_publications.md)
+    - [How to Anonymize your Code](sections/research-projects/how_to_anonymize_your_code.md)
+    - [How to Write a Good README.md](sections/research-projects/how_to_write_a_good_readme.md)
 
 ### Slack Channels You Should Join!
 
@@ -30,31 +47,8 @@ For additions, modifications or mistake correction, [please open an issue here](
 
 ### Useful documentation
 
-#### General
-
-- [Mila Cluster User's Guide](https://docs.mila.quebec/getting_started/my_first_job/)
-- [DRAC - Compute Canada Technical Documentation](https://docs.alliancecan.ca/wiki/Getting_started)
+- [Mila and DRAC documentation and best practices](sections/clusters/index.md)
 - [AI & Biodiversity Change (ABC) Global Center Guide](https://abc-center.github.io/ABC-guide/)
-
-#### Best practices (MILA - DRAC)
-
-- [Mila Compute Infrastructure and Policies](https://docs.mila.quebec/technical_reference/clusters/mila/?h=infras)
-- [How to share data on the Mila Cluster](https://docs.mila.quebec/userguides/sharing_data/#sharing-data-with-acls)
-- [Advanced SLURM, Multi GPU, Preemption, etc.](https://docs.mila.quebec/technical_reference/general_theory/multigpu/)
-- [Mila Cluster FAQ](https://docs.mila.quebec/help/faq/)
-- [Mila Good Practices](https://docs.mila.quebec/examples/good_practices/)
-- [Running Jobs (DRAC specific, but useful for Mila)](https://docs.alliancecan.ca/wiki/Running_jobs)
-- [Best practices for Job Submission (DRAC specific, but useful for Mila)](https://docs.alliancecan.ca/wiki/Best_practices_for_job_submission)
-
-#### Monitoring your jobs
-
-- [Monitoring your Jobs/nodes - Mila](https://docs.mila.quebec/technical_reference/clusters/mila/monitoring/)
-- [Narval(DRAC) User Portal](https://portail.narval.calculquebec.ca/)
-- [DRAC Job Monitoring documentation](https://docs.alliancecan.ca/wiki/Monitoring_jobs)
-
-#### MILA Cheat Sheet (Always keep one handy)
-
-- [Cheat Sheet](https://docs.mila.quebec/technical_reference/cheatsheet/)
 
 ### Tech Talk Presentations
 
@@ -64,7 +58,6 @@ Tech Talk presentations can be found on our [Google Drive here!](https://drive.g
 
 - [Lab Templates Documentation](sections/templates/index.md)
     - [Basic UV Template](https://github.com/RolnickLab/lab-uv-template)
-    - [Basic Poetry Template](https://github.com/RolnickLab/lab-poetry-template)
     - [Advanced Lab Template](https://github.com/RolnickLab/lab-advanced-template)
 - [Toolbox for geospatial functions and classes](https://github.com/RolnickLab/geospatial-tools)
 - [How to override functions and classes](https://github.com/RolnickLab/overriding-functions-and-classes)

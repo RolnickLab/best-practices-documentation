@@ -1,12 +1,12 @@
-# Python Programming Resources
+# Python Resources
 
 ## Getting the basics covered
 
 - Building a package
 
     - UV, Poetry, Setuptools, etc.
-        - [uv](../templates/pkg_uv.md)
-        - [Poetry](../templates/pkg_poetry.md)
+        - [uv](pkg_uv.md)
+        - [Poetry](pkg_poetry.md)
         - [Setuptools](https://setuptools.pypa.io/en/latest/setuptools.html)
 
 - Requirements in pyproject.toml
@@ -23,7 +23,7 @@
         - [Implementation example](https://github.com/RolnickLab/lab-advanced-template/blob/5fab426ef48d1342a610da1770681b47faa242a2/noxfile.py)
     - [Pre-commit](https://pre-commit.com/)
 
-- Standalone scripts should be in an explicit `scripts/` folder, not directly with your package modules!
+- Standalone scripts should be in an explicit `/scripts` folder, not directly with your package modules!
 
 - Design Patterns in Python
 
