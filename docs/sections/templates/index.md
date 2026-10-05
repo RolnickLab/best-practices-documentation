@@ -33,10 +33,10 @@ layers.
 It is blazingly fast and also comes with the possibility of getting access to
 other versions of Python without tools like `pyenv`.
 
-[More about UV](pkg_uv.md)
+[More about UV](../python/pkg_uv.md)
 
 ### Poetry
 
 Poetry is a robust, proven and well maintained package and python version management tool. It is well known in both the ML and the software community.
 
-[More about Poetry](pkg_poetry.md)
+[More about Poetry](../python/pkg_poetry.md)

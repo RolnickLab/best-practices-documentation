@@ -1,4 +1,4 @@
-# Package Managers - Poetry
+# Managing Dependencies with Poetry
 
 Poetry is a robust, proven and well maintained package and python version management tool. It is well known in both the ML and the software community.
 
@@ -66,8 +66,8 @@ project's dependencies. To the contrary, it can make things even easier to manag
 After this, you can create your project's virtual environment. Consult the following
 documents for more information:
 
-- [How to Create a Virtual Environment on the Mila Cluster](env_creation_mila.md)
-- [How to Create a Virtual Environment on DRAC](env_creation_drac.md)
+- [How to Create a Virtual Environment on the Mila Cluster](../clusters/env_creation_mila.md)
+- [How to Create a Virtual Environment on DRAC](../clusters/env_creation_drac.md)
 - [How to Create a Conda Environment](env_creation_conda.md)
 
 Alternatively, you can also use poetry's experimental python management feature:
@@ -152,15 +152,8 @@ to work in that kind of context. This is strongly discouraged.
 
 ### Version concerns on DRAC
 
-As of this writing (March 2026), newer versions of `poetry`, `>=2.0.0` can cause
-problems on DRAC when trying to resolve dependencies when installing projects and adding
-new dependencies.
-
-For example, installing `numpy` with `poetry>=2.0.0` fails on Rorqual because of limitations
-on running processes on login nodes, but works on Fir, albeit slower.
-
-If you encounter such issues, please try reinstalling `poetry` at a lesser version:
-`pipx install "poetry<2.0.0"`.
+`poetry>=2.0.0` can fail to resolve dependencies on some DRAC clusters. See
+[Poetry version concerns](../clusters/env_creation_drac.md#poetry-version-concerns).
 
 **If working on DRAC, you are strongly encouraged to use `uv`**.
 

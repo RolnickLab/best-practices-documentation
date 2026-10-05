@@ -1,4 +1,4 @@
-# Setting up your DRAC account
+# Setting Up Your DRAC Account
 
 Follow the [Digital Research Alliance of Canada (DRAC) instructions](https://docs.mila.quebec/technical_reference/clusters/drac/), adapted to your position.
 

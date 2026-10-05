@@ -1,4 +1,4 @@
-# How to Write a Good Readme
+# How to Write a Good README
 
 ## What a README should be
 

@@ -21,7 +21,7 @@ These templates are not intended for large-scale libraries or applications that 
 
 Going forward (September 2026), only the `uv` template will be maintained.
 
-`Poetry` - the tool - can still be used, and converting from `uv` to `poetry` is now relatively
+`Poetry` - the tool - can still be used, and converting from `uv` to `poetry` is relatively
 simple since the standardization of the `pyproject.toml` file format
 (see [PEP621](https://peps.python.org/pep-0735/) and [PEP621](https://peps.python.org/pep-0621/)),
 as well as the use of coding agents like Claude Code.
@@ -36,14 +36,14 @@ If your project requires the use of `conda` environments, also consider the [lab
 
 To help you choose, here is a comparison:
 
-| Feature              | `uv`                                                                | `poetry`                                                                                                                                                                        |
-| :------------------- | :------------------------------------------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Maturity**         | Newer. Still evolving, potential for breaking changes.              | Mature, stable, and feature-complete.                                                                                                                                           |
-| **Speed**            | **Extremely fast.** A key design goal.                              | Slower, but generally acceptable for most projects.                                                                                                                             |
-| **Primary Use**      | Excellent all-in-one replacement for `pip`, `pip-tools`, `venv`.    | Strong, established workflow for **building and publishing** libraries.                                                                                                         |
-| **Environment Sync** | `uv sync` is the primary mechanism. Cannot sync with a `conda` env. | `poetry install` works well with most virtual envs (conda, pyenv, etc.).                                                                                                        |
-| **Python Version**   | **Manages Python versions** itself (e.g., `uv python install`).     | **Up until recently did not** manage Python versions, requiring an external tool (`pyenv`, `conda`). Newer versions allow similar functionality (e.g., `poetry python install`) |
-| **Adoption**         | Very strong adoption.                                               | Still extremely popular and a community standard.                                                                                                                               |
+| Feature              | `uv`                                                                | `poetry`                                                                                                    |
+| :------------------- | :------------------------------------------------------------------ | :---------------------------------------------------------------------------------------------------------- |
+| **Maturity**         | Newer. Still evolving, potential for breaking changes.              | Mature, stable, and feature-complete.                                                                       |
+| **Speed**            | **Extremely fast.** A key design goal.                              | Slower, but generally acceptable for most projects.                                                         |
+| **Primary Use**      | Excellent all-in-one replacement for `pip`, `pip-tools`, `venv`.    | Strong, established workflow for **building and publishing** libraries.                                     |
+| **Environment Sync** | `uv sync` is the primary mechanism. Cannot sync with a `conda` env. | `poetry install` works well with most virtual envs (conda, pyenv, etc.).                                    |
+| **Python Version**   | **Manages Python versions** itself (e.g., `uv python install`).     | **Since version 2.1**, can manage Python versions without an external tools (using `poetry python install`) |
+| **Adoption**         | Very strong adoption.                                               | Still extremely popular and a community standard.                                                           |
 
 **Recommendation:**
 
@@ -71,17 +71,17 @@ You must have a specific version of Python available to create your environment.
 
 Once you have a base environment (or a base Python install), you need to install `uv` or `poetry`.
 
-- [How to install uv](pkg_uv.md#install-uv)
-- [How to install poetry](pkg_poetry.md#installing-poetry)
-    - **Cluster Users:** Please read the [Poetry on a cluster](pkg_poetry.md#considerations-when-using-poetry-in-a-compute-cluster-environment) guide.
+- [How to install uv](../python/pkg_uv.md#install-uv)
+- [How to install poetry](../python/pkg_poetry.md#installing-poetry)
+    - **Cluster Users:** Please read the [Poetry on a cluster](../python/pkg_poetry.md#considerations-when-using-poetry-in-a-compute-cluster-environment) guide.
 
 ### 2. Environment Creation Guides
 
 For detailed instructions on creating a base environment in different systems, see the documentation:
 
-- [How to Create a Conda Environment](env_creation_conda.md)
-- [How to Create a Virtual Environment on the Mila Cluster](env_creation_mila.md)
-- [How to Create a Virtual Environment on DRAC](env_creation_drac.md)
+- [How to Create a Conda Environment](../python/env_creation_conda.md)
+- [How to Create a Virtual Environment on the Mila Cluster](../clusters/env_creation_mila.md)
+- [How to Create a Virtual Environment on DRAC](../clusters/env_creation_drac.md)
 
 ### Using Conda with the Poetry Template
 
@@ -117,7 +117,7 @@ If you need to install non-Python dependencies alongside your Python packages, y
     pre-commit install
     ```
 
-See the [Using conda with poetry](pkg_poetry.md#using-conda-with-poetry) guide for more details on managing conflicts and edge cases.
+See the [Using conda with poetry](../python/pkg_poetry.md#using-conda-with-poetry) guide for more details on managing conflicts and edge cases.
 
 ### 3. Install Dependencies
 
@@ -165,39 +165,10 @@ ______________________________________________________________________
 
 ## 🖥️ Cluster-Specific Setup (Mila & DRAC)
 
-Working on compute clusters often requires special considerations.
+Working on compute clusters often requires special considerations. See the
+[Compute Clusters](../clusters/index.md) section, in particular:
 
-### General Cluster Documentation
-
-- [How to Create a Virtual Environment on the Mila Cluster](env_creation_mila.md)
-- [How to Create a Virtual Environment on DRAC](env_creation_drac.md)
-- [Migrating to DRAC](env_migrating_to_drac.md)
-
-### DRAC Specific Installation Directives
-
-This section applies if you are working on DRAC nodes, especially those **without internet access** and you want to build your environment inside a compute job. On nodes with internet (like on the Rorqual cluster), you can follow the standard `Getting Started` guide.
-
-This process follows the official [DRAC documentation](https://docs.alliancecan.ca/wiki/Python#Creating_and_using_a_virtual_environment) for offline installation from pre-built wheels.
-
-It is common practice, though not enforced, to re-create your Python environment inside your job submission script.
-
-1. Create your environment as specified in [env_creation_drac.md](env_creation_drac.md). This typically involves loading a Python module and creating a `venv`.
-
-2. Activate the environment.
-
-3. Install your package and dependencies from the cluster's wheelhouse using `pip` with the `--no-index` flag.
-
-    ```bash
-    # Make sure your venv is active
-    # source /path/to/your/venv/bin/activate
-
-    # Install using pip from the pre-built wheels
-    pip install -e . --no-index
-    ```
-
-    **Limitations of this method:**
-
-    - This `pip` command will only install your **main dependencies** (from the `[project.dependencies]` section of `pyproject.toml`).
-    - It **cannot install optional dependency groups** (like `dev` or `docs`). You must manually install any required development tools (like `pytest`) using the same `pip install <tool> --no-index` command.
-
-Do note that there are also specific workarounds, both for `uv` and `poetry` instead of using `pip` like presented above.
+- [How to Create a Virtual Environment on the Mila Cluster](../clusters/env_creation_mila.md)
+- [How to Create a Virtual Environment on DRAC](../clusters/env_creation_drac.md),
+    including installing dependencies from DRAC's pre-built wheels with `pip` or `uv`
+- [How to Use Your Environment in DRAC Jobs](../clusters/env_drac_jobs.md)

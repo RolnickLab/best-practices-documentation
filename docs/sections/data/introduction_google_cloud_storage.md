@@ -1,4 +1,4 @@
-# Introduction to Google Cloud Storage
+# Downloading Data from Google Cloud Storage
 
 This documentation is a quick intro to how download data from Google Cloud Storage.
 

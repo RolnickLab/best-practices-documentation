@@ -1,4 +1,4 @@
-# Project Planning
+# How to Plan a Project
 
 ## How to plan a project and live to tell about it
 

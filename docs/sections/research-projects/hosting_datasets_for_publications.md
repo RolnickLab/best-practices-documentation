@@ -69,7 +69,7 @@ It can also be great for [model development, versioning](https://huggingface.co/
 - [Command Line Interface tool (CLI)](https://huggingface.co/docs/huggingface_hub/en/guides/cli)
 - [API documentation to upload data](https://huggingface.co/docs/huggingface_hub/en/guides/upload) (if need be or CLI doesn’t work for your use case)
 
-To know more about how to create datasets and fully profit from HuggingFace's features, [see this page](hugging_face.md).
+To learn how to structure your dataset and make full use of Hugging Face's features, see [Publishing Datasets on Hugging Face](../data/hugging_face.md).
 
 #### Size of dataset
 

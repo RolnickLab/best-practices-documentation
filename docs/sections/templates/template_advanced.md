@@ -35,7 +35,7 @@ To help you choose between the two primary build tools, here is a comparison:
 
 | Feature              | `uv`                                                                | `poetry`                                                                                                                                                                        |
 | :------------------- | :------------------------------------------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Maturity**         | Newer. Still evolving, potential for breaking changes.              | Mature, stable, and feature-complete.                                                                                                                                           |
+| **Maturity**         | Actively developed; minor releases can still change behavior.       | Mature, stable, and feature-complete.                                                                                                                                           |
 | **Speed**            | **Extremely fast.** A key design goal.                              | Slower, but generally acceptable for most projects.                                                                                                                             |
 | **Primary Use**      | Excellent all-in-one replacement for `pip`, `pip-tools`, `venv`.    | Strong, established workflow for **building and publishing** libraries.                                                                                                         |
 | **Environment Sync** | `uv sync` is the primary mechanism. Cannot sync with a `conda` env. | `poetry install` works well with most virtual envs (conda, pyenv, etc.).                                                                                                        |
@@ -81,9 +81,9 @@ Depending on your chosen stack, install the necessary system tools using the pro
 
 Alternatively, you can consult the manual installation guides:
 
-- [How to install uv](pkg_uv.md#install-uv)
-- [How to install poetry](pkg_poetry.md#installing-poetry)
-    - **Cluster Users:** Please read the [Poetry on a cluster](pkg_poetry.md#considerations-when-using-poetry-in-a-compute-cluster-environment) guide.
+- [How to install uv](../python/pkg_uv.md#install-uv)
+- [How to install poetry](../python/pkg_poetry.md#installing-poetry)
+    - **Cluster Users:** Please read the [Poetry on a cluster](../python/pkg_poetry.md#considerations-when-using-poetry-in-a-compute-cluster-environment) guide.
 
 ### 3. Install Dependencies
 
@@ -119,9 +119,9 @@ Examples:
 
 Note: If you need to manually create base environments, you can consult the specific guides:
 
-- [How to Create a Conda Environment](env_creation_conda.md)
-- [How to Create a Virtual Environment on the Mila Cluster](env_creation_mila.md)
-- [How to Create a Virtual Environment on DRAC](env_creation_drac.md)
+- [How to Create a Conda Environment](../python/env_creation_conda.md)
+- [How to Create a Virtual Environment on the Mila Cluster](../clusters/env_creation_mila.md)
+- [How to Create a Virtual Environment on DRAC](../clusters/env_creation_drac.md)
 
 Alternatively, with your environment active and your build tool installed, you can install the project dependencies directly without the Makefile if you want more control.
 
@@ -201,9 +201,7 @@ The configurations can be found in the [noxfile.py](https://github.com/RolnickLa
 
 For more information about how `nox` is used in this project, see [Nox session descriptions](tools_nox.md).
 
-### Experimental targets
-
-The `ruff` tool is now also available in the makefile. This tool is not yet integrated into the `pre-commit` configuration and should be used, optionally, as a complement to the other code quality tools.
+### Ruff specific targets
 
 To run linting using `ruff`:
 
@@ -229,43 +227,10 @@ ______________________________________________________________________
 
 ## 🖥️ Cluster-Specific Setup (Mila & DRAC)
 
-Working on compute clusters often requires special considerations.
+Working on compute clusters often requires special considerations. See the
+[Compute Clusters](../clusters/index.md) section, in particular:
 
-### General Cluster Documentation
-
-- [How to Create a Virtual Environment on the Mila Cluster](env_creation_mila.md)
-- [How to Create a Virtual Environment on DRAC](env_creation_drac.md)
-- [Migrating to DRAC](env_migrating_to_drac.md)
-
-### DRAC Specific Installation Directives
-
-This section applies if you are working on DRAC nodes, especially those **without internet access** and you want to build your environment inside a compute job. On nodes with internet (like on the Rorqual cluster), you can follow the standard `Getting Started` guide.
-
-This process follows the official [DRAC documentation](https://docs.alliancecan.ca/wiki/Python#Creating_and_using_a_virtual_environment) for offline installation from pre-built wheels.
-
-It is common practice, though not enforced, to re-create your Python environment inside your job submission script.
-
-1. Create your environment as specified in [env_creation_drac.md](env_creation_drac.md). This typically involves loading a Python module and creating a `venv`.
-
-2. Activate the environment.
-
-3. Install your package and dependencies from the cluster's wheelhouse using `pip` with the `--no-index` flag.
-
-    ```bash
-    # Make sure your venv is active
-    # source /path/to/your/venv/bin/activate
-
-    # Install using pip from the pre-built wheels
-    pip install -e . --no-index
-    ```
-
-    **Limitations of this method:**
-
-    - This `pip` command will only install your **main dependencies** (from the `[project.dependencies]` section of `pyproject.toml`).
-    - It **cannot install optional dependency groups** (like `dev` or `docs`). You must manually install any required development tools (like `pytest`) using the same `pip install <tool> --no-index` command.
-
-> **💡 Note on Workarounds:**
-> Instead of using `pip` as presented above, there are specific workarounds available for both package managers:
->
-> - **For `uv`:** See the [Installing DRAC custom wheels with uv](pkg_uv.md#installing-drac-custom-wheels) section for a more integrated approach using `uv sync --offline`.
-> - **For `poetry`:** Refer to the dependency management notes in [How to Create a Virtual Environment on DRAC](env_creation_drac.md#managing-dependencies-on-drac).
+- [How to Create a Virtual Environment on the Mila Cluster](../clusters/env_creation_mila.md)
+- [How to Create a Virtual Environment on DRAC](../clusters/env_creation_drac.md),
+    including installing dependencies from DRAC's pre-built wheels with `pip` or `uv`
+- [How to Use Your Environment in DRAC Jobs](../clusters/env_drac_jobs.md)

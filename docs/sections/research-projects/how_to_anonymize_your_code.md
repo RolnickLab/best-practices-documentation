@@ -1,4 +1,4 @@
-# How to Anonymize your Code for Publications
+# How to Anonymize Your Code for Publications
 
 ## Things to search for
 

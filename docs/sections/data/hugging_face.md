@@ -1,6 +1,25 @@
-# Hugging Face Datasets Documentation
+# Publishing Datasets on Hugging Face
 
-## Useful link
+## What is Hugging Face
+
+The [Hugging Face Hub](https://huggingface.co/docs/hub/en/index) is a platform for hosting
+and sharing machine learning datasets, models and demos. Each dataset is a Git-based
+repository with a dataset card (its `README.md`) describing the content. Anyone can then
+load it with the [`datasets`](https://huggingface.co/docs/datasets/en/index) Python library.
+
+## Why and how can it be useful
+
+It is the lab's recommended option for hosting publication datasets: it provides
+versioning and generates Croissant metadata. See
+[Hosting Datasets for Publications](../research-projects/hosting_datasets_for_publications.md#huggingface)
+for how it compares to other hosting options.
+
+If your repository follows the Hub's structure and naming conventions (linked below), the
+Hub detects your splits and file formats automatically. Users can then preview the data in
+the browser and load it with `load_dataset("<org>/<dataset-name>")`, without a custom
+loading script.
+
+## Links
 
 - [Dataset repository structure](https://huggingface.co/docs/datasets/en/repository_structure)
 - [How to fill the Dataset Card (README)](https://huggingface.co/docs/hub/en/datasets-cards)

@@ -1,4 +1,4 @@
-# Managing Paths and Other File and Folder Wizardry
+# How to Manage Paths and Other File and Folder Wizardry
 
 ## Managing Paths
 
