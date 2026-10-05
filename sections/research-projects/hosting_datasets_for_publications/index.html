@@ -1,0 +1,2158 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Rolnick Lab Best Practices and Documentation">
+      
+      
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../how_to_anonymize_your_code/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.7.5">
+    
+    
+      
+        <title>Hosting Datasets for Publications - Rolnick Lab Best Practices</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../css/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#hosting-datasets-for-publications" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Rolnick Lab Best Practices" class="md-header__button md-logo" aria-label="Rolnick Lab Best Practices" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Rolnick Lab Best Practices
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Hosting Datasets for Publications
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/RolnickLab/best-practices-documentation" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Rolnick Lab Best Practices" class="md-nav__button md-logo" aria-label="Rolnick Lab Best Practices" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Rolnick Lab Best Practices
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/RolnickLab/best-practices-documentation" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Home
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rolnick Lab Documentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../clusters/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compute Clusters
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_1_2" id="__nav_1_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Compute Clusters
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../clusters/setting_up_drac_account/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setting Up Your DRAC Account
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../clusters/which_cluster_should_i_use/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Which Compute Cluster Should You Use
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../clusters/env_creation_mila/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to Create a Virtual Environment on the Mila Cluster
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../clusters/env_creation_drac/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to Create a Virtual Environment on DRAC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../clusters/env_drac_jobs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to Use Your Environment in DRAC Jobs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../python/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python Development
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_1_3" id="__nav_1_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python Development
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../python/env_creation_conda/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to Create a Conda Environment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../python/managing_paths_and_folders_in_your_code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to Manage Paths and Other File and Folder Wizardry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../python/pkg_poetry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Managing Dependencies with Poetry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../python/pkg_uv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Managing Dependencies with uv
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../python/python_programming_resources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python Resources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../templates/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab Templates
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_1_4" id="__nav_1_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Lab Templates
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../templates/config_management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../templates/template_advanced/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project Templates - Advanced
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../templates/template_basic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project Templates - Basic
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../templates/tools_nox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running QA Sessions with Nox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research Projects
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_1_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Research Projects
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hosting Datasets for Publications
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hosting Datasets for Publications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#is-this-documentation-for-me" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Is this documentation for me?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#plan-your-publication-early" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plan your publication early
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#things-to-consider-when-choosing-where-to-host-your-dataset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Things to consider when choosing where to host your dataset
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-can-i-host-my-dataset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where can I host my dataset?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Where can I host my dataset?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#huggingface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HuggingFace
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="HuggingFace">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#size-of-dataset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Size of dataset
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#licensing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Licensing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#privacy-and-anonymity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Privacy and anonymity
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#milas-google-drive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mila’s Google Drive
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Mila’s Google Drive">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#size-of-dataset_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Size of dataset
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#licensing_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Licensing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#privacy-and-anonymity_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Privacy and anonymity
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#zenodo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zenodo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Zenodo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#size-of-dataset_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Size of dataset
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#licensing_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Licensing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#privacy-and-anonymity_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Privacy and anonymity
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#figshare" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Figshare
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Figshare">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#size-of-dataset_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Size of dataset
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#licensing_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Licensing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#privacy-and-anonymity_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Privacy and anonymity
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#google-or-dropbox-personalanonymous-accounts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Google or Dropbox (personal/anonymous accounts)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Google or Dropbox (personal/anonymous accounts)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#size-of-dataset_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Size of dataset
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#licensing_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Licensing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#privacy-and-anonymity_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Privacy and anonymity
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how_to_anonymize_your_code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to Anonymize Your Code for Publications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how_to_write_a_good_readme/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to Write a Good README
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../project_planning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to Plan a Project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../data/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Storage & Discovery
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_1_6" id="__nav_1_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Data Storage & Discovery
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../data/hugging_face/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Publishing Datasets on Hugging Face
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../data/introduction_google_cloud_storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Downloading Data from Google Cloud Storage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../data/pystac/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Finding and Cataloging Geospatial Data with STAC (pystac)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#is-this-documentation-for-me" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Is this documentation for me?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#plan-your-publication-early" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plan your publication early
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#things-to-consider-when-choosing-where-to-host-your-dataset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Things to consider when choosing where to host your dataset
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-can-i-host-my-dataset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where can I host my dataset?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Where can I host my dataset?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#huggingface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HuggingFace
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="HuggingFace">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#size-of-dataset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Size of dataset
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#licensing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Licensing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#privacy-and-anonymity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Privacy and anonymity
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#milas-google-drive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mila’s Google Drive
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Mila’s Google Drive">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#size-of-dataset_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Size of dataset
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#licensing_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Licensing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#privacy-and-anonymity_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Privacy and anonymity
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#zenodo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zenodo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Zenodo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#size-of-dataset_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Size of dataset
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#licensing_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Licensing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#privacy-and-anonymity_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Privacy and anonymity
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#figshare" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Figshare
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Figshare">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#size-of-dataset_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Size of dataset
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#licensing_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Licensing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#privacy-and-anonymity_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Privacy and anonymity
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#google-or-dropbox-personalanonymous-accounts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Google or Dropbox (personal/anonymous accounts)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Google or Dropbox (personal/anonymous accounts)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#size-of-dataset_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Size of dataset
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#licensing_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Licensing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#privacy-and-anonymity_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Privacy and anonymity
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="hosting-datasets-for-publications">Hosting Datasets for Publications<a class="headerlink" href="#hosting-datasets-for-publications" title="Permanent link">#</a></h1>
+<h2 id="is-this-documentation-for-me">Is this documentation for me?<a class="headerlink" href="#is-this-documentation-for-me" title="Permanent link">#</a></h2>
+<ul>
+<li>Will you be publishing your work at some point?</li>
+<li>Will you need to distribute your datasets to people or organizations outside of Mila?</li>
+<li>Does that dataset need to be publicly accessible?</li>
+</ul>
+<p>If you answered <strong><em>“yes”</em></strong>, <strong><em>“maybe”</em></strong> or <strong><em>“I don’t know”</em></strong> to any of these questions, please keep reading!</p>
+<p>Ok, so what does <strong><em>publishing a dataset</em></strong> even mean?</p>
+<p>When submitting to a conference like Neurips, especially on the dataset track, you need to make your dataset available to the reviewers.</p>
+<p>For example, here is a relevant link for the guidelines of Neurips 2025:</p>
+<ul>
+<li><a href="https://neurips.cc/Conferences/2025/CallForDatasetsBenchmarks">https://neurips.cc/Conferences/2025/CallForDatasetsBenchmarks</a></li>
+</ul>
+<p>As soon as you know you want to publish your dataset, find out the guidelines associated with the conference/journal you are aiming for.</p>
+<p>Publishing a dataset usually requires 3 elements:</p>
+<ul>
+<li>The dataset</li>
+<li>Metadata for the dataset</li>
+<li>A License for the dataset</li>
+</ul>
+<h2 id="plan-your-publication-early">Plan your publication early<a class="headerlink" href="#plan-your-publication-early" title="Permanent link">#</a></h2>
+<ul>
+<li>Start planning how you will publish your dataset as soon as it takes shape.</li>
+<li>Hosting large datasets is a complex task.</li>
+<li>Familiarize yourself with your chosen hosting provider early to ensure a smooth process.</li>
+</ul>
+<h2 id="things-to-consider-when-choosing-where-to-host-your-dataset">Things to consider when choosing where to host your dataset<a class="headerlink" href="#things-to-consider-when-choosing-where-to-host-your-dataset" title="Permanent link">#</a></h2>
+<ul>
+<li>How big is the dataset?</li>
+<li>How many files do I have?</li>
+<li>How big are the individual files in the dataset?</li>
+<li>What are my metadata requirements?<ul>
+<li>Ex.<ul>
+<li><a href="https://docs.mlcommons.org/croissant/docs/croissant-spec.html">Croissant</a> for Neurips submissions</li>
+<li><a href="https://stacspec.org/en/about/stac-spec/">STAC</a> for geospatial data</li>
+<li><a href="https://github.com/Kaggle/kaggle-api/wiki/Dataset-Metadata">Kaggle</a> metadata specification (which uses the <a href="https://specs.frictionlessdata.io//data-package/">Data Package spec</a>)</li>
+</ul>
+</li>
+<li>There is no unified metadata format yet and the requirements can vary by publication/conference and also by data source.</li>
+</ul>
+</li>
+<li>Do I have licensing obligations?<ul>
+<li>Where does my data come from?</li>
+<li>What is its current license?</li>
+<li>Is commercial use allowed or not?</li>
+<li><a href="https://choosealicense.com/">https://choosealicense.com/</a></li>
+</ul>
+</li>
+</ul>
+<h2 id="where-can-i-host-my-dataset">Where can I host my dataset?<a class="headerlink" href="#where-can-i-host-my-dataset" title="Permanent link">#</a></h2>
+<p>In the following section, you will find information about:</p>
+<ul>
+<li>General description, and documentation links for the provider</li>
+<li>Dataset size restrictions</li>
+<li>Licensing restrictions</li>
+<li>Privacy and anonymity concerns for said provider</li>
+</ul>
+<h3 id="huggingface">HuggingFace<a class="headerlink" href="#huggingface" title="Permanent link">#</a></h3>
+<p>HuggingFace can be a great choice and currently the one we recommend the most; it has a robust API and tooling, and is already using the <a href="https://docs.mlcommons.org/croissant/docs/croissant-spec.html">Croissant metadata specification</a>, which is now a required standard for Neurips.</p>
+<p>It also provides versioning for your dataset, which can also be useful while developing your model(s).</p>
+<p>It can also be great for <a href="https://huggingface.co/docs/hub/en/models-uploading">model development, versioning</a> and <a href="https://huggingface.co/docs/hub/en/spaces-overview">even deployment</a> (though quite limited on the free tier).</p>
+<ul>
+<li><a href="https://huggingface.co/docs/huggingface_hub/en/quick-start">Quick start</a></li>
+<li><a href="https://huggingface.co/docs/huggingface_hub/en/guides/repository">How to manage your HuggingFace repository</a></li>
+<li><a href="https://huggingface.co/docs/huggingface_hub/en/guides/cli">Command Line Interface tool (CLI)</a></li>
+<li><a href="https://huggingface.co/docs/huggingface_hub/en/guides/upload">API documentation to upload data</a> (if need be or CLI doesn’t work for your use case)</li>
+</ul>
+<p>To learn how to structure your dataset and make full use of Hugging Face's features, see <a href="../../data/hugging_face/">Publishing Datasets on Hugging Face</a>.</p>
+<h4 id="size-of-dataset">Size of dataset<a class="headerlink" href="#size-of-dataset" title="Permanent link">#</a></h4>
+<p>Officially, no limit on total size or number of files, but going too far will probably trigger an email and/or warning. If your dataset is bigger than 300 GBs, however, you need to contact them to ask for more storage,
+<a href="https://huggingface.co/docs/hub/storage-limits#sharing-large-datasets-on-the-hub">please contact HuggingFace early!</a>.</p>
+<p>Known datasets go in the hundreds of GBs, but max file size should be below 50GB (reports of problems even above 40GB) It is recommended to split larger files into chunks of 20GB or less (<a href="https://huggingface.co/docs/hub/en/repositories-recommendations">Repository limitations and recommendations</a>)</p>
+<p>The pro subscription, at the cost of $9 USD per month, to go over the 300GB limit.</p>
+<h4 id="licensing">Licensing<a class="headerlink" href="#licensing" title="Permanent link">#</a></h4>
+<p>No restrictions on license choice.</p>
+<h4 id="privacy-and-anonymity">Privacy and anonymity<a class="headerlink" href="#privacy-and-anonymity" title="Permanent link">#</a></h4>
+<p>Datasets can be private and anonymous. Datasets can be transferred from user to user quite easily.</p>
+<p>However, privacy goes through user permissions. Therefore, to conform to the accessibility requirements for publications like Neurips, your Dataset needs to be public (at least for the review period).</p>
+<p>Public datasets appear on the <a href="https://huggingface.co/datasets">Datasets page</a> and are therefore discoverable without a direct link, which can be an issue if you require that your dataset be fully accessible (no user permissions) without being discoverable.</p>
+<h3 id="milas-google-drive">Mila’s Google Drive<a class="headerlink" href="#milas-google-drive" title="Permanent link">#</a></h3>
+<p>The procedure can be found here : <a href="https://docs.mila.quebec/technical_reference/general_theory/datasets/#publicly-share-a-mila-dataset">https://docs.mila.quebec/technical_reference/general_theory/datasets/#publicly-share-a-mila-dataset</a></p>
+<p>Do note that the <strong>Academic Torrent</strong> is not available for the time being.</p>
+<p>Uploading to Mila’s Google Drive can be fast as the upload is done directly from the Cluster’s storage drives by the ID team (Innovation and Development team). It does come with limitations, however.</p>
+<h4 id="size-of-dataset_1">Size of dataset<a class="headerlink" href="#size-of-dataset_1" title="Permanent link">#</a></h4>
+<p>Requests to host datasets on Mila’s Google Drive may get declined due to dataset size. Current hosted datasets are in the few dozens GBs and, baring exceptions, are smaller than 100 GB.</p>
+<p>Be sure to check with the ID team (Innovation and Development team) if your dataset can be accepted before considering your choice set.</p>
+<h4 id="licensing_1">Licensing<a class="headerlink" href="#licensing_1" title="Permanent link">#</a></h4>
+<p>No restrictions on license choice, but must be added manually (either as a file or your dataset’s metadata).</p>
+<h4 id="privacy-and-anonymity_1">Privacy and anonymity<a class="headerlink" href="#privacy-and-anonymity_1" title="Permanent link">#</a></h4>
+<p>Datasets are shared through a user account belonging to an ID team member. This kind of sharing is therefore not anonymous and there is currently no procedure to make it so.</p>
+<p>Mila’s Google Drive is therefore not recommended for publications like Neurips for the double-blind review phase.</p>
+<h3 id="zenodo">Zenodo<a class="headerlink" href="#zenodo" title="Permanent link">#</a></h3>
+<p>Zenodo is a robust platform to share datasets. No license restrictions on what you can assign to your dataset (even custom licenses). Allows for DOI creation/assignment.</p>
+<p>Zenodo also allows for dataset versioning.</p>
+<ul>
+<li><a href="https://about.zenodo.org/">What is Zenodo</a></li>
+<li><a href="https://github.com/dgraziotin/disclose-data-dbr-first-then-opendata#double-blind-data-submission-on-zenodo">Guide on how to publish datasets for double-blind review with Zenodo</a></li>
+<li><a href="https://help.zenodo.org/docs/deposit/create-new-upload/">Zenodo documentation on how to upload data</a></li>
+<li><a href="https://developers.zenodo.org/">Zenodo API</a><ul>
+<li>IMPORTANT! Using Python’s <strong><em>requests</em></strong> library is reported to be problematic for large datasets; using <strong><em>curl</em></strong> usually gives better results<ul>
+<li><a href="https://developers.zenodo.org/?shell#introduction">https://developers.zenodo.org/?shell#introduction</a></li>
+<li><a href="https://github.com/jhpoelen/zenodo-upload">https://github.com/jhpoelen/zenodo-upload</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h4 id="size-of-dataset_2">Size of dataset<a class="headerlink" href="#size-of-dataset_2" title="Permanent link">#</a></h4>
+<ul>
+<li>50 GB per dataset, and 100 files</li>
+<li>However, it is possible to create many datasets per account<ul>
+<li>Therefore, you could create a first Zenodo dataset item with your full dataset description and links to other Zenodo dataset items</li>
+</ul>
+</li>
+</ul>
+<h4 id="licensing_2">Licensing<a class="headerlink" href="#licensing_2" title="Permanent link">#</a></h4>
+<p>No restrictions on license choice.</p>
+<h4 id="privacy-and-anonymity_2">Privacy and anonymity<a class="headerlink" href="#privacy-and-anonymity_2" title="Permanent link">#</a></h4>
+<p>Anonymity is possible as the username is not visible, and author name is editable.</p>
+<p>However, privacy goes through user permissions. Therefore, to conform to the accessibility requirements for publications like Neurips, your Dataset needs to be public (at least for the review period).</p>
+<p>Draft datasets on Zenodo cannot be shared with unauthenticated users; they must be published. Public published datasets can appear on the <a href="https://zenodo.org/">Main page</a>, are searchable and are therefore discoverable without a direct link, which can be an issue if you require that your dataset be fully accessible (no user permissions) without it being discoverable.</p>
+<h3 id="figshare">Figshare<a class="headerlink" href="#figshare" title="Permanent link">#</a></h3>
+<p>Figshare is an effective platform to share datasets. Allows for DOI creation/assignment and private links.</p>
+<ul>
+<li><a href="https://info.figshare.com/about/">What is Figshare</a></li>
+<li><a href="https://github.com/dgraziotin/disclose-data-dbr-first-then-opendata?tab=readme-ov-file#double-blind-data-submission-on-figshare">Guide on how to publish a dataset for double-blind review using Figshare</a></li>
+<li><a href="https://info.figshare.com/user-guide-category/uploading-and-managing-files/">Figshare documentation on how to upload data</a></li>
+<li><a href="https://docs.figshare.com/">Figshare API</a></li>
+</ul>
+<h4 id="size-of-dataset_3">Size of dataset<a class="headerlink" href="#size-of-dataset_3" title="Permanent link">#</a></h4>
+<ul>
+<li>Storage quota per user : 20 BG</li>
+<li>Max file size: 20 GB</li>
+<li><a href="https://info.figshare.com/user-guide/account-limits/">https://info.figshare.com/user-guide/account-limits/</a></li>
+</ul>
+<h4 id="licensing_3">Licensing<a class="headerlink" href="#licensing_3" title="Permanent link">#</a></h4>
+<p>Non-commercial licenses aren’t available by default on the free license, and you are not guaranteed to be able to obtain permission to use one : <a href="https://info.figshare.com/user-guide/figshare-policies/#copyright">https://info.figshare.com/user-guide/figshare-policies/#copyright</a></p>
+<h4 id="privacy-and-anonymity_3">Privacy and anonymity<a class="headerlink" href="#privacy-and-anonymity_3" title="Permanent link">#</a></h4>
+<p>Anonymity is possible as the username is not visible, and author name is editable.</p>
+<p>Contrary to Zenodo, it is possible to share draft datasets that can be accessible without the need for the reviewer to create a user account  (through the use of private links), while also not being discoverable.</p>
+<h3 id="google-or-dropbox-personalanonymous-accounts">Google or Dropbox (personal/anonymous accounts)<a class="headerlink" href="#google-or-dropbox-personalanonymous-accounts" title="Permanent link">#</a></h3>
+<p>This option can be considered when there can be no compromise of privacy and anonymity. The user interface is intuitive, but if your dataset is too large to be moved out of the cluster storage it’s in, you will have to upload it using the corresponding API.</p>
+<p>Be sure to try it out with a smaller file first.</p>
+<ul>
+<li><a href="https://developers.google.com/drive/api/guides/manage-uploads#python">Google API to upload programmatically</a></li>
+<li><a href="https://www.dropbox.com/developers/documentation/http/documentation">Dropbox API to upload programmatically</a></li>
+</ul>
+<h4 id="size-of-dataset_4">Size of dataset<a class="headerlink" href="#size-of-dataset_4" title="Permanent link">#</a></h4>
+<p>Limited by account subscription, which is likely necessary for any substantially large datasets.</p>
+<ul>
+<li><a href="https://one.google.com/about/plans?g1_landing_page=0">Google Drive pricing</a></li>
+<li><a href="https://www.dropbox.com/plans/storage">Dropbox pricing</a></li>
+</ul>
+<h4 id="licensing_4">Licensing<a class="headerlink" href="#licensing_4" title="Permanent link">#</a></h4>
+<p>No restrictions of license choice, but must be added manually (either as a file or your dataset’s metadata).</p>
+<h4 id="privacy-and-anonymity_4">Privacy and anonymity<a class="headerlink" href="#privacy-and-anonymity_4" title="Permanent link">#</a></h4>
+<p>Anonymity is possible, but only by creating a new/anonymous account that can’t be linked back to you. This is because the username used to upload the dataset will be visible by the person downloading it.</p>
+<p>The download links are truly private however, since they are available only through the links and not <em>discoverable</em>, either via search engines</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["content.code.copy", "toc.follow", "navigation.tracking"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>
