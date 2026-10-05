@@ -6,10 +6,10 @@
         - [How to Create a Virtual Environment on DRAC](sections/clusters/env_creation_drac.md)
         - [How to Use Your Environment in DRAC Jobs](sections/clusters/env_drac_jobs.md)
     - [Python Development](sections/python/index.md)
-        - sections/python/\*.md
+        - sections/python/*.md
     - [Lab Templates](sections/templates/index.md)
-        - sections/templates/\*.md
+        - sections/templates/*.md
     - [Research Projects](sections/research-projects/index.md)
-        - sections/research-projects/\*.md
+        - sections/research-projects/*.md
     - [Data Storage & Discovery](sections/data/index.md)
-        - sections/data/\*.md
+        - sections/data/*.md
