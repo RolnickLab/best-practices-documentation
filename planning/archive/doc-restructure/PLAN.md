@@ -17,14 +17,14 @@ Organize the site by topic so related pages live together. Apply Diátaxis per p
 
 Filenames are kept to limit churn; only folders change, except for merged pages.
 
-| Section (folder)                         | Pages (in nav order)                                                                                                                 |
-| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| Home (`index.md`)                        | Onboarding journey, Slack channels, tech talks, useful repositories                                                                  |
-| Compute Clusters (`clusters/`)           | `setting_up_drac_account`, `which_cluster_should_i_use`, `env_creation_mila`, `env_creation_drac`, `env_drac_jobs`                   |
-| Python Development (`python/`)           | `pkg_uv`, `pkg_poetry`, `env_creation_conda`, `tools_nox`, `managing_paths_and_folders_in_your_code`, `python_programming_resources` |
-| Lab Templates (`templates/`)             | `template_basic`, `template_advanced`, `config_management`                                                                           |
-| Research Projects (`research-projects/`) | `project_planning`, `how_to_write_a_good_readme`, `how_to_anonymize_your_code`, `hosting_datasets_for_publications`                  |
-| Data Storage & Discovery (`data/`)       | `introduction_google_cloud_storage`, `hugging_face`, `pystac`                                                                        |
+| Section (folder)                         | Pages (in nav order)                                                                                                    |
+| ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Home (`index.md`)                        | Onboarding journey, Slack channels, tech talks, useful repositories                                                     |
+| Compute Clusters (`clusters/`)           | `setting_up_drac_account`, `which_cluster_should_i_use`, `env_creation_mila`, `env_creation_drac`, `env_drac_jobs`      |
+| Python Development (`python/`)           | `pkg_uv`, `pkg_poetry`, `env_creation_conda`, `managing_paths_and_folders_in_your_code`, `python_programming_resources` |
+| Lab Templates (`templates/`)             | `template_basic`, `template_advanced`, `config_management`, `tools_nox`                                                 |
+| Research Projects (`research-projects/`) | `project_planning`, `how_to_write_a_good_readme`, `how_to_anonymize_your_code`, `hosting_datasets_for_publications`     |
+| Data Storage & Discovery (`data/`)       | `introduction_google_cloud_storage`, `hugging_face`, `pystac`                                                           |
 
 Removed by merge (Phase 2): `env_migrating_to_drac`. Renamed (Phase 2):
 `managing_drac_deps_with_uv` to `env_drac_jobs`.
@@ -104,6 +104,10 @@ Checkpoint: validate, summarize, wait for approval and commit.
 5. Cross-link `hugging_face.md` and `hosting_datasets_for_publications.md`: add a link from
     `hugging_face.md` to the hosting guide, and replace the "see this page" link text in
     `hosting_datasets_for_publications.md` with descriptive text.
+6. Move `tools_nox.md` from `python/` to `templates/`: it documents the advanced template's
+    `noxfile.py` and Makefile sessions (misplaced in Phase 1).
+7. Add `pystac-client` to `pystac.md`: STAC API search needs it, and the `data/` index
+    promises search.
 
 Checkpoint: validate, summarize, wait for approval and commit.
 

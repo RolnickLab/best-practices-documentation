@@ -1,4 +1,4 @@
-# Package Managers - Poetry
+# Managing Dependencies with Poetry
 
 Poetry is a robust, proven and well maintained package and python version management tool. It is well known in both the ML and the software community.
 

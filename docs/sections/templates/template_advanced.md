@@ -199,7 +199,7 @@ Behind the scenes, the targets in this section make use of the [Nox automation t
 
 The configurations can be found in the [noxfile.py](https://github.com/RolnickLab/lab-advanced-template/blob/main/noxfile.py) file.
 
-For more information about how `nox` is used in this project, see [Nox session descriptions](../python/tools_nox.md).
+For more information about how `nox` is used in this project, see [Nox session descriptions](tools_nox.md).
 
 ### Experimental targets
 

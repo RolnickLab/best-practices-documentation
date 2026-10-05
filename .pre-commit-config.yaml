@@ -69,7 +69,7 @@ repos:
     - mdformat-gfm
     - mdformat-gfm-alerts
     - mdformat-mkdocs
-    exclude: docs/SUMMARY.md
+    exclude: ^(docs/SUMMARY\.md|planning/archive/)
 
 
 # sets up .pre-commit-ci.yaml to ensure pre-commit dependencies stay up to date

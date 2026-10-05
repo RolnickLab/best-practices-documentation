@@ -6,6 +6,11 @@ ______________________________________________________________________
 
 <!-- (New changes here in list form) -->
 
+- Restructure site into topic-based sections: Compute Clusters, Python Development, Lab Templates, Research Projects, Data Storage & Discovery. Page URLs have changed
+- Consolidate DRAC environment docs into `env_creation_drac.md` and new `env_drac_jobs.md`
+- Fix copy-venv job script, which silently used the original environment with recent `virtualenv` versions
+- Retitle pages to name the task, and fill intro sections of the Hugging Face and STAC pages
+
 ## [2026.9.0](https://github.com/RolnickLab/best-practices-documentation/tree/2026.9.0) (2026-09-24)
 
 ______________________________________________________________________

@@ -1,4 +1,4 @@
-# Tools - Nox
+# Running QA Sessions with Nox
 
 [The lab advanced template](https://github.com/RolnickLab/lab-advanced-template) uses [Nox](https://nox.thea.codes/en/stable/) to manage QA automation.
 

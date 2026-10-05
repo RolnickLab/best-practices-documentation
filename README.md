@@ -91,8 +91,8 @@ Navigate to the relevant directory and create/update your Markdown (`.md`) files
 | :--------------------------------- | :---------------------------------------------------- |
 | `docs/index.md`                    | Landing page.                                         |
 | `docs/sections/clusters/`          | Mila and DRAC accounts, cluster choice, environments. |
-| `docs/sections/python/`            | Package managers, dev tools, Python resources.        |
-| `docs/sections/templates/`         | Lab project templates and their configuration.        |
+| `docs/sections/python/`            | Package managers, environments, Python resources.     |
+| `docs/sections/templates/`         | Lab project templates, their configuration and tools. |
 | `docs/sections/research-projects/` | Project planning and publication preparation.         |
 | `docs/sections/data/`              | Data storage, sharing and discovery tools.            |
 

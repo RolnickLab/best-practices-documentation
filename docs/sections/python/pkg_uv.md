@@ -1,4 +1,4 @@
-# Package Managers - UV
+# Managing Dependencies with uv
 
 `uv` is an alternative tool for dependency management, like `poetry` and `conda`.
 It is blazingly fast and also comes with the possibility of getting access to
@@ -18,7 +18,7 @@ you'll find yourself rapidly limited in what you can do.
 
 ## Getting started
 
-The only thing you have to do is start your project off from the template, as described in the [template initialization guide](../templates/template_basic.md#-choosing-your-flavor-uv-vs-poetry),
+The only thing you have to do is start your project off from the template, as described in the [template initialization guide](../templates/template_basic.md#choosing-your-flavor-uv-vs-poetry),
 and then replace the contents of the
 `pyproject.toml` file with the one present in this branch.
 
@@ -26,9 +26,15 @@ and then replace the contents of the
 
 `uv` first needs to be installed.
 
-The recommended way to install `uv` is with `pipx`.
+The recommended way is to install the installation script.
 
 On your personal computer, you can do the following:
+
+```shell
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+Alternatively, you can use the following commands if you prefer to use `pipx`
 
 ```shell
 pip install pipx
