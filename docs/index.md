@@ -8,7 +8,7 @@ _For additions, modifications or mistake correction, [please open an issue here]
 
 - Setting up your accounts
 
-    - [Mila IT Onboarding](https://sites.google.com/mila.quebec/mila-intranet/it-infrastructure/it-onboarding-training) _(must be logged in your Mila Email account)_
+    - [Mila IT Onboarding](https://sites.google.com/mila.quebec/mila-intranet/it-infrastructure/it-onboarding-training) _(must be logged in to your Mila email account)_
     - [Setting up your DRAC account](sections/clusters/setting_up_drac_account.md)
 
 - Starting your first project

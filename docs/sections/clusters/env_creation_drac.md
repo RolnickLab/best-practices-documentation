@@ -132,13 +132,9 @@ The first two approaches are simple, but using a mix of dependency sources will
 require careful tracking and documentation.
 
 Dependencies intended to be installed from pre-built wheels should go in the main
-dependency section of the `pyproject.toml` file, while other
-dependencies should be added to an optional dependency group, which can then be installed
-with `poetry` or `uv`.
-
-For example, in a project using `poetry`, dependencies intended to be installed from
-DRAC's pre-built wheels should be added manually in the `[tool.poetry.dependencies]`
-section of the `pyproject.toml` file.
+dependency section of the `pyproject.toml` file (`[tool.poetry.dependencies]` in a
+`poetry` project, added manually), while other dependencies should be added to an optional
+dependency group, which can then be installed with `poetry` or `uv`.
 
 ### Installing pre-built wheels with pip
 
@@ -157,57 +153,53 @@ Limitations of this method:
 
 - This `pip` command only installs your **main dependencies** (from the
     `[project.dependencies]` section of `pyproject.toml`).
-- It **cannot install optional dependency groups** (like `dev` or `docs`). You must
-    manually install any required development tools (like `pytest`) using the same
-    `pip install <tool> --no-index` command.
+- Extras from `[project.optional-dependencies]` install with
+    `pip install -e ".[dev]" --no-index`.
+- Groups from `[dependency-groups]` need `pip>=25.1` (`pip install --group dev --no-index`).
+    With an older `pip`, install development tools (like `pytest`) one by one with
+    `pip install <tool> --no-index`.
 
 ### Installing pre-built wheels with uv
 
-To install dependencies from DRAC's wheelhouse with `uv`, use the `--offline` flag, with
-either `sync` or `add`:
-
-```shell
-uv sync --offline
-```
-
-You should also consider updating your `pyproject.toml` file with the following:
+`uv` only installs from DRAC's wheelhouse when the wheelhouse is configured as an index.
+Add this configuration to `~/.config/uv/uv.toml` on DRAC, not to your project's
+`pyproject.toml`: the `/cvmfs` paths only exist on DRAC.
 
 ```toml
-[tool.uv]
 python-preference = "system"
 
-## From https://docs.astral.sh/uv/reference/settings/#index-strategy:
-## "Only use results from the first index that returns a match for a given package name."
-## In other words: only get the package from PyPI if there isn't a version of it in the DRAC wheelhouse.
-# index-strategy = "first-index"
-
-## "Search for every package name across all indexes, exhausting the versions from the first index before
-##  moving on to the next"
-## In other words: Only get the package from PyPI if the requested version is higher than the version
-## in the DRAC wheelhouse.
-# index-strategy = "unsafe-first-match"
-
-## "Search for every package name across all indexes, preferring the "best" version found.
-##  If a package version is in multiple indexes, only look at the entry for the first index."
-## In other words: Consider all versions of the package DRAC + PyPI, and use the version that best matches
-## the requested version. In a tie, choose the DRAC wheel.
+# Consider DRAC and PyPI versions and use the best match for the requested version.
+# In a tie, choose the DRAC wheel. Other strategies:
+# https://docs.astral.sh/uv/reference/settings/#index-strategy
 index-strategy = "unsafe-best-match"
 
-[[tool.uv.index]]
+[[index]]
 name = "drac-gentoo2023-x86-64-v3"
 url = "/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo2023/x86-64-v3"
 format = "flat"
 
-[[tool.uv.index]]
+[[index]]
 name = "drac-gentoo2023-generic"
 url = "/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo2023/generic"
 format = "flat"
 
-[[tool.uv.index]]
+[[index]]
 name = "drac-generic"
 url = "/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic"
 format = "flat"
 ```
+
+Then install as usual, with `sync` or `add`:
+
+```shell
+uv sync
+```
+
+Add `--offline` to stop `uv` from contacting PyPI, for example on compute nodes without
+internet access. Packages then come only from the wheelhouse and your `uv` cache.
+
+A `uv.lock` resolved with these indexes references `/cvmfs` wheels and only works on
+DRAC. Do not commit it to a repository shared with other environments.
 
 ### Reproducibility
 

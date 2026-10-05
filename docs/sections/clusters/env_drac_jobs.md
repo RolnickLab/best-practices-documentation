@@ -13,22 +13,23 @@ jobs. This page describes two ways to do that.
 
 !!! warning "Lightly tested"
 
-    Both approaches were tested with small projects only. They may have problems that
-    have not been found yet.
+    Both approaches are lightly validated. Check the results on your own project before
+    relying on them.
 
 ## Prerequisites
 
 - An environment created with `virtualenv`, as described in
-    [How to Create a Virtual Environment on DRAC](env_creation_drac.md). Creating it with
-    `uv venv` led to errors in testing.
+    [How to Create a Virtual Environment on DRAC](env_creation_drac.md). Do not create it
+    with `uv venv`: these workflows fail with uv-created environments.
 - Dependencies installed on the login node with `uv sync`. This also populates your `uv`
     cache, which the first approach relies on.
 
 To try the approaches with a test project:
 
 ```shell
-mkdir test-uv && cd test-uv
-virtualenv .venv
+module load python/3.12
+mkdir -p test-uv && cd test-uv
+virtualenv --no-download .venv
 uv init --package --build-backend hatch -p 3.12
 uv add torch numpy
 uv sync
@@ -40,7 +41,8 @@ This approach creates a new environment in `$SLURM_TMPDIR` and installs dependen
 from your `uv` cache with `uv sync --offline`.
 
 `UV_PROJECT_ENVIRONMENT` tells `uv sync` to install into the job's environment instead
-of the project's `.venv` (see [uv PR #6834](https://github.com/astral-sh/uv/pull/6834)).
+of the project's `.venv` (see
+[`UV_PROJECT_ENVIRONMENT`](https://docs.astral.sh/uv/reference/environment/#uv_project_environment)).
 
 ```bash
 #!/bin/bash
@@ -52,6 +54,7 @@ of the project's `.venv` (see [uv PR #6834](https://github.com/astral-sh/uv/pull
 #SBATCH --time=0-01:15
 #SBATCH --tmp=5G
 #SBATCH --output=sync-env-%j.txt
+set -euo pipefail
 
 module load python/3.12
 
@@ -82,7 +85,7 @@ minutes even with a full dependency list.
 First, on the login node, zip the environment from the root of your repository:
 
 ```shell
-zip -r venv.zip .venv
+zip -ry venv.zip .venv
 ```
 
 Then, in your job script, copy and unzip it. The copied scripts in `.venv/bin/`
@@ -99,6 +102,7 @@ script rewrites that path to the new location:
 #SBATCH --time=0-00:30
 #SBATCH --tmp=5G
 #SBATCH --output=copy-env-%j.txt
+set -euo pipefail
 
 # Change the path below to your repository.
 REPO_DIR=~/git-repositories/test-uv
@@ -113,11 +117,16 @@ rm $SLURM_TMPDIR/venv.zip
 
 # Point the copied scripts to the new location (text files only, symlinks are skipped)
 grep -lI --directories=skip "$ORIGINAL_VENV" $SLURM_TMPDIR/.venv/bin/* \
-    | xargs sed -i "s#$ORIGINAL_VENV#$SLURM_TMPDIR/.venv#g"
+    | xargs -r sed -i "s#$ORIGINAL_VENV#$SLURM_TMPDIR/.venv#g"
 source $SLURM_TMPDIR/.venv/bin/activate
 
+# Fail instead of silently running the original environment over the network
+if [[ "$VIRTUAL_ENV" != "$SLURM_TMPDIR/.venv" ]]; then
+    echo "Wrong environment active: $VIRTUAL_ENV" >&2
+    exit 1
+fi
+
 # Test the installation
-echo "Active environment: $VIRTUAL_ENV"
 python3 --version
 python3 -c "import torch; print(torch.cuda.is_available()); t = torch.rand(10, 10).cuda(); print(t.device)"
 ```
@@ -127,5 +136,5 @@ python3 -c "import torch; print(torch.cuda.is_available()); t = torch.rand(10, 1
     Recent versions of `virtualenv` hardcode the original path in `activate` and only fall
     back to the copied location if the original no longer exists. On DRAC, the original
     still exists on the shared filesystem, so without the path rewrite your job silently
-    runs the original environment over the network. The `echo` line above should print a
-    path inside `$SLURM_TMPDIR`.
+    runs the original environment over the network. The `VIRTUAL_ENV` check above stops
+    the job if that happens.

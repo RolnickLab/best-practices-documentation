@@ -26,7 +26,7 @@ and then replace the contents of the
 
 `uv` first needs to be installed.
 
-The recommended way is to install the installation script.
+The recommended way is to use the installation script.
 
 On your personal computer, you can do the following:
 
@@ -34,7 +34,7 @@ On your personal computer, you can do the following:
 curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
-Alternatively, you can use the following commands if you prefer to use `pipx`
+Alternatively, you can use the following commands if you prefer to use `pipx`:
 
 ```shell
 pip install pipx

@@ -19,7 +19,7 @@ Hub detects your splits and file formats automatically. Users can then preview t
 the browser and load it with `load_dataset("<org>/<dataset-name>")`, without a custom
 loading script.
 
-## LINKS
+## Links
 
 - [Dataset repository structure](https://huggingface.co/docs/datasets/en/repository_structure)
 - [How to fill the Dataset Card (README)](https://huggingface.co/docs/hub/en/datasets-cards)

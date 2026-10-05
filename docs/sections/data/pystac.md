@@ -22,9 +22,9 @@ searches STAC APIs.
     it browsable with standard tools (QGIS, leafmap, STAC Browser) and easier for others to
     reuse.
 
-## LINKS
+## Links
 
-### Documentation:
+### Documentation
 
 - [Main Site](https://stacspec.org/en)
 - [STAC Item spec](https://github.com/radiantearth/stac-spec/blob/master/item-spec/README.md)

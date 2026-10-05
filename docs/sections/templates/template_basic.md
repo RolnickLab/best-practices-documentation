@@ -21,7 +21,7 @@ These templates are not intended for large-scale libraries or applications that 
 
 Going forward (September 2026), only the `uv` template will be maintained.
 
-`Poetry` - the tool - can still be used, and converting from `uv` to `poetry` is now relatively
+`Poetry` - the tool - can still be used, and converting from `uv` to `poetry` is relatively
 simple since the standardization of the `pyproject.toml` file format
 (see [PEP621](https://peps.python.org/pep-0735/) and [PEP621](https://peps.python.org/pep-0621/)),
 as well as the use of coding agents like Claude Code.
@@ -36,14 +36,14 @@ If your project requires the use of `conda` environments, also consider the [lab
 
 To help you choose, here is a comparison:
 
-| Feature              | `uv`                                                                | `poetry`                                                                                                                                                                        |
-| :------------------- | :------------------------------------------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Maturity**         | Newer. Still evolving, potential for breaking changes.              | Mature, stable, and feature-complete.                                                                                                                                           |
-| **Speed**            | **Extremely fast.** A key design goal.                              | Slower, but generally acceptable for most projects.                                                                                                                             |
-| **Primary Use**      | Excellent all-in-one replacement for `pip`, `pip-tools`, `venv`.    | Strong, established workflow for **building and publishing** libraries.                                                                                                         |
-| **Environment Sync** | `uv sync` is the primary mechanism. Cannot sync with a `conda` env. | `poetry install` works well with most virtual envs (conda, pyenv, etc.).                                                                                                        |
-| **Python Version**   | **Manages Python versions** itself (e.g., `uv python install`).     | **Up until recently did not** manage Python versions, requiring an external tool (`pyenv`, `conda`). Newer versions allow similar functionality (e.g., `poetry python install`) |
-| **Adoption**         | Very strong adoption.                                               | Still extremely popular and a community standard.                                                                                                                               |
+| Feature              | `uv`                                                                | `poetry`                                                                                                    |
+| :------------------- | :------------------------------------------------------------------ | :---------------------------------------------------------------------------------------------------------- |
+| **Maturity**         | Newer. Still evolving, potential for breaking changes.              | Mature, stable, and feature-complete.                                                                       |
+| **Speed**            | **Extremely fast.** A key design goal.                              | Slower, but generally acceptable for most projects.                                                         |
+| **Primary Use**      | Excellent all-in-one replacement for `pip`, `pip-tools`, `venv`.    | Strong, established workflow for **building and publishing** libraries.                                     |
+| **Environment Sync** | `uv sync` is the primary mechanism. Cannot sync with a `conda` env. | `poetry install` works well with most virtual envs (conda, pyenv, etc.).                                    |
+| **Python Version**   | **Manages Python versions** itself (e.g., `uv python install`).     | **Since version 2.1**, can manage Python versions without an external tools (using `poetry python install`) |
+| **Adoption**         | Very strong adoption.                                               | Still extremely popular and a community standard.                                                           |
 
 **Recommendation:**
 
