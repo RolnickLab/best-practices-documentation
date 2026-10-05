@@ -1,6 +1,6 @@
 # Running QA Sessions with Nox
 
-[The lab advanced template](https://github.com/RolnickLab/lab-advanced-template) uses [Nox](https://nox.thea.codes/en/stable/) to manage QA automation.
+[The lab advanced template](https://github.com/RolnickLab/lab-advanced-template) uses [Nox](https://nox.thea.codes/en/stable/) to centralize and manage QA automation.
 
 The configurations can be found in the [noxfile.py](https://github.com/RolnickLab/lab-advanced-template/blob/main/noxfile.py) file.
 
