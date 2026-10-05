@@ -1,11 +1,8 @@
 # Rolnick Lab Documentation
 
-The contents are continuously update, as new tools and methods are developed and used by
-lab members.
+_For additions, modifications or mistake correction, [please open an issue here](https://github.com/RolnickLab/best-practices-documentation/issues), or implement it yourself by [opening a pull request](https://github.com/RolnickLab/best-practices-documentation/pulls) **(Requires being a member of the [RolnickLab Organization](https://github.com/RolnickLab))**_
 
-For additions, modifications or mistake correction, [please open an issue here](https://github.com/RolnickLab/best-practices-documentation/issues), or implement it yourself by [opening a pull request](https://github.com/RolnickLab/best-practices-documentation/pulls) **(Requires being a member of the [RolnickLab Organization](https://github.com/RolnickLab))**
-
-## Welcome to the lab's documentation GitHub Page!
+## Welcome to the lab's GitHub Page!
 
 ### Getting Started
 
