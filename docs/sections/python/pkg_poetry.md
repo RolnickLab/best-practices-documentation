@@ -152,15 +152,8 @@ to work in that kind of context. This is strongly discouraged.
 
 ### Version concerns on DRAC
 
-As of this writing (March 2026), newer versions of `poetry`, `>=2.0.0` can cause
-problems on DRAC when trying to resolve dependencies when installing projects and adding
-new dependencies.
-
-For example, installing `numpy` with `poetry>=2.0.0` fails on Rorqual because of limitations
-on running processes on login nodes, but works on Fir, albeit slower.
-
-If you encounter such issues, please try reinstalling `poetry` at a lesser version:
-`pipx install "poetry<2.0.0"`.
+`poetry>=2.0.0` can fail to resolve dependencies on some DRAC clusters. See
+[Poetry version concerns](../clusters/env_creation_drac.md#poetry-version-concerns).
 
 **If working on DRAC, you are strongly encouraged to use `uv`**.
 

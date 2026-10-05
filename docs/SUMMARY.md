@@ -4,8 +4,7 @@
         - [Which Compute Cluster Should You Use](sections/clusters/which_cluster_should_i_use.md)
         - [How to Create a Virtual Environment on the Mila Cluster](sections/clusters/env_creation_mila.md)
         - [How to Create a Virtual Environment on DRAC](sections/clusters/env_creation_drac.md)
-        - [Migrating to DRAC](sections/clusters/env_migrating_to_drac.md)
-        - [How to Manage Dependencies and Environments on DRAC with UV](sections/clusters/managing_drac_deps_with_uv.md)
+        - [How to Use Your Environment in DRAC Jobs](sections/clusters/env_drac_jobs.md)
     - [Python Development](sections/python/index.md)
         - sections/python/*.md
     - [Lab Templates](sections/templates/index.md)

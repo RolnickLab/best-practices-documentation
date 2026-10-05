@@ -78,17 +78,8 @@ uv venv --python 3.12
 
 ### DRAC problems with uv venv
 
-Creating an environment using `uv` on DRAC can create problems, most probably because
-of the custom indexing and Python wheels (exact reason has not been confirmed yet).
-
-On the DRAC cluster, it is therefore preferred to load the Python module and then create the environment
-manually:
-
-```shell
-module load python/3.12
-virtualenv --no-download .venv
-source .venv/bin/activate
-```
+Don't use `uv venv` on DRAC. See
+[Creating an environment on the DRAC cluster](../clusters/env_creation_drac.md#creating-an-environment-on-the-drac-cluster).
 
 ## Installing and managing dependencies manually
 
@@ -121,57 +112,7 @@ documentation: [Managing dependencies with uv](https://docs.astral.sh/uv/guides/
 
 ### Installing DRAC custom wheels
 
-This is not usually necessary, but if you want to use DRAC's custom python wheels, this
-is how to do it.
-
-To install dependencies like described in the
-[DRAC documentation](https://docs.alliancecan.ca/wiki/Python#Creating_and_using_a_virtual_environment),
-you can use the `--offline` flag, with either `sync` or `add`.
-
-Ex:
-
-```shell
-uv sync --offline
-```
-
-You should also consider updating your `pyproject.toml` file with the following:
-
-```toml
-[tool.uv]
-python-preference = "system"
-
-## From https://docs.astral.sh/uv/reference/settings/#index-strategy:
-## "Only use results from the first index that returns a match for a given package name."
-## In other words: only get the package from PyPI if there isn't a version of it in the DRAC wheelhouse.
-# index-strategy = "first-index"
-
-## "Search for every package name across all indexes, exhausting the versions from the first index before
-##  moving on to the next"
-## In other words: Only get the package from PyPI if the requested version is higher than the version
-## in the DRAC wheelhouse.
-# index-strategy = "unsafe-first-match"
-
-## "Search for every package name across all indexes, preferring the "best" version found.
-##  If a package version is in multiple indexes, only look at the entry for the first index."
-## In other words: Consider all versions of the package DRAC + PyPI, and use the version that best matches
-## the requested version. In a tie, choose the DRAC wheel.
-index-strategy = "unsafe-best-match"
-
-[[tool.uv.index]]
-name = "drac-gentoo2023-x86-64-v3"
-url = "/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo2023/x86-64-v3"
-format = "flat"
-
-[[tool.uv.index]]
-name = "drac-gentoo2023-generic"
-url = "/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo2023/generic"
-format = "flat"
-
-[[tool.uv.index]]
-name = "drac-generic"
-url = "/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic"
-format = "flat"
-```
+See [Installing pre-built wheels with uv](../clusters/env_creation_drac.md#installing-pre-built-wheels-with-uv).
 
 ### Note about using pip with uv
 

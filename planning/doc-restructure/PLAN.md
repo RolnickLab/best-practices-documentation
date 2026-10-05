@@ -20,13 +20,14 @@ Filenames are kept to limit churn; only folders change, except for merged pages.
 | Section (folder)                         | Pages (in nav order)                                                                                                                 |
 | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
 | Home (`index.md`)                        | Onboarding journey, Slack channels, tech talks, useful repositories                                                                  |
-| Compute Clusters (`clusters/`)           | `setting_up_drac_account`, `which_cluster_should_i_use`, `env_creation_mila`, `env_creation_drac`                                    |
+| Compute Clusters (`clusters/`)           | `setting_up_drac_account`, `which_cluster_should_i_use`, `env_creation_mila`, `env_creation_drac`, `env_drac_jobs`                   |
 | Python Development (`python/`)           | `pkg_uv`, `pkg_poetry`, `env_creation_conda`, `tools_nox`, `managing_paths_and_folders_in_your_code`, `python_programming_resources` |
 | Lab Templates (`templates/`)             | `template_basic`, `template_advanced`, `config_management`                                                                           |
 | Research Projects (`research-projects/`) | `project_planning`, `how_to_write_a_good_readme`, `how_to_anonymize_your_code`, `hosting_datasets_for_publications`                  |
 | Data Storage & Discovery (`data/`)       | `introduction_google_cloud_storage`, `hugging_face`, `pystac`                                                                        |
 
-Removed by merge (Phase 2): `env_migrating_to_drac`, `managing_drac_deps_with_uv`.
+Removed by merge (Phase 2): `env_migrating_to_drac`. Renamed (Phase 2):
+`managing_drac_deps_with_uv` to `env_drac_jobs`.
 Removed folders: `tech-resources/`, `user-guides/`.
 
 ## Starting point
@@ -63,18 +64,30 @@ Checkpoint: validate, summarize, wait for approval and commit.
 
 ## Phase 2: DRAC consolidation
 
-Goal: one DRAC environment page as the single source of truth.
+Goal: DRAC environment content lives in two pages, one task each:
+`env_creation_drac.md` (create the env, manage dependencies) and `env_drac_jobs.md`
+(use the env inside a job).
 
 1. Merge `env_migrating_to_drac` into `env_creation_drac` as a "Before you start" section.
-2. Rewrite the two approaches from `managing_drac_deps_with_uv` (sync from cache, copy
-    `.venv` to `$SLURM_TMPDIR`) as how-to sections in `env_creation_drac`. Drop first-person
-    lab-notes tone. Delete the source page.
+    Delete the source page.
+2. `git mv managing_drac_deps_with_uv.md env_drac_jobs.md` and rewrite it as "How to Use
+    Your Environment in DRAC Jobs" (sync from cache, copy `.venv` to `$SLURM_TMPDIR`). Drop
+    first-person lab-notes tone; keep the "lightly tested" caveat as a warning.
 3. Move DRAC-specific content from `pkg_uv.md` ("DRAC problems with uv venv", "Installing
     DRAC custom wheels", `index-strategy`) and `pkg_poetry.md` ("Version concerns on DRAC")
-    into `env_creation_drac`. Leave a one-line link in each source page.
-4. Replace the "Cluster-Specific Setup" sections in `template_basic` and `template_advanced`
-    with links to `clusters/`. Keep any template-specific commands (for example, Makefile
-    targets) in the template pages.
+    into `env_creation_drac`. Keep the source headings (existing anchors are linked) with a
+    one-line link.
+4. Move the "DRAC Specific Installation Directives" (identical in both template pages) into
+    `env_creation_drac`. Replace the "Cluster-Specific Setup" sections in `template_basic`
+    and `template_advanced` with links to `clusters/`.
+5. Content fixes found while merging:
+    - Remove the stale Cedar claim (`env_creation_drac`).
+    - Template pages and `managing_drac_deps_with_uv` contradict each other on whether
+        Rorqual compute nodes have internet: use neutral wording pointing to the cluster wiki.
+    - Copy-venv script: the original `sed` on `^VIRTUAL_ENV=` matches nothing with recent
+        `virtualenv` (21.x), so jobs silently ran the original env over the network
+        filesystem. Replaced with a rewrite of the original path in all text files of
+        `.venv/bin/` (fixes `activate` and console script shebangs), tested locally.
 
 Checkpoint: validate, summarize, wait for approval and commit.
 

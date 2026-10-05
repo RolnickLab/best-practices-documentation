@@ -165,39 +165,10 @@ ______________________________________________________________________
 
 ## 🖥️ Cluster-Specific Setup (Mila & DRAC)
 
-Working on compute clusters often requires special considerations.
-
-### General Cluster Documentation
+Working on compute clusters often requires special considerations. See the
+[Compute Clusters](../clusters/index.md) section, in particular:
 
 - [How to Create a Virtual Environment on the Mila Cluster](../clusters/env_creation_mila.md)
-- [How to Create a Virtual Environment on DRAC](../clusters/env_creation_drac.md)
-- [Migrating to DRAC](../clusters/env_migrating_to_drac.md)
-
-### DRAC Specific Installation Directives
-
-This section applies if you are working on DRAC nodes, especially those **without internet access** and you want to build your environment inside a compute job. On nodes with internet (like on the Rorqual cluster), you can follow the standard `Getting Started` guide.
-
-This process follows the official [DRAC documentation](https://docs.alliancecan.ca/wiki/Python#Creating_and_using_a_virtual_environment) for offline installation from pre-built wheels.
-
-It is common practice, though not enforced, to re-create your Python environment inside your job submission script.
-
-1. Create your environment as specified in [env_creation_drac.md](../clusters/env_creation_drac.md). This typically involves loading a Python module and creating a `venv`.
-
-2. Activate the environment.
-
-3. Install your package and dependencies from the cluster's wheelhouse using `pip` with the `--no-index` flag.
-
-    ```bash
-    # Make sure your venv is active
-    # source /path/to/your/venv/bin/activate
-
-    # Install using pip from the pre-built wheels
-    pip install -e . --no-index
-    ```
-
-    **Limitations of this method:**
-
-    - This `pip` command will only install your **main dependencies** (from the `[project.dependencies]` section of `pyproject.toml`).
-    - It **cannot install optional dependency groups** (like `dev` or `docs`). You must manually install any required development tools (like `pytest`) using the same `pip install <tool> --no-index` command.
-
-Do note that there are also specific workarounds, both for `uv` and `poetry` instead of using `pip` like presented above.
+- [How to Create a Virtual Environment on DRAC](../clusters/env_creation_drac.md),
+    including installing dependencies from DRAC's pre-built wheels with `pip` or `uv`
+- [How to Use Your Environment in DRAC Jobs](../clusters/env_drac_jobs.md)
