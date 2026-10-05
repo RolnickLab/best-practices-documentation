@@ -35,7 +35,7 @@ To help you choose between the two primary build tools, here is a comparison:
 
 | Feature              | `uv`                                                                | `poetry`                                                                                                                                                                        |
 | :------------------- | :------------------------------------------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Maturity**         | Newer. Still evolving, potential for breaking changes.              | Mature, stable, and feature-complete.                                                                                                                                           |
+| **Maturity**         | Still evolving, but has matured a lot is the last few years.        | Mature, stable, and feature-complete.                                                                                                                                           |
 | **Speed**            | **Extremely fast.** A key design goal.                              | Slower, but generally acceptable for most projects.                                                                                                                             |
 | **Primary Use**      | Excellent all-in-one replacement for `pip`, `pip-tools`, `venv`.    | Strong, established workflow for **building and publishing** libraries.                                                                                                         |
 | **Environment Sync** | `uv sync` is the primary mechanism. Cannot sync with a `conda` env. | `poetry install` works well with most virtual envs (conda, pyenv, etc.).                                                                                                        |
@@ -201,9 +201,7 @@ The configurations can be found in the [noxfile.py](https://github.com/RolnickLa
 
 For more information about how `nox` is used in this project, see [Nox session descriptions](tools_nox.md).
 
-### Experimental targets
-
-The `ruff` tool is now also available in the makefile. This tool is not yet integrated into the `pre-commit` configuration and should be used, optionally, as a complement to the other code quality tools.
+### Ruff specific targets
 
 To run linting using `ruff`:
 
