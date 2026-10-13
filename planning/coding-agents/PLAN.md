@@ -28,6 +28,8 @@ reference pages apply it (e.g. the delegation table defaults to "your job" when 
     It becomes a dated "Further reading" list of links.
 - Lab policy content added beyond the talk: data and secrets handling, AI disclosure in papers.
 - Every page in the section shows a "Last reviewed" date.
+- Writing style: condensed, scannable guide that students actually read. Short sentences, no
+    filler, no storytelling from the talk. Each problem gets a bold **Do:** line with the action.
 
 ## Structure
 
