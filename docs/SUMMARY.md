@@ -11,5 +11,12 @@
         - sections/templates/*.md
     - [Research Projects](sections/research-projects/index.md)
         - sections/research-projects/*.md
+    - [Working with Coding Agents](sections/coding-agents/index.md)
+        - [Understanding Coding Agents](sections/coding-agents/understanding_coding_agents.md)
+        - [How to Work with Coding Agents](sections/coding-agents/how_to_work_with_coding_agents.md)
+        - [How to Write Agent Instructions](sections/coding-agents/how_to_write_agent_instructions.md)
+        - [What to Delegate to Coding Agents](sections/coding-agents/what_to_delegate.md)
+        - [Learning with Coding Agents](sections/coding-agents/learning_with_coding_agents.md)
+        - [Data Handling and Disclosure](sections/coding-agents/data_and_disclosure.md)
     - [Data Storage & Discovery](sections/data/index.md)
         - sections/data/*.md
