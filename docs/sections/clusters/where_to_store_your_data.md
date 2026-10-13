@@ -36,7 +36,7 @@ This page tells you what goes where on the Mila and Digital Research Alliance of
 ### `$HOME`: Small, Safe, Slow
 
 - **Mila:** 100 GB and 1 million files, backed up daily.
-- **DRAC:** smaller quota than Mila, backed up.
+- **DRAC:** usually smaller quota than Mila, backed up. (See [DRAC's Filesystem Quotas and Policies page](https://docs.alliancecan.ca/wiki/Storage_and_file_management#Filesystem_quotas_and_policies))
 
 Put your code, configs, dotfiles and Python environments here. On DRAC, with less room,
 [moving caches out](#moving-caches-out-of-home) is not optional.
@@ -160,7 +160,7 @@ one you hit.
 
 ### 1. Find the Culprit
 
-From the folder that's full:
+Run the following commands from the folder that's full (ex. `$HOME`, `$SCRATCH`, etc.):
 
 ```console
 $ du -sh -- * .[!.]* 2>/dev/null | sort -h | tail             # biggest folders
