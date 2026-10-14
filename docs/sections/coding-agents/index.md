@@ -10,7 +10,7 @@ They are not the only valid way to use them.
 
 ## Our approach
 
-The lab favors a conservative use of coding agents. The learning and growth of students and
+The lab favors an involved use of coding agents. The learning and growth of students and
 researchers is central to this guidance, so we recommend that you:
 
 - Supervise the agent: review every change, and do not run agents unattended on research code.

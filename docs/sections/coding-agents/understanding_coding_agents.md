@@ -65,8 +65,8 @@ quickly, and pricing is moving toward pay-per-token.
 
 - [How to Work with Coding Agents](how_to_work_with_coding_agents.md): put these defences into
     practice.
-- [Learning with Coding Agents](learning_with_coding_agents.md): why the lab favours a
-    conservative approach.
+- [Learning with Coding Agents](learning_with_coding_agents.md): why the lab favours an
+    involved approach.
 
 ## Further reading
 

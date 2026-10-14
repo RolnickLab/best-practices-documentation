@@ -7,9 +7,9 @@ Add a "Working with Coding Agents" section, based on the talk
 Content is framed as the lab's recommended use for research, not as the only valid way to use
 these tools.
 
-## Guiding principle: conservative use
+## Guiding principle: involved use
 
-The lab favours a conservative approach to these tools, because the learning and growth of
+The lab favours an involved approach to these tools, because the learning and growth of
 students and researchers is central to this guidance. In practice the pages recommend:
 
 - Supervised use by default: review every change, no unattended autonomous runs on research code.
