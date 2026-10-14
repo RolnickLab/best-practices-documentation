@@ -39,7 +39,7 @@ For example:
 
 *This is the documentation for the DRAC cluster. For more information on the Mila Cluster, see : [https://docs.mila.quebec/getting_started/](https://docs.mila.quebec/getting_started/)*
 
-One of the main differences between both clusters is that Compute Canada does not allow Conda. Dependencies should therefore be managed with pip and through the module command.
+One of the main differences between both clusters is that Compute Canada does not allow Conda. Dependencies should therefore be managed with pip [(or better yet, using `uv`)](../python/pkg_uv.md) and through the module command.
 
 Most compute nodes on the DRAC cluster are also not connected to the internet (except Fir). This means that on a login node you can download things (like python dependencies), but on compute nodes you can’t.
 
