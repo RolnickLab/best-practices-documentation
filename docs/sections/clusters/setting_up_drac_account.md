@@ -41,9 +41,9 @@ For example:
     - Sponsor:
         - The relevant CCRI. See the **Sponsors** section
 
-### Sponsors
+!!! info "Sponsors"
 
-[See the private Wiki.](https://github.com/RolnickLab/best-practices-documentation/wiki/DRAC-%E2%80%90-Compute-Canada)
+    [See the private Wiki.](https://github.com/RolnickLab/best-practices-documentation/wiki/DRAC-%E2%80%90-Compute-Canada)
 
 ## Intro to DRAC
 
