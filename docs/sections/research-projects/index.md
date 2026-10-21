@@ -10,3 +10,7 @@ Planning a project and preparing your code and data for publication.
     repository for double-blind review.
 - [How to Write a Good README](how_to_write_a_good_readme.md): document your repository so
     others can use it.
+
+Using coding agents in your research? See
+[Data Handling and Disclosure](../coding-agents/data_and_disclosure.md) for authorship,
+citation and disclosure rules.

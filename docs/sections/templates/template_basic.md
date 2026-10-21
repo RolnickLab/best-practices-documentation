@@ -24,7 +24,7 @@ Going forward (September 2026), only the `uv` template will be maintained.
 `Poetry` - the tool - can still be used, and converting from `uv` to `poetry` is relatively
 simple since the standardization of the `pyproject.toml` file format
 (see [PEP621](https://peps.python.org/pep-0735/) and [PEP621](https://peps.python.org/pep-0621/)),
-as well as the use of coding agents like Claude Code.
+as well as the use of [coding agents](../coding-agents/index.md) like Claude Code.
 
 `Poetry` is still a very valid and useful tool, but for new projects, `uv` is recommended as
 it fits our lab's use cases well.

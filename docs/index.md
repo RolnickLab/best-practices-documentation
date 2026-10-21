@@ -23,6 +23,7 @@ _For additions, modifications or mistake correction, [please open an issue here]
     - [Python Resources](sections/python/python_programming_resources.md)
     - [Mila Docs How-tos and Guides](https://docs.mila.quebec/userguides/)
     - [Python Development Guides](sections/python/index.md)
+    - [Working with Coding Agents](sections/coding-agents/index.md)
 
 - Getting Ready for a Publication/Conference
 
@@ -30,6 +31,7 @@ _For additions, modifications or mistake correction, [please open an issue here]
     - [Hosting Datasets](sections/research-projects/hosting_datasets_for_publications.md)
     - [How to Anonymize your Code](sections/research-projects/how_to_anonymize_your_code.md)
     - [How to Write a Good README.md](sections/research-projects/how_to_write_a_good_readme.md)
+    - [Coding Agents: Data Handling and Disclosure](sections/coding-agents/data_and_disclosure.md)
 
 ### Slack Channels You Should Join!
 
