@@ -38,6 +38,14 @@ Source: <https://icml.cc/Conferences/2026/LLM-Policy>
 - Reviewers are fully responsible for review content; deviating from the assigned policy is an
     academic integrity violation.
 
+Author side, from the Call for Papers (<https://icml.cc/Conferences/2026/CallForPapers>,
+checked 2026-10-21):
+
+- LLMs may be used to assist in writing or research. LLMs are not eligible for authorship.
+- Disclosure is encouraged, not required: "explain any notable ways in which these tools were
+    used in their research methodology".
+- Prompt injection results in desk rejection.
+
 ## ICLR 2026
 
 Sources: <https://blog.iclr.cc/?p=1046>, <https://iclr.cc/FAQ/LLM>
