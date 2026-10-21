@@ -8,7 +8,7 @@
 
 | Category                    | Tasks                                                                                                                                                                                                         |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Delegate, then review**   | Boilerplate, CLIs, parsers, glue scripts. Plotting code. Decoding errors, tracebacks and logs. Data wrangling and format conversions. Summarizing docs and papers.                                            |
+| **Delegate, then review**   | Boilerplate, CLIs, parsers, glue scripts. Plotting code and small utility apps. Decoding errors, tracebacks and logs. Data wrangling and format conversions. Summarizing docs and papers.                     |
 | **Delegate with a harness** | Refactors and library migrations (tests in place first). Exploring an unfamiliar codebase ("where is X computed?"). Running and monitoring scripts and experiments. Tests, docstrings and docs (review them). |
 | **Your job**                | The science, the methodology and the design decisions. Domain-critical and core research code. Anything you are learning.                                                                                     |
 

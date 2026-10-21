@@ -3,7 +3,8 @@
 ## Goal
 
 Add a "Working with Coding Agents" section, based on the talk
-*Claude, Gemini and all the ways you can (still) screw up* (2026-10-14).
+*Claude, Gemini and all the ways you can (still) screw up*, revised version of 2026-10-21
+(supersedes the 2026-10-14 draft).
 Content is framed as the lab's recommended use for research, not as the only valid way to use
 these tools.
 
@@ -44,15 +45,15 @@ and break the reading order:
         - ...one entry per page, in the order below
 ```
 
-| Order | File                                 | Type        | Content (source slides)                                                                                                                                         |
-| ----- | ------------------------------------ | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0     | `index.md`                           | Index       | Scope ("lab recommendations for research use"), page list, last reviewed date                                                                                   |
-| 1     | `understanding_coding_agents.md`     | Explanation | What agents are, where they fail: speed illusion, implementation filter, silent bugs (geospatial examples), big picture, quotas and cost. Further reading links |
-| 2     | `how_to_work_with_coding_agents.md`  | How-to      | Four principles, ask the agent to ask you questions, plan-first refactor loop (GDAL to rasterio example), tests and QA tools as harness, atomic commits         |
-| 3     | `how_to_write_agent_instructions.md` | How-to      | Instruction files and skills, what/why/how/where, domain vs outcome flavours, link to Anthropic best practices                                                  |
-| 4     | `what_to_delegate.md`                | Reference   | Delegation table (hand over / needs harness / your job), model sizing table                                                                                     |
-| 5     | `learning_with_coding_agents.md`     | Explanation | Slow down, learning through friction, reviewer not spectator, agent as tutor, deep project knowledge                                                            |
-| 6     | `data_and_disclosure.md`             | Reference   | Based on NeurIPS/ICML/ICLR 2026 policies (see `RESEARCH.md`): what not to send to agents, privacy-compliant tools, authorship, citations, disclosure, reviewing |
+| Order | File                                 | Type        | Content (source slides)                                                                                                                                                                                  |
+| ----- | ------------------------------------ | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0     | `index.md`                           | Index       | Scope ("lab recommendations for research use"), out of scope (swarms, autonomous deployments, security), page list, last reviewed date                                                                   |
+| 1     | `understanding_coding_agents.md`     | Explanation | What agents are (correct is not good), where they fail: speed illusion, silent bugs (geospatial examples), big picture, quotas and cost. Further reading links                                           |
+| 2     | `how_to_work_with_coding_agents.md`  | How-to      | Best practices amplify control, four principles, ask the agent to ask you questions, plan-first refactor loop with adversarial review, tests and QA tools as harness, atomic commits                     |
+| 3     | `how_to_write_agent_instructions.md` | How-to      | Instruction files and skills, what/why/how/where, domain vs outcome flavours, link to Anthropic best practices                                                                                           |
+| 4     | `what_to_delegate.md`                | Reference   | Delegation table (hand over / needs harness / your job), model sizing table                                                                                                                              |
+| 5     | `learning_with_coding_agents.md`     | Explanation | Process vs product, slow down, why deep technical knowledge (probabilistic abstraction layer), learning through friction, reviewer not spectator, coding by hand, agent as tutor, deep project knowledge |
+| 6     | `data_and_disclosure.md`             | Reference   | Based on NeurIPS/ICML/ICLR 2026 policies (see `RESEARCH.md`): what not to send to agents, privacy-compliant tools, authorship, citations, disclosure, reviewing                                          |
 
 ## Last reviewed date
 
@@ -75,12 +76,34 @@ the last content review (a typo fix resets it), and adds a dependency plus CI `f
 - Lab starter template for skills/instructions ("coming soon" in talk): link when it exists.
     - Answer : don't do anything for now, I'll add it later when done
 
+## Revision 2026-10-21
+
+Changes from the revised talk that affect pages already written:
+
+- `index.md`: add one out-of-scope line (agent swarms, autonomous deployments, security).
+- `understanding_coding_agents.md`:
+    - Add "correct is not good" to what agents are.
+    - Remove "Nothing filters bad ideas" (dropped from the talk). Speed section takes the
+        maintenance angle: building is cheap, maintaining is not; messy code makes agents worse.
+    - Big picture: context improved (memory files, larger windows), global vision still weak.
+    - Quotas: soften "never depend" to "do not rely on it near deadlines".
+    - Further reading: replace links no longer in the talk (METR, Cursor, The Register,
+        C compiler) with the new ones (see `RESEARCH.md`).
+- `how_to_work_with_coding_agents.md`:
+    - Step 1: modular design helps agents too; agents may edit or delete tests to pass them;
+        abstract base class as a specification example.
+    - Step 2: anti-example prompt ("You are an elite ML researcher... Make no mistakes.").
+    - Step 4: clear context between steps; adversarial review by a fresh agent before yours.
+- `what_to_delegate.md`: add "small utility apps".
+- `how_to_write_agent_instructions.md`: no change.
+
 ## Phases (stop for review after each)
 
 1. Skeleton: folder, `index.md`, nav entry, empty pages with titles and date admonition. Build check.
 2. `understanding_coding_agents.md`
 3. `how_to_work_with_coding_agents.md` and `what_to_delegate.md`
 4. `how_to_write_agent_instructions.md`
+    4b. Apply "Revision 2026-10-21" to pages 0 to 4.
 5. `learning_with_coding_agents.md`
 6. `data_and_disclosure.md`
 7. Cross-links from Home and related pages (e.g. `project_planning.md`), final build and link check.

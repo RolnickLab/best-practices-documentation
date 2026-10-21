@@ -8,6 +8,8 @@ Recommendations for using coding agents (Claude Code, Gemini CLI, Codex and simi
 the lab's research. These pages describe how we recommend using these tools in our context.
 They are not the only valid way to use them.
 
+Out of scope: agent swarms, fully autonomous deployments and security.
+
 ## Our approach
 
 The lab favors an involved use of coding agents. The learning and growth of students and

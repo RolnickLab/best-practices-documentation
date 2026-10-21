@@ -62,3 +62,27 @@ Sources: <https://blog.iclr.cc/?p=1046>, <https://iclr.cc/FAQ/LLM>
 
 - No lab or Mila-specific policy found or provided. The page states recommendations only.
 - Policies change every cycle. The page must say "check your target venue's current policy".
+
+# Talk links, revised version (2026-10-21)
+
+Links in the slides, for further reading. Annex links (Stargate, data centre opposition, AI
+worms, regulation) are time-sensitive and not reproduced, except the IEA report and the
+annex videos (added on request).
+
+- [The Guardian: companies that rushed into AI are now pulling back](https://www.theguardian.com/technology/2026/oct/13/ai-companies-rushed-workers-fallout)
+- [Fortune: AI transforming software development jobs](https://www.fortune.com/2025/03/13/ai-transforming-software-development-jobs-meta-ibm-anthropic)
+- [Simon Willison: a computer can never be held accountable](https://simonwillison.net/2025/Feb/3/a-computer-can-never-be-held-accountable/)
+- [Jevons paradox](https://en.wikipedia.org/wiki/Jevons_paradox)
+- [The Pragmatic Engineer: the third golden age of software](https://newsletter.pragmaticengineer.com/p/the-third-golden-age-of-software)
+- [SignalFire: State of Talent report 2025](https://www.signalfire.com/blog/signalfire-state-of-talent-report-2025)
+- [New York Fed: labor market for recent college graduates](https://www.newyorkfed.org/research/college-labor-market)
+- [IEA: Energy and AI](https://www.iea.org/reports/energy-and-ai)
+- [Why Coding Agents Keep Making Your Codebase Worse](https://www.youtube.com/watch?v=vKT59uoByXc)
+- [Claude Code best practices](https://code.claude.com/docs/en/best-practices)
+- [Dexter Horthy: Everything We Got Wrong About Research-Plan-Implement](https://www.youtube.com/watch?v=YwZR6tc7qYg)
+- [Julian Whatley: AI Crash Report, The Physics of the Collapse](https://www.youtube.com/watch?v=PZ0sS41zwo4)
+- [Slidebean: The Fatal Flaw in America's AI Infrastructure](https://www.youtube.com/watch?v=sL5pItTShys)
+- [Benn Jordan: Datacenters Behaving Like Acoustic Weapons](https://www.youtube.com/watch?v=_bP80DEAbuo)
+
+Removed from the talk since the 2026-10-14 draft: METR time horizons, Cursor scaling agents and
+The Register's response, Anthropic C compiler.
