@@ -1,0 +1,19 @@
+{#-
+  Override of Material's partials/source.html to show the project version.
+  The repo is private, so Material's GitHub API lookup (latest release, stars,
+  forks) returns nothing for visitors; the version is injected at build time.
+-#}
+<a href="{{ config.repo_url }}" title="{{ lang.t('source') }}" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    {% set icon = config.theme.icon.repo or "fontawesome/brands/git-alt" %}
+    {% include ".icons/" ~ icon ~ ".svg" %}
+  </div>
+  <div class="md-source__repository">
+    {{ config.repo_name }}
+    {% if config.extra.app_version %}
+      <ul class="md-source__facts">
+        <li class="md-source__fact md-source__fact--version">{{ config.extra.app_version }}</li>
+      </ul>
+    {% endif %}
+  </div>
+</a>
