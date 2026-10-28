@@ -36,6 +36,7 @@ Scheduling is based on the PI account (ex. Yoshua's or David's) instead of indiv
     - [Nibi](https://docs.alliancecan.ca/wiki/Nibi)
     - [Cloud resources (Arbutus and others)](https://docs.alliancecan.ca/wiki/Cloud)
 - [About storage and file management](https://docs.alliancecan.ca/wiki/Storage_and_file_management)
+- [Where to store your data on Mila and DRAC](where_to_store_your_data.md)
 - [Using Python on DRAC](https://docs.alliancecan.ca/wiki/Python)
 
 ![image](../../img/drac_clusters_pros_and_cons.png){width="521" height="1391"}

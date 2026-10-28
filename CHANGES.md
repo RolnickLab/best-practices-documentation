@@ -10,6 +10,7 @@ ______________________________________________________________________
 - Consolidate DRAC environment docs into `env_creation_drac.md` and new `env_drac_jobs.md`
 - Fix copy-venv job script, which silently used the original environment with recent `virtualenv` versions
 - Retitle pages to name the task, and fill intro sections of the Hugging Face and STAC pages
+- Add documentation with example on where to store different kinds of data, and why
 
 ## [2026.9.0](https://github.com/RolnickLab/best-practices-documentation/tree/2026.9.0) (2026-09-24)
 

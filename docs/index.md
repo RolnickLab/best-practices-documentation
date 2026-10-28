@@ -17,6 +17,7 @@ _For additions, modifications or mistake correction, [please open an issue here]
     - [Which compute cluster should you use?](sections/clusters/which_cluster_should_i_use.md)
     - [Mila Cluster - Getting Started](https://docs.mila.quebec/getting_started/)
     - [DRAC Clusters - Getting Started](https://docs.alliancecan.ca/wiki/Getting_started)
+    - [Where to store your data](sections/clusters/where_to_store_your_data.md)
 
 - Stepping up your game
 

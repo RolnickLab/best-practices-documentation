@@ -70,17 +70,13 @@ In the case of dependencies you will have to use either Modules or pre-built pyt
     - [Mila guide to the different systems](https://docs.mila.quebec/technical_reference/clusters/drac/#digital-research-alliance-of-canada-clusters)
         - [Available systems and links to their documentation](https://docs.mila.quebec/technical_reference/clusters/drac/)
         - [Scripts example](https://docs.mila.quebec/technical_reference/clusters/drac/#script-example)
-- Whatever the system chosen:
-    - Which storage to use : [https://docs.mila.quebec/technical_reference/clusters/drac/#storage](https://docs.mila.quebec/technical_reference/clusters/drac/#storage)
-        - You'll find a folder bearing your username in:
-            - `projects/def-bengio`
-            - `projects/def-drolnick`
-            - `projects/rrg-bengio`
-    - To see how much storage you have available in each project : `diskusage_report`
-        - Keep in mind that this is shared between all users of each project
-        - If your data is already downloaded and safe on the Mila Cluster, you can use rsync to send it to the appropriate system on DRAC : [Tranferring data on DRAC](https://docs.alliancecan.ca/wiki/Transferring_data)
-            - Preferably to scratch
-            - If you want to keep your downloaded data in its raw form on DRAC, I'd recommend zipping it and storing it somewhere on `/nearline` for safe keeping (if you're only planning to use it if there's a problem); if there's ever a need to use it again, you can unzip it to scratch and process it there instead of transferring it over a second time.
+- Whatever the DRAC cluster chosen:
+    - Where to put your code, environments and data:
+        [Where to Store Your Data on the Clusters](where_to_store_your_data.md)
+    - You'll find a folder bearing your username in:
+        - `projects/def-bengio`
+        - `projects/def-drolnick`
+        - `projects/rrg-bengio`
 - Access to GPU
     - DRAC doesn't make choices for you, you have to specify which allocation should be used for each job you submit
         - ex. Adding `#SBATCH --account=rrg-bengioy-ad` to your script
