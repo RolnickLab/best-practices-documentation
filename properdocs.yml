@@ -8,6 +8,7 @@ repo_url: https://github.com/RolnickLab/best-practices-documentation
 docs_dir: docs/
 theme:
   name: material
+  custom_dir: overrides
   features:
     - content.code.copy
     - toc.follow
@@ -50,6 +51,10 @@ markdown_extensions:
   - toc:
       permalink: "#"
       toc_depth: 4
+
+extra:
+  # Shown in the header next to the repo link, kept in sync by bump-my-version
+  app_version: 2026.9.0
 
 extra_css:
   - css/extra.css
