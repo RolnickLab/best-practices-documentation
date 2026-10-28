@@ -5,7 +5,7 @@
 One short, slightly tongue-in-cheek guide in `clusters/`: where to put each kind of data on
 the Mila and DRAC clusters, and why.
 
-## Page: `docs/sections/clusters/where_to_store_your_data.md`
+## Page: `../../../docs/sections/clusters/where_to_store_your_data.md`
 
 Organized by kind of data, not by cluster.
 
