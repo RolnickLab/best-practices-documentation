@@ -171,7 +171,7 @@ Non-commercial licenses aren’t available by default on the free license, and y
 
 Anonymity is possible as the username is not visible, and author name is editable.
 
-Contrary to Zenodo, it is possible to share draft datasets that can be accessible without the need for the reviewer to create a user account  (through the use of private links), while also not being discoverable.
+Contrary to Zenodo, it is possible to share draft datasets that can be accessible without the need for the reviewer to create a user account (through the use of private links), while also not being discoverable.
 
 ### Google or Dropbox (personal/anonymous accounts)
 

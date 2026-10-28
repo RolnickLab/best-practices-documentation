@@ -12,7 +12,7 @@ Accounts, cluster choice and Python environments on the Mila and DRAC clusters.
 ### Best practices (MILA - DRAC)
 
 - [Mila Compute Infrastructure and Policies](https://docs.mila.quebec/technical_reference/clusters/mila/?h=infras)
-- [How to share data on the Mila Cluster](https://docs.mila.quebec/userguides/sharing_data/#sharing-data-with-acls)
+- [How to share data on the Mila Cluster](https://docs.mila.quebec/userguides/prepare/sharing_data/)
 - [Advanced SLURM, Multi GPU, Preemption, etc.](https://docs.mila.quebec/technical_reference/general_theory/multigpu/)
 - [Mila Cluster FAQ](https://docs.mila.quebec/help/faq/)
 - [Mila Good Practices](https://docs.mila.quebec/examples/good_practices/)
