@@ -1657,7 +1657,10 @@
 <li><strong>Cluster-Ready:</strong> Includes detailed documentation for challenging environments like the DRAC and Mila clusters.</li>
 </ul>
 <h2 id="choosing-your-flavor-uv-vs-poetry">⚖️ Choosing Your Flavor: <code>uv</code> vs. <code>Poetry</code><a class="headerlink" href="#choosing-your-flavor-uv-vs-poetry" title="Permanent link">#</a></h2>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
 <p>Going forward (September 2026), only the <code>uv</code> template will be maintained.</p>
+</div>
 <p><code>Poetry</code> - the tool - can still be used, and converting from <code>uv</code> to <code>poetry</code> is relatively
 simple since the standardization of the <code>pyproject.toml</code> file format
 (see <a href="https://peps.python.org/pep-0735/">PEP621</a> and <a href="https://peps.python.org/pep-0621/">PEP621</a>),
@@ -1713,8 +1716,8 @@ it fits our lab's use cases well.</p>
 </table>
 <p><strong>Recommendation:</strong></p>
 <ul>
-<li>Use <strong><code>uv</code></strong> for speed, simplicity, and all-in-one tooling, especially if you are not publishing a library.</li>
-<li>Use <strong><code>poetry</code></strong> for its mature ecosystem, especially if you plan to publish your package to PyPI.</li>
+<li>Use <strong><code>uv</code></strong> for speed, simplicity, and all-in-one tooling. For any new projects.</li>
+<li>Use <strong><code>poetry</code></strong> if it's already implemented in the project you are working on, or if you need to use dependencies accessible only on conda.</li>
 </ul>
 <hr />
 <h2 id="getting-started">🏁 Getting Started<a class="headerlink" href="#getting-started" title="Permanent link">#</a></h2>

@@ -713,6 +713,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="The importance of dynamically created paths">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-lab-uv-template-implementation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The lab-uv-template implementation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quick-and-dirty-implementation-in-existing-projects" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick and dirty implementation in existing projects
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
       </ul>
@@ -1380,6 +1408,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="The importance of dynamically created paths">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-lab-uv-template-implementation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The lab-uv-template implementation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quick-and-dirty-implementation-in-existing-projects" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick and dirty implementation in existing projects
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
       </ul>
@@ -1426,44 +1482,76 @@
 <h3 id="the-importance-of-dynamically-created-paths">The importance of dynamically created paths<a class="headerlink" href="#the-importance-of-dynamically-created-paths" title="Permanent link">#</a></h3>
 <p>Relative paths are fragile and hard coded paths don't work for other people/environments.</p>
 <p>Using dynamically created paths allow everyone in a project to use internally created variables that work for everyone, regardless of their environment or setup.</p>
-<p>Here is an example of how it is used in the <a href="https://github.com/RolnickLab/lab-uv-template/blob/main/src/__init__.py">lab's templates</a>, which make the variables usable anywhere in your package AND usable by different users without customization.</p>
+<h4 id="the-lab-uv-template-implementation">The lab-uv-template implementation<a class="headerlink" href="#the-lab-uv-template-implementation" title="Permanent link">#</a></h4>
+<p>The <a href="../../templates/template_basic/">lab-uv-template</a> splits paths in two types:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Where it is defined</th>
+<th style="text-align: left;">Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Fixed, relative to the repository</td>
+<td style="text-align: left;"><code>src/core/paths.py</code></td>
+<td style="text-align: left;"><code>PROJECT_ROOT</code>, <code>CONFIGS_PATH</code>, <code>SCRIPTS_DIR</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Different on each machine (data, caches, etc.)</td>
+<td style="text-align: left;"><code>.env</code>, read by <code>EnvSettings</code> in <code>src/core/settings.py</code></td>
+<td style="text-align: left;"><code>DATA_DIR</code></td>
+</tr>
+</tbody>
+</table>
+<p>Fixed paths are resolved from the location of the module itself, so they work wherever the repository is cloned:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1">#</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="c1"># src/__init__.py</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="c1"># src/core/paths.py</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="c1">#</span>
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="c1"># APP_ROOT is the src/ folder in the lab template, resolved based on the full path of the __init__.py file</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="c1"># APP_ROOT is the package folder (src/core/), resolved from the full path of this file</span>
 </span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">APP_ROOT</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span><span class="o">.</span><span class="n">parent</span>
 </span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="c1"># PROJECT_ROOT is the root of the repository, one level above the src/ module</span>
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="n">PROJECT_ROOT</span> <span class="o">=</span> <span class="n">APP_ROOT</span><span class="o">.</span><span class="n">parent</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="c1"># PROJECT_ROOT is the root of the repository, two levels above the package</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="n">PROJECT_ROOT</span> <span class="o">=</span> <span class="n">APP_ROOT</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">parent</span>
 </span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="c1"># The rest are paths for the different folders of the repository</span>
-</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="n">DATA_DIR</span> <span class="o">=</span> <span class="n">PROJECT_ROOT</span> <span class="o">/</span> <span class="s2">&quot;data&quot;</span>
-</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="n">CONFIGS_PATH</span> <span class="o">=</span> <span class="n">PROJECT_ROOT</span> <span class="o">/</span> <span class="s2">&quot;configs&quot;</span>
-</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="n">SCRIPTS_DIR</span> <span class="o">=</span> <span class="n">PROJECT_ROOT</span> <span class="o">/</span> <span class="s2">&quot;scripts&quot;</span>
-</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>
-</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="c1"># This is not present in the lab template, but can be a way to share the same</span>
-</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="c1"># variable in a project, as long as everyone in the project has access to `$SCRATCH`</span>
-</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="c1"># and stores their dataset folder in the same way </span>
-</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="n">BASE_DATA_PATH</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">&quot;$SCRATCH&quot;</span><span class="p">,</span> <span class="n">DATA_DIR</span><span class="p">))</span>
-</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="n">DATASET_PATH</span> <span class="o">=</span> <span class="n">BASE_DATA_PATH</span> <span class="o">/</span> <span class="s2">&quot;project_dataset_folder&quot;</span>
-</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="n">DOWNLOAD_PATH</span> <span class="o">=</span> <span class="n">DATASET_PATH</span> <span class="o">/</span> <span class="s2">&quot;Download&quot;</span>
-</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>
-</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="c1">#</span>
-</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="c1"># src/utils.py</span>
-</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="c1">#</span>
-</span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src</span><span class="w"> </span><span class="kn">import</span> <span class="n">SCRIPTS_DIR</span>
-</span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>
-</span><span id="__span-0-29"><a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a><span class="n">my_script_path</span> <span class="o">=</span> <span class="n">SCRIPTS_DIR</span> <span class="o">/</span> <span class="s2">&quot;my_script.sh&quot;</span>
-</span><span id="__span-0-30"><a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>
-</span><span id="__span-0-31"><a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a><span class="n">script_list</span> <span class="o">=</span> <span class="n">SCRIPTS_DIR</span><span class="o">.</span><span class="n">rglob</span><span class="p">(</span><span class="s2">&quot;*.sh&quot;</span><span class="p">)</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="n">CONFIGS_PATH</span> <span class="o">=</span> <span class="n">PROJECT_ROOT</span> <span class="o">/</span> <span class="s2">&quot;configs&quot;</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="n">SCRIPTS_DIR</span> <span class="o">=</span> <span class="n">PROJECT_ROOT</span> <span class="o">/</span> <span class="s2">&quot;scripts&quot;</span>
+</span></code></pre></div>
+<p>Data usually lives somewhere else on each machine (<code>~/data</code> locally, <code>$SCRATCH</code> on a cluster), so <code>DATA_DIR</code> is set once per machine in your git-ignored <code>.env</code> file. If unset, it defaults to <code>&lt;project_root&gt;/data</code>.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># .env</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nv">DATA_DIR</span><span class="o">=</span><span class="s2">&quot;/network/scratch/u/username/my_project&quot;</span>
+</span></code></pre></div>
+<p>All of these are importable from the package (<code>core</code> by default, or the name you gave it):</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">core</span><span class="w"> </span><span class="kn">import</span> <span class="n">DATA_DIR</span><span class="p">,</span> <span class="n">SCRIPTS_DIR</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">dataset_path</span> <span class="o">=</span> <span class="n">DATA_DIR</span> <span class="o">/</span> <span class="s2">&quot;my_dataset&quot;</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">script_list</span> <span class="o">=</span> <span class="n">SCRIPTS_DIR</span><span class="o">.</span><span class="n">rglob</span><span class="p">(</span><span class="s2">&quot;*.sh&quot;</span><span class="p">)</span>
+</span></code></pre></div>
+<p>To add a new path, put it in <code>paths.py</code> if it is fixed, or add a field to <code>EnvSettings</code> if it changes per machine. See the <a href="../../templates/config_management/#env-layer">env layer of the configuration management page</a>.</p>
+<h4 id="quick-and-dirty-implementation-in-existing-projects">Quick and dirty implementation in existing projects<a class="headerlink" href="#quick-and-dirty-implementation-in-existing-projects" title="Permanent link">#</a></h4>
+<p>Adding and using variables like <code>APP_ROOT</code> and <code>DATA_DIR</code> is quite straightforward and inspiration can be taken from the lab templates (example in above).</p>
+<p>As for using an <code>.env</code> file, you can get started with using the <a href="https://github.com/theskumar/python-dotenv">pydotenv</a> library.</p>
+<p>Ex:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1">### .env</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">DATA_DIR</span> <span class="o">=</span> <span class="s2">&quot;/network/scratch/u/username/my_project&quot;</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="c1">### main module&#39;s __init__.py</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">dotenv</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_dotenv</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="n">load_dotenv</span><span class="p">()</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="c1">### model.py</span>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="n">data_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">&quot;DATA_DIR&quot;</span><span class="p">)</span>
 </span></code></pre></div>
 <h2 id="symbolic-links-or-how-to-link-your-scratch-to-your-repositorys-data-folder">Symbolic links, or how to link your $SCRATCH to your repository's <code>data/</code> folder<a class="headerlink" href="#symbolic-links-or-how-to-link-your-scratch-to-your-repositorys-data-folder" title="Permanent link">#</a></h2>
-<p>Handling relative paths like above works well inside a repository, but this doesn't help us for datasets.</p>
+<p>Setting <code>DATA_DIR</code> in <code>.env</code> is the simplest option in projects based on the lab templates. Symbolic links are an alternative when you can't use it, for example in a project that doesn't follow the templates, or when a team wants every dataset to appear under the repository's <code>data/</code> folder.</p>
 <p>Datasets tend to be stored in a variety of places and differ from person to person. Sometimes, the precise location can even vary for a single user if they work both on a local computer and on a SLURM compute cluster.</p>
-<p>Datasets are large and on the various research clusters, we can't store then in our home drives. The same can be true on workstations, where data storage can be handled through mounted server drives.</p>
-<p>This is where <a href="https://en.wikipedia.org/wiki/Symbolic_link">symbolic links</a>, of Symlinks, come into play!</p>
+<p>Datasets are large and on the various research clusters, we can't store them in our home drives. The same can be true on workstations, where data storage can be handled through mounted server drives.</p>
+<p>This is where <a href="https://en.wikipedia.org/wiki/Symbolic_link">symbolic links</a>, or symlinks, come into play!</p>
 <p>Let's examine a potential scenario:</p>
 <ul>
 <li>I have a dataset in a folder on my scratch partition, like so : <code>$SCRATCH/my_dataset</code></li>
@@ -1473,25 +1561,24 @@
 </li>
 </ul>
 <p>To solve my data access problem, I can create a symlink between my dataset folder and my repository:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>ln<span class="w"> </span>-s<span class="w"> </span><span class="nv">$SCRATCH</span>/my_dataset<span class="w"> </span><span class="nv">$HOME</span>/projects/my_repository/data
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>ln<span class="w"> </span>-s<span class="w"> </span><span class="nv">$SCRATCH</span>/my_dataset<span class="w"> </span><span class="nv">$HOME</span>/projects/my_repository/data
 </span></code></pre></div>
 <p>I will now have a new folder in my repository that links to my dataset on scratch <code>$HOME/projects/my_repository/data/my_dataset</code>:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>$<span class="w"> </span>ls<span class="w"> </span><span class="nv">$HOME</span>/projects/my_repository/data
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>lrwxrwxrwx<span class="w">  </span><span class="m">1</span><span class="w"> </span>user<span class="w"> </span>group<span class="w">      </span><span class="m">44</span><span class="w"> </span>May<span class="w"> </span><span class="m">12</span><span class="w"> </span><span class="m">14</span>:30<span class="w"> </span>my_dataset<span class="w"> </span>-&gt;<span class="w"> </span><span class="nv">$SCRATCH</span>/my_dataset
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>$<span class="w"> </span>ls<span class="w"> </span><span class="nv">$HOME</span>/projects/my_repository/data
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>lrwxrwxrwx<span class="w">  </span><span class="m">1</span><span class="w"> </span>user<span class="w"> </span>group<span class="w">      </span><span class="m">44</span><span class="w"> </span>May<span class="w"> </span><span class="m">12</span><span class="w"> </span><span class="m">14</span>:30<span class="w"> </span>my_dataset<span class="w"> </span>-&gt;<span class="w"> </span><span class="nv">$SCRATCH</span>/my_dataset
 </span></code></pre></div>
 <p>Now, let's say that the whole project team agrees that by convention, where ever they choose to store their dataset, they will always store it in a folder named <code>my_dataset</code>, and always create a symbolic link to it in the project's <code>data/</code> folder.</p>
-<p>All team members will then be able to use the following in their code, and it will work for everyone, without the need to customize the paths or adapt the code for different environment:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">src</span><span class="w"> </span><span class="kn">import</span> <span class="n">DATA_DIR</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">dataset_name</span> <span class="o">=</span> <span class="s2">&quot;my_dataset&quot;</span>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">dataset_path</span> <span class="o">=</span> <span class="n">DATA_DIR</span> <span class="o">/</span> <span class="n">dataset_name</span>
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>
-</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="c1"># Do something with dataset_path</span>
+<p>Since our <code>DATA_DIR</code> in the template defaults to <code>&lt;project_root&gt;/data</code> when it is not set in <code>.env</code>, all team members will then be able to use the following in their code. It will work for everyone, without the need to customize the paths or adapt the code for different environment:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">core</span><span class="w"> </span><span class="kn">import</span> <span class="n">DATA_DIR</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">dataset_name</span> <span class="o">=</span> <span class="s2">&quot;my_dataset&quot;</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="n">dataset_path</span> <span class="o">=</span> <span class="n">DATA_DIR</span> <span class="o">/</span> <span class="n">dataset_name</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="c1"># Do something with dataset_path</span>
 </span></code></pre></div>
-<p>The same could also be done for individual files.</p>
-<p>Yes, individual team members will need to create their own symlinks to start working, but it is only necessary once per environment and straightforward to document.</p>
-<p>One single shell command line during a project's onboarding is a small price to pay for a code base that will work everywhere, for everyone in a project 😄 !</p>
+<p>The same can also be done for individual files.</p>
+<p>Each team members will need to create their own symlinks to start working, but it is only necessary once per environment and straightforward to document.</p>
 <p>For more information on how to use symlink, <a href="https://www.freecodecamp.org/news/symlink-tutorial-in-linux-how-to-create-and-remove-a-symbolic-link/">see this tutorial</a>.</p>
 
 

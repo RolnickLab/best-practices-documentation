@@ -463,21 +463,38 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#sponsors" class="md-nav__link">
+  <a href="#creating-your-account" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Sponsors
+        Creating your Account
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Creating your Account">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#complementary-instructions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Complementary instructions
       
     </span>
   </a>
   
 </li>
+        
+      </ul>
+    </nav>
+  
+</li>
       
         <li class="md-nav__item">
-  <a href="#general-guidelines-and-documentation" class="md-nav__link">
+  <a href="#intro-to-drac" class="md-nav__link">
     <span class="md-ellipsis">
       
-        General Guidelines and Documentation
+        Intro to DRAC
       
     </span>
   </a>
@@ -1343,21 +1360,38 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#sponsors" class="md-nav__link">
+  <a href="#creating-your-account" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Sponsors
+        Creating your Account
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Creating your Account">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#complementary-instructions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Complementary instructions
       
     </span>
   </a>
   
 </li>
+        
+      </ul>
+    </nav>
+  
+</li>
       
         <li class="md-nav__item">
-  <a href="#general-guidelines-and-documentation" class="md-nav__link">
+  <a href="#intro-to-drac" class="md-nav__link">
     <span class="md-ellipsis">
       
-        General Guidelines and Documentation
+        Intro to DRAC
       
     </span>
   </a>
@@ -1385,8 +1419,15 @@
 
 
 <h1 id="setting-up-your-drac-account">Setting Up Your DRAC Account<a class="headerlink" href="#setting-up-your-drac-account" title="Permanent link">#</a></h1>
+<h2 id="creating-your-account">Creating your Account<a class="headerlink" href="#creating-your-account" title="Permanent link">#</a></h2>
 <p>Follow the <a href="https://docs.mila.quebec/technical_reference/clusters/drac/">Digital Research Alliance of Canada (DRAC) instructions</a>, adapted to your position.</p>
+<div class="admonition info">
+<p class="admonition-title">Reminder</p>
+<p>For Yoshua's allocation, there is an additional step <a href="https://docs.mila.quebec/technical_reference/clusters/drac/?h=drac#access-to-mila-global-allocation">documented here</a> in the Mila Technical Documention.</p>
+</div>
 <p><strong>Be sure to create your account with your MILA email address.</strong></p>
+<h3 id="complementary-instructions">Complementary instructions<a class="headerlink" href="#complementary-instructions" title="Permanent link">#</a></h3>
+<p><em>Below are additional instructions and clarifications based on common questions received from new lab members.</em></p>
 <p>After account creation, you need to apply to a new role in your profile on the Alliance's site (see image below).</p>
 <p><img alt="New Role" src="../../../img/apply_for_role.png" /></p>
 <p><img alt="Add Role" src="../../../img/add_role.png" /></p>
@@ -1412,27 +1453,30 @@
 </ul>
 </li>
 </ul>
-<h2 id="sponsors">Sponsors<a class="headerlink" href="#sponsors" title="Permanent link">#</a></h2>
+<div class="admonition info">
+<p class="admonition-title">Sponsors</p>
 <p><a href="https://github.com/RolnickLab/best-practices-documentation/wiki/DRAC-%E2%80%90-Compute-Canada">See the private Wiki.</a></p>
-<h2 id="general-guidelines-and-documentation">General Guidelines and Documentation<a class="headerlink" href="#general-guidelines-and-documentation" title="Permanent link">#</a></h2>
-<p><em>This is the documentation for the DRAC cluster. For more information on the Mila Cluster, see : <a href="https://docs.mila.quebec/getting_started/">https://docs.mila.quebec/getting_started/</a></em></p>
-<p>One of the main differences between both clusters is that Compute Canada does not allow Conda. Dependencies should therefore be managed with pip and through the module command.</p>
+</div>
+<h2 id="intro-to-drac">Intro to DRAC<a class="headerlink" href="#intro-to-drac" title="Permanent link">#</a></h2>
+<p><em>Historical note, DRAC used to be called <strong>Compute Canada</strong>. Depending on the source, either DRAC or Compute Canada is used.</em></p>
+<p>One of the main differences between the Mila cluster and the DRAC clusters is that DRAC clusters do not allow Conda. Dependencies should therefore be managed with pip <a href="../../python/pkg_uv/">(or better yet, using <code>uv</code>)</a> and through the module command.</p>
+<p>To know more about the differences between DRAC clusters and the Mila cluster, see the <a href="../which_cluster_should_i_use/">Which Compute Cluster Should You Use</a> page.</p>
 <p>Most compute nodes on the DRAC cluster are also not connected to the internet (except Fir). This means that on a login node you can download things (like python dependencies), but on compute nodes you can’t.</p>
 <p>In the case of dependencies you will have to use either Modules or pre-built python wheels. You’ll see examples of this in the documentation below, like creating a virtual environment for python using the <strong>- - no-downloads</strong> option for <strong>virtualenv</strong>.</p>
 <ul>
 <li><a href="https://docs.alliancecan.ca/wiki/AI_and_Machine_Learning/en">General DRAC Guidelines for ML</a></li>
-<li>Python and virtual environments on Compute Canada : <a href="https://docs.alliancecan.ca/wiki/Python#Creating_and_using_a_virtual_environment">Creating and using a virtual environment</a><ul>
+<li>Python and virtual environments on DRAC : <a href="https://docs.alliancecan.ca/wiki/Python#Creating_and_using_a_virtual_environment">Creating and using a virtual environment</a><ul>
 <li>You'll also find examples of how to use those environments in <code>sbatch</code> scripts</li>
 </ul>
 </li>
-<li>Compute Canada Modules, for dependencies outside of pip :<a href="https://docs.alliancecan.ca/wiki/Utiliser_des_modules/en">Using modules</a></li>
+<li>DRAC Modules, for dependencies outside of pip :<a href="https://docs.alliancecan.ca/wiki/Utiliser_des_modules/en">Using modules</a></li>
 <li>Choice of systems<ul>
 <li>You should probably choose between <strong>Rorqual</strong> or <strong>Fir</strong><ul>
 <li><a href="https://docs.alliancecan.ca/wiki/Fir">Rorqual</a></li>
 <li><a href="https://docs.alliancecan.ca/wiki/Fir">Fir</a></li>
 </ul>
 </li>
-<li>General SSH instructions for Compute Canada : <a href="https://docs.alliancecan.ca/wiki/SSH">SSH on DRAC</a><ul>
+<li>General SSH instructions for DRAC : <a href="https://docs.alliancecan.ca/wiki/SSH">SSH on DRAC</a><ul>
 <li><a href="https://github.com/mila-iqia/milatools#mila-init">Milatools can also be used to help with DRAC cluster access and ssh configuration</a></li>
 </ul>
 </li>
@@ -1455,9 +1499,9 @@
 </li>
 <li>To see how much storage you have available in each project : <code>diskusage_report</code><ul>
 <li>Keep in mind that this is shared between all users of each project</li>
-<li>If your data is already downloaded and safe on the Mila Cluster, you can use rsync  to send it to the appropriate system on Compute Canada : <a href="https://docs.alliancecan.ca/wiki/Transferring_data">Tranferring data on DRAC</a><ul>
+<li>If your data is already downloaded and safe on the Mila Cluster, you can use rsync to send it to the appropriate system on DRAC : <a href="https://docs.alliancecan.ca/wiki/Transferring_data">Tranferring data on DRAC</a><ul>
 <li>Preferably to scratch</li>
-<li>If you want to keep your downloaded data in its raw form on Compute Canada, I'd recommend zipping it and storing it somewhere on <code>/nearline</code> for safe keeping (if you're only planning to use it if there's a problem); if there's ever a need to use it again, you can unzip it to scratch and process it there instead of transfering it over a second time.</li>
+<li>If you want to keep your downloaded data in its raw form on DRAC, I'd recommend zipping it and storing it somewhere on <code>/nearline</code> for safe keeping (if you're only planning to use it if there's a problem); if there's ever a need to use it again, you can unzip it to scratch and process it there instead of transferring it over a second time.</li>
 </ul>
 </li>
 </ul>
@@ -1471,19 +1515,23 @@
 </ul>
 </li>
 <li>On Rorqual<ul>
-<li>You get to choose between <code>ctb-drolnick</code> (our lab's GPU time allocation) and <code>rrg-bengioy-ad</code> (Mila GPUs for Compute Canada)</li>
-<li>On David's allocation, we have a total of 55 RGUs (Around equivalent of a full H100 node, for 4 years), so do use it sparingly! Think of it more like a faster lane when time is short, or you need an interactive session with GPU rapidly to debug things.</li>
+<li>You get to choose between <code>ctb-drolnick</code> (our lab's GPU time allocation) and <code>rrg-bengioy-ad</code> (Mila GPUs for DRAC)</li>
+<li>On David's allocation, we have a total of 55 RGUs (Around equivalent of a full H100 node, for 4 years). Use it, but do so sparingly!<ul>
+<li>Spread your jobs on both <code>rrg-bengioy-ad</code> and <code>ctb-drolnick</code>, using <code>rrg-bengio-ad</code> for heavy lifting.</li>
+<li>Think of <code>ctb-drolnick</code> like a express lane when time is short, to validate a job before launching a full sweep, or when you need an interactive session with GPU rapidly to debug things.</li>
+</ul>
+</li>
 </ul>
 </li>
 <li>On Fir<ul>
-<li><code>def-drolnick</code> for opportunistic GPU (meaning we don't have priority) and <code>rrg-bengioy-ad</code> (Mila GPUs for Compute Canada)</li>
+<li><code>def-drolnick</code> for opportunistic GPU (meaning we don't have priority) and <code>rrg-bengioy-ad</code> (Mila GPUs for DRAC)</li>
 </ul>
 </li>
 <li>To see which allocations are available to you, log in to your DRAC account here and consult the <strong>My Resources and Allocations</strong> section : <a href="https://ccdb.alliancecan.ca/">https://ccdb.alliancecan.ca/</a></li>
 </ul>
 </li>
 </ul>
-<p>Again, everything is shared with the whole community on Compute Canada, be mindful of the resources you use and don't hesitate to ask questions on #compute-canada for appropriate use and optimization.</p>
+<p>Again, everything is shared with the whole community on DRAC, be mindful of the resources you use and don't hesitate to ask questions on #compute-canada for appropriate use and optimization.</p>
 
 
 

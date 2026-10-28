@@ -1395,6 +1395,7 @@
 <li><a href="https://docs.mila.quebec/technical_reference/clusters/mila/">Official description of the Mila cluster</a></li>
 <li><a href="https://docs.mila.quebec/getting_started/my_first_job/">How to use the Mila cluster</a></li>
 </ul>
+<p>The Mila cluster, jobs can preempt each other according to priority. To read more about it, consult the <a href="https://docs.mila.quebec/technical_reference/general_theory/multigpu/?h=preem#handling-preemption">preemption documentation here</a>. It is therefore strongly recommended to <a href="https://docs.mila.quebec/examples/good_practices/checkpointing/">implement checkpointing in your code base</a>.</p>
 <p><img alt="image" height="372" src="../../../img/mila_cluster_pros_and_cons.png" width="671" /></p>
 <h2 id="drac-clusters">DRAC Clusters<a class="headerlink" href="#drac-clusters" title="Permanent link">#</a></h2>
 <p>The DRAC clusters are spread throughout Canada, and managed by different entities. While each cluster is built for different uses cases, most of them aim for general purpose scientific computing. Maximum amount of submitted jobs per user is usually around 1000.</p>
