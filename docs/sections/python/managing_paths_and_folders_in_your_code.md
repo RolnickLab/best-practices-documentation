@@ -14,51 +14,82 @@ Relative paths are fragile and hard coded paths don't work for other people/envi
 
 Using dynamically created paths allow everyone in a project to use internally created variables that work for everyone, regardless of their environment or setup.
 
-Here is an example of how it is used in the [lab's templates](https://github.com/RolnickLab/lab-uv-template/blob/main/src/__init__.py), which make the variables usable anywhere in your package AND usable by different users without customization.
+#### The lab-uv-template implementation
+
+The [lab-uv-template](../templates/template_basic.md) splits paths in two types:
+
+| Type                                           | Where it is defined                                     | Example                                       |
+| :--------------------------------------------- | :------------------------------------------------------ | :-------------------------------------------- |
+| Fixed, relative to the repository              | `src/core/paths.py`                                     | `PROJECT_ROOT`, `CONFIGS_PATH`, `SCRIPTS_DIR` |
+| Different on each machine (data, caches, etc.) | `.env`, read by `EnvSettings` in `src/core/settings.py` | `DATA_DIR`                                    |
+
+Fixed paths are resolved from the location of the module itself, so they work wherever the repository is cloned:
 
 ```python
 #
-# src/__init__.py
+# src/core/paths.py
 #
 from pathlib import Path
 
-# APP_ROOT is the src/ folder in the lab template, resolved based on the full path of the __init__.py file
+# APP_ROOT is the package folder (src/core/), resolved from the full path of this file
 APP_ROOT = Path(__file__).resolve().parent
 
-# PROJECT_ROOT is the root of the repository, one level above the src/ module
-PROJECT_ROOT = APP_ROOT.parent
+# PROJECT_ROOT is the root of the repository, two levels above the package
+PROJECT_ROOT = APP_ROOT.parent.parent
 
-# The rest are paths for the different folders of the repository
-DATA_DIR = PROJECT_ROOT / "data"
 CONFIGS_PATH = PROJECT_ROOT / "configs"
 SCRIPTS_DIR = PROJECT_ROOT / "scripts"
+```
 
-# This is not present in the lab template, but can be a way to share the same
-# variable in a project, as long as everyone in the project has access to `$SCRATCH`
-# and stores their dataset folder in the same way 
-BASE_DATA_PATH = Path(os.getenv("$SCRATCH", DATA_DIR))
-DATASET_PATH = BASE_DATA_PATH / "project_dataset_folder"
-DOWNLOAD_PATH = DATASET_PATH / "Download"
+Data usually lives somewhere else on each machine (`~/data` locally, `$SCRATCH` on a cluster), so `DATA_DIR` is set once per machine in your git-ignored `.env` file. If unset, it defaults to `<project_root>/data`.
 
-#
-# src/utils.py
-#
-from src import SCRIPTS_DIR
+```bash
+# .env
+DATA_DIR="/network/scratch/u/username/my_project"
+```
 
-my_script_path = SCRIPTS_DIR / "my_script.sh"
+All of these are importable from the package (`core` by default, or the name you gave it):
 
+```python
+from core import DATA_DIR, SCRIPTS_DIR
+
+dataset_path = DATA_DIR / "my_dataset"
 script_list = SCRIPTS_DIR.rglob("*.sh")
+```
+
+To add a new path, put it in `paths.py` if it is fixed, or add a field to `EnvSettings` if it changes per machine. See the [env layer of the configuration management page](../templates/config_management.md#env-layer).
+
+#### Quick and dirty implementation in existing projects
+
+Adding and using variables like `APP_ROOT` and `DATA_DIR` is quite straightforward and inspiration can be taken from the lab templates (example in above).
+
+As for using an `.env` file, you can get started with using the [pydotenv](https://github.com/theskumar/python-dotenv) library.
+
+Ex:
+
+```python
+### .env
+DATA_DIR = "/network/scratch/u/username/my_project"
+
+### main module's __init__.py
+from dotenv import load_dotenv
+
+load_dotenv()
+
+### model.py
+import os
+data_path = os.getenv("DATA_DIR")
 ```
 
 ## Symbolic links, or how to link your $SCRATCH to your repository's `data/` folder
 
-Handling relative paths like above works well inside a repository, but this doesn't help us for datasets.
+Setting `DATA_DIR` in `.env` is the simplest option in projects based on the lab templates. Symbolic links are an alternative when you can't use it, for example in a project that doesn't follow the templates, or when a team wants every dataset to appear under the repository's `data/` folder.
 
 Datasets tend to be stored in a variety of places and differ from person to person. Sometimes, the precise location can even vary for a single user if they work both on a local computer and on a SLURM compute cluster.
 
-Datasets are large and on the various research clusters, we can't store then in our home drives. The same can be true on workstations, where data storage can be handled through mounted server drives.
+Datasets are large and on the various research clusters, we can't store them in our home drives. The same can be true on workstations, where data storage can be handled through mounted server drives.
 
-This is where [symbolic links](https://en.wikipedia.org/wiki/Symbolic_link), of Symlinks, come into play!
+This is where [symbolic links](https://en.wikipedia.org/wiki/Symbolic_link), or symlinks, come into play!
 
 Let's examine a potential scenario:
 
@@ -82,10 +113,10 @@ lrwxrwxrwx  1 user group      44 May 12 14:30 my_dataset -> $SCRATCH/my_dataset
 
 Now, let's say that the whole project team agrees that by convention, where ever they choose to store their dataset, they will always store it in a folder named `my_dataset`, and always create a symbolic link to it in the project's `data/` folder.
 
-All team members will then be able to use the following in their code, and it will work for everyone, without the need to customize the paths or adapt the code for different environment:
+Since our `DATA_DIR` in the template defaults to `<project_root>/data` when it is not set in `.env`, all team members will then be able to use the following in their code. It will work for everyone, without the need to customize the paths or adapt the code for different environment:
 
 ```python
-from src import DATA_DIR
+from core import DATA_DIR
 
 dataset_name = "my_dataset"
 dataset_path = DATA_DIR / dataset_name
@@ -93,10 +124,8 @@ dataset_path = DATA_DIR / dataset_name
 # Do something with dataset_path
 ```
 
-The same could also be done for individual files.
+The same can also be done for individual files.
 
-Yes, individual team members will need to create their own symlinks to start working, but it is only necessary once per environment and straightforward to document.
-
-One single shell command line during a project's onboarding is a small price to pay for a code base that will work everywhere, for everyone in a project 😄 !
+Each team members will need to create their own symlinks to start working, but it is only necessary once per environment and straightforward to document.
 
 For more information on how to use symlink, [see this tutorial](https://www.freecodecamp.org/news/symlink-tutorial-in-linux-how-to-create-and-remove-a-symbolic-link/).

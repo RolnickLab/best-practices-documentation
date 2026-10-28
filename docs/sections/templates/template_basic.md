@@ -19,7 +19,9 @@ These templates are not intended for large-scale libraries or applications that 
 
 ## ⚖️ Choosing Your Flavor: `uv` vs. `Poetry`
 
-Going forward (September 2026), only the `uv` template will be maintained.
+!!! warning
+
+    Going forward (September 2026), only the `uv` template will be maintained.
 
 `Poetry` - the tool - can still be used, and converting from `uv` to `poetry` is relatively
 simple since the standardization of the `pyproject.toml` file format
@@ -47,8 +49,8 @@ To help you choose, here is a comparison:
 
 **Recommendation:**
 
-- Use **`uv`** for speed, simplicity, and all-in-one tooling, especially if you are not publishing a library.
-- Use **`poetry`** for its mature ecosystem, especially if you plan to publish your package to PyPI.
+- Use **`uv`** for speed, simplicity, and all-in-one tooling. For any new projects.
+- Use **`poetry`** if it's already implemented in the project you are working on, or if you need to use dependencies accessible only on conda.
 
 ______________________________________________________________________
 
