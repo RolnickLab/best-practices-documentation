@@ -11,6 +11,8 @@ ______________________________________________________________________
 - Fix copy-venv job script, which silently used the original environment with recent `virtualenv` versions
 - Retitle pages to name the task, and fill intro sections of the Hugging Face and STAC pages
 - Add documentation with example on where to store different kinds of data, and why
+- Show the project version in the site header, next to the repository link
+- Fix `pyproject.toml` project version not being updated by `bump-my-version`, and regenerate `uv.lock` on version bumps
 
 ## [2026.9.0](https://github.com/RolnickLab/best-practices-documentation/tree/2026.9.0) (2026-09-24)
 
