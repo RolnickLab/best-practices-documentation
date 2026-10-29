@@ -2,7 +2,7 @@
 
 !!! info "Last reviewed: 2026-10"
 
-    Tools and practices in this area change quickly. Check the date before relying on specifics.
+    Tools and practices in this area can change quickly. Check the date before relying on specifics.
 
 Follow these steps for any non-trivial task you give a coding agent. Keep the agent in a
 supervised mode, where you approve its changes, rather than letting it run unattended.

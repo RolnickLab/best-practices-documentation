@@ -2,9 +2,9 @@
 
 !!! info "Last reviewed: 2026-10"
 
-    Tools and practices in this area change quickly. Check the date before relying on specifics.
+    Tools and practices in this area can change quickly. Check the date before relying on specifics.
 
-These are lab recommendations, based on the common ground of the NeurIPS, ICML and ICLR 2026
+These are recommendations based on the common ground of the NeurIPS, ICML and ICLR 2026
 policies. They are not an official policy. Venue policies change every cycle: always check the
 current policy of your target venue.
 

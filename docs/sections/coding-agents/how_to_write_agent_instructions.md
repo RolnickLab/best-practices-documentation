@@ -2,7 +2,7 @@
 
 !!! info "Last reviewed: 2026-10"
 
-    Tools and practices in this area change quickly. Check the date before relying on specifics.
+    Tools and practices in this area can change quickly. Check the date before relying on specifics.
 
 Instruction files hold the context you would otherwise repeat in every prompt. The agent loads
 them at the start of each session. Skills hold specialized knowledge the agent loads only when
