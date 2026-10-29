@@ -8,3 +8,18 @@
 /*  max-width: none;*/
 /*  width: 100%;*/
 /*}*/
+
+/* Highlight the current page in the sidebar with a tinted box. The negative
+   margin offsets the padding so the label stays aligned with its siblings.
+   On a section index page, the link and its expand toggle are both marked
+   active inside one container, so the box goes on the container instead.
+   The table of contents (.md-nav--secondary) uses the same active class for
+   scroll tracking and is excluded. */
+.md-nav--primary .md-nav__link--active:not(.md-nav__container > *, .md-nav--secondary *),
+.md-nav--primary .md-nav__container:has(> .md-nav__link--active) {
+  background-color: color-mix(in srgb, var(--md-primary-fg-color) 15%, transparent);
+  border-radius: 0.2rem;
+  margin-inline: -0.4rem;
+  padding: 0.2rem 0.4rem;
+  font-weight: 700;
+}
