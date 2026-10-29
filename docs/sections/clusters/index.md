@@ -28,3 +28,7 @@ Accounts, cluster choice and Python environments on the Mila and DRAC clusters.
 ### MILA Cheat Sheet (Always keep one handy)
 
 - [Cheat Sheet](https://docs.mila.quebec/technical_reference/cheatsheet/)
+
+## Pages in this section
+
+<!-- subpages -->

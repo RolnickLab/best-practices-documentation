@@ -1,3 +1,7 @@
+---
+description: use this when you need non-Python dependencies alongside your Python packages.
+---
+
 # How to Create a Conda Environment
 
 Read the [Conda section](https://docs.mila.quebec/technical_reference/general_theory/python/#conda)

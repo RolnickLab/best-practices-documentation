@@ -1,3 +1,7 @@
+---
+description: use this when you want to share a dataset publicly with a standard structure and a dataset card.
+---
+
 # Publishing Datasets on Hugging Face
 
 ## What is Hugging Face

@@ -1,3 +1,7 @@
+---
+description: plan and track your project with the lab's GitHub Project template.
+---
+
 # How to Plan a Project
 
 ## How to plan a project and live to tell about it

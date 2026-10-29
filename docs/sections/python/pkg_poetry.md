@@ -1,8 +1,12 @@
-# Managing Dependencies with Poetry
+---
+description: use this for projects built on Poetry.
+---
 
-Poetry is a robust, proven and well maintained package and python version management tool. It is well known in both the ML and the software community.
+# poetry
 
-## Installing Poetry
+`poetry` is a robust, proven and well maintained package and python version management tool. It is well known in both the ML and the software community.
+
+## Installing `poetry`
 
 Once you know where you will be developing, `poetry` needs to be installed if it
 is not already available on your system.
@@ -25,7 +29,7 @@ Optionally, you can also configure `poetry` to create your virtual environment i
 poetry config virtualenvs.in-project true --local
 ```
 
-## Installing poetry as a standalone tool
+## Installing `poetry` as a standalone tool
 
 This is the recommended way.
 
@@ -66,11 +70,11 @@ project's dependencies. To the contrary, it can make things even easier to manag
 After this, you can create your project's virtual environment. Consult the following
 documents for more information:
 
-- [How to Create a Virtual Environment on the Mila Cluster](../clusters/env_creation_mila.md)
-- [How to Create a Virtual Environment on DRAC](../clusters/env_creation_drac.md)
-- [How to Create a Conda Environment](env_creation_conda.md)
+- [How to Create a Virtual Environment on the Mila Cluster](../clusters/howto/env_creation_mila.md)
+- [How to Create a Virtual Environment on DRAC](../clusters/howto/env_creation_drac.md)
+- [How to Create a Conda Environment](howto/env_creation_conda.md)
 
-Alternatively, you can also use poetry's experimental python management feature:
+Alternatively, you can also use `poetry`'s experimental python management feature:
 
 (Requires `poetry >= 2.1.1`):
 
@@ -123,7 +127,7 @@ This was a dependency requirement for `poetry` before version 1.6.0. Since `poet
 by `conda`, its own dependency requirements are invisible to itself and installing other
 libraries could update `urllib3` and therefore break `poetry`.
 
-See [How to Create a Conda Environment](env_creation_conda.md) for more
+See [How to Create a Conda Environment](howto/env_creation_conda.md) for more
 information on how to get started with `conda`.
 
 ## Using conda with poetry
@@ -148,12 +152,12 @@ If there are no ways around it, you could also manage two environments at the sa
 (one via conda and one via poetry), but it will require an enormous amount of discipline
 to work in that kind of context. This is strongly discouraged.
 
-## Considerations when using Poetry in a Compute Cluster environment
+## Considerations when using `poetry` in a Compute Cluster environment
 
 ### Version concerns on DRAC
 
 `poetry>=2.0.0` can fail to resolve dependencies on some DRAC clusters. See
-[Poetry version concerns](../clusters/env_creation_drac.md#poetry-version-concerns).
+[Poetry version concerns](../clusters/howto/env_creation_drac.md#poetry-version-concerns).
 
 **If working on DRAC, you are strongly encouraged to use `uv`**.
 

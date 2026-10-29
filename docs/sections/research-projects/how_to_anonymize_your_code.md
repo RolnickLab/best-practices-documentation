@@ -1,3 +1,7 @@
+---
+description: prepare a repository for double-blind review.
+---
+
 # How to Anonymize Your Code for Publications
 
 ## Things to search for

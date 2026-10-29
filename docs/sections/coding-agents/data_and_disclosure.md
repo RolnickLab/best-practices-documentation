@@ -1,3 +1,7 @@
+---
+description: what not to share with agents, and how to disclose their use in publications.
+---
+
 # Data Handling and Disclosure
 
 !!! info "Last reviewed: 2026-10"

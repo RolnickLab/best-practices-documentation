@@ -1,3 +1,7 @@
+---
+description: create a Python environment on DRAC with pre-built wheels and modules.
+---
+
 # How to Create a Virtual Environment on DRAC
 
 Read the [DRAC Python documentation](https://docs.alliancecan.ca/wiki/Python).
@@ -70,8 +74,8 @@ source <PATH_TO_ENV>/bin/activate
 
 ## Recommended build tool on DRAC
 
-For the time being, [uv](../python/pkg_uv.md) works better and faster on DRAC than
-[poetry](../python/pkg_poetry.md). You can still use `poetry`, but expect to use
+For the time being, [uv](../../python/pkg_uv.md) works better and faster on DRAC than
+[poetry](../../python/pkg_poetry.md). You can still use `poetry`, but expect to use
 workarounds to get things working.
 
 ### Poetry version concerns
@@ -132,7 +136,7 @@ The first two approaches are simple, but using a mix of dependency sources will
 require careful tracking and documentation.
 
 Dependencies intended to be installed from pre-built wheels should go in the main
-dependency section of the `pyproject.toml` file (`[tool.poetry.dependencies]` in a
+dependency section of the `../../../../pyproject.toml` file (`[tool.poetry.dependencies]` in a
 `poetry` project, added manually), while other dependencies should be added to an optional
 dependency group, which can then be installed with `poetry` or `uv`.
 
@@ -152,7 +156,7 @@ pip install -e . --no-index
 Limitations of this method:
 
 - This `pip` command only installs your **main dependencies** (from the
-    `[project.dependencies]` section of `pyproject.toml`).
+    `[project.dependencies]` section of `../../../../pyproject.toml`).
 - Extras from `[project.optional-dependencies]` install with
     `pip install -e ".[dev]" --no-index`.
 - Groups from `[dependency-groups]` need `pip>=25.1` (`pip install --group dev --no-index`).
@@ -163,7 +167,7 @@ Limitations of this method:
 
 `uv` only installs from DRAC's wheelhouse when the wheelhouse is configured as an index.
 Add this configuration to `~/.config/uv/uv.toml` on DRAC, not to your project's
-`pyproject.toml`: the `/cvmfs` paths only exist on DRAC.
+`../../../../pyproject.toml`: the `/cvmfs` paths only exist on DRAC.
 
 ```toml
 python-preference = "system"
@@ -198,7 +202,7 @@ uv sync
 Add `--offline` to stop `uv` from contacting PyPI, for example on compute nodes without
 internet access. Packages then come only from the wheelhouse and your `uv` cache.
 
-A `uv.lock` resolved with these indexes references `/cvmfs` wheels and only works on
+A `../../../../uv.lock` resolved with these indexes references `/cvmfs` wheels and only works on
 DRAC. Do not commit it to a repository shared with other environments.
 
 ### Reproducibility

@@ -1,3 +1,7 @@
+---
+description: curated references for Python development.
+---
+
 # Python Resources
 
 _All videos linked on this page are from the [ArjanCodes](https://www.youtube.com/@ArjanCodes) YouTube channel. It is a gold mine if you want to dive deeper into Python._
@@ -58,7 +62,7 @@ Projects started from the [lab-uv-template](../templates/template_basic.md) get 
 
 !!! warning "Never use hardcoded paths"
 
-    See [Managing paths and folders](managing_paths_and_folders_in_your_code.md), and the [configs section of the templates](https://github.com/RolnickLab/lab-uv-template/blob/main/README.md#-project-usage).
+    See [Managing paths and folders](howto/managing_paths_and_folders_in_your_code.md), and the [configs section of the templates](https://github.com/RolnickLab/lab-uv-template/blob/main/README.md#-project-usage).
 
 ## Packaging and dependencies
 

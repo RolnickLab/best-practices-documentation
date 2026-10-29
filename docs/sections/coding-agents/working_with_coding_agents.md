@@ -1,4 +1,8 @@
-# How to Work with Coding Agents
+---
+description: prompting, planning and verification practices.
+---
+
+# Working with Coding Agents
 
 !!! info "Last reviewed: 2026-10"
 
@@ -90,12 +94,6 @@ After each step:
     revert when the agent goes wrong.
 
 Then move to the next step of the plan.
-
-## Next steps
-
-- [What to Delegate to Coding Agents](what_to_delegate.md): which tasks and which model size.
-- [How to Write Agent Instructions](how_to_write_agent_instructions.md): stop repeating the
-    same context in every prompt.
 
 ## Further reading
 

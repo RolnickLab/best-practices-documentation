@@ -1,3 +1,7 @@
+---
+description: what these tools are and where they still fail.
+---
+
 # Understanding Coding Agents
 
 !!! info "Last reviewed: 2026-10"
@@ -56,13 +60,6 @@ quickly, and pricing is moving toward pay-per-token.
 
 **Do:** do not depend on an agent near a deadline. Waiting for a quota reset is the last thing you
 need then.
-
-## Next steps
-
-- [How to Work with Coding Agents](how_to_work_with_coding_agents.md): put these defences into
-    practice.
-- [Learning with Coding Agents](learning_with_coding_agents.md): why the lab favours an
-    involved approach.
 
 ## Further reading
 

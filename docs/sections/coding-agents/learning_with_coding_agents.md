@@ -1,3 +1,7 @@
+---
+description: protecting your technical and project knowledge.
+---
+
 # Learning with Coding Agents
 
 !!! info "Last reviewed: 2026-10"
@@ -69,10 +73,3 @@ Your project should not be a black box. You need a mental model of it to:
 - Can you defend your work in conversation, without a laptop: the technical decisions, the
     methodology, why the results are valid?
 - Is it still your research?
-
-## Next steps
-
-- [How to Work with Coding Agents](how_to_work_with_coding_agents.md): a supervised workflow
-    that keeps you in the loop.
-- [Data Handling and Disclosure](data_and_disclosure.md): your responsibilities when you
-    publish.

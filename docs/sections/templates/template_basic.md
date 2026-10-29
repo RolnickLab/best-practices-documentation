@@ -81,9 +81,9 @@ Once you have a base environment (or a base Python install), you need to install
 
 For detailed instructions on creating a base environment in different systems, see the documentation:
 
-- [How to Create a Conda Environment](../python/env_creation_conda.md)
-- [How to Create a Virtual Environment on the Mila Cluster](../clusters/env_creation_mila.md)
-- [How to Create a Virtual Environment on DRAC](../clusters/env_creation_drac.md)
+- [How to Create a Conda Environment](../python/howto/env_creation_conda.md)
+- [How to Create a Virtual Environment on the Mila Cluster](../clusters/howto/env_creation_mila.md)
+- [How to Create a Virtual Environment on DRAC](../clusters/howto/env_creation_drac.md)
 
 ### Using Conda with the Poetry Template
 
@@ -170,7 +170,7 @@ ______________________________________________________________________
 Working on compute clusters often requires special considerations. See the
 [Compute Clusters](../clusters/index.md) section, in particular:
 
-- [How to Create a Virtual Environment on the Mila Cluster](../clusters/env_creation_mila.md)
-- [How to Create a Virtual Environment on DRAC](../clusters/env_creation_drac.md),
+- [How to Create a Virtual Environment on the Mila Cluster](../clusters/howto/env_creation_mila.md)
+- [How to Create a Virtual Environment on DRAC](../clusters/howto/env_creation_drac.md),
     including installing dependencies from DRAC's pre-built wheels with `pip` or `uv`
-- [How to Use Your Environment in DRAC Jobs](../clusters/env_drac_jobs.md)
+- [How to Use Your Environment in DRAC Jobs](../clusters/howto/env_drac_jobs.md)

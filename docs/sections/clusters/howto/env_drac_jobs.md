@@ -1,3 +1,7 @@
+---
+description: use your environment inside DRAC jobs, including syncing from the uv cache.
+---
+
 # How to Use Your Environment in DRAC Jobs
 
 DRAC recommends using pre-built Python wheels and
@@ -88,7 +92,7 @@ First, on the login node, zip the environment from the root of your repository:
 zip -ry venv.zip .venv
 ```
 
-Then, in your job script, copy and unzip it. The copied scripts in `.venv/bin/`
+Then, in your job script, copy and unzip it. The copied scripts in `../../../../.venv/bin`
 (`activate`, `pip` and other console scripts) still contain the original path, so the
 script rewrites that path to the new location:
 

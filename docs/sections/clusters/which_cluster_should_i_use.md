@@ -1,3 +1,7 @@
+---
+description: compare the Mila and DRAC clusters and pick the right one for your work.
+---
+
 # Which Compute Cluster Should You Use
 
 We have access to two types of compute clusters.

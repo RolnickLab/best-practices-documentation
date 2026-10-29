@@ -1,4 +1,8 @@
-# Managing Dependencies with uv
+---
+description: the recommended package manager for new projects.
+---
+
+# uv
 
 `uv` is an alternative tool for dependency management, like `poetry` and `conda`.
 It is blazingly fast and also comes with the possibility of getting access to
@@ -22,7 +26,7 @@ The only thing you have to do is start your project off from the template, as de
 and then replace the contents of the
 `pyproject.toml` file with the one present in this branch.
 
-## Install uv
+## Install `uv`
 
 `uv` first needs to be installed.
 
@@ -82,10 +86,10 @@ version:
 uv venv --python 3.12
 ```
 
-### DRAC problems with uv venv
+### DRAC problems with `uv` venv
 
 Don't use `uv venv` on DRAC. See
-[Creating an environment on the DRAC cluster](../clusters/env_creation_drac.md#creating-an-environment-on-the-drac-cluster).
+[Creating an environment on the DRAC cluster](../clusters/howto/env_creation_drac.md#creating-an-environment-on-the-drac-cluster).
 
 ## Installing and managing dependencies manually
 
@@ -118,7 +122,7 @@ documentation: [Managing dependencies with uv](https://docs.astral.sh/uv/guides/
 
 ### Installing DRAC custom wheels
 
-See [Installing pre-built wheels with uv](../clusters/env_creation_drac.md#installing-pre-built-wheels-with-uv).
+See [Installing pre-built wheels with uv](../clusters/howto/env_creation_drac.md#installing-pre-built-wheels-with-uv).
 
 ### Note about using pip with uv
 
@@ -150,7 +154,7 @@ but like mentioned above, you lose the ability to automatically manage your
 
 Consult the documentation to learn more about [uv's pip interface](https://docs.astral.sh/uv/pip/).
 
-## Using uv
+## Using `uv`
 
 To list the installed dependencies:
 
@@ -175,7 +179,7 @@ uv run python scripts/my_python_script.py
 uv run pre-commit run --all-files
 ```
 
-## Converting to uv from poetry manually
+## Converting to `uv` from poetry manually
 
 You can convert your current `poetry` pyproject.toml file to `uv` with the following commands:
 

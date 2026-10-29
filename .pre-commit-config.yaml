@@ -69,6 +69,7 @@ repos:
     - mdformat-gfm
     - mdformat-gfm-alerts
     - mdformat-mkdocs
+    - mdformat-frontmatter
     exclude: ^(docs/SUMMARY\.md|planning/archive/)
 
 

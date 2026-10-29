@@ -1,3 +1,7 @@
+---
+description: document your repository so others can use it.
+---
+
 # How to Write a Good README
 
 ## What a README should be

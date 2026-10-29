@@ -1,4 +1,8 @@
-# How to Write Agent Instructions
+---
+description: project and user instruction files, and skills.
+---
+
+# Writing Agent Instructions
 
 !!! info "Last reviewed: 2026-10"
 

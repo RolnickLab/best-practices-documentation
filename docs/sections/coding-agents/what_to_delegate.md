@@ -1,3 +1,7 @@
+---
+description: which tasks to hand over and which model size to use.
+---
+
 # What to Delegate to Coding Agents
 
 !!! info "Last reviewed: 2026-10"

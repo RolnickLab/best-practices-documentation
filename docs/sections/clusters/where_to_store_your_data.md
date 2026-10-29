@@ -1,3 +1,7 @@
+---
+description: which filesystem to use for code, environments, datasets and results.
+---
+
 # Where to Store Your Data on the Clusters
 
 Every cluster filesystem has a personality. Some are small and careful, some are huge
@@ -119,7 +123,7 @@ Two side effects with `uv`:
 
 - `uv` can't hardlink across filesystems, so it copies instead and prints a warning. Set
     `export UV_LINK_MODE=copy` to silence it.
-- On DRAC, [offline installs in jobs](env_drac_jobs.md) rely on the cache. If a purge
+- On DRAC, [offline installs in jobs](howto/env_drac_jobs.md) rely on the cache. If a purge
     removed it, run `uv sync` again on a login node.
 
 For `poetry`, see [Cache management](../python/pkg_poetry.md#cache-management).
