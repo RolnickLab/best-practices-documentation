@@ -27,7 +27,7 @@ work against what your project provides. Before you start:
     an agent asked to add a model will usually follow the same structure.
 - **Clean git state:** commit your work first, so you can revert anything the agent does.
 
-**Do:** if your project has none of these, start by adding tests for the code you are about to
+If your project has none of these, start by adding tests for the code you are about to
 change.
 
 ## Step 2: Write a precise prompt

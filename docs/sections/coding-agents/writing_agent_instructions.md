@@ -79,13 +79,13 @@ Every line costs context, so only write what the agent cannot find or guess. Cov
 - Tests: tests/, mirroring src/
 ```
 
-**Do:** when the agent repeats a mistake, add one line that prevents it. Remove lines that no
+When the agent repeats a mistake, add one line that prevents it. Remove lines that no
 longer apply.
 
 ## Step 3: Write your user file
 
 Put the rules that keep you in control here, so they apply to every project. This is where the
-lab's [involved approach](index.md#our-approach) becomes concrete:
+lab's [hands-on approach](index.md#our-approach) comes into play:
 
 ```markdown title="~/.claude/CLAUDE.md"
 # Workflow

@@ -6,14 +6,13 @@
 
 Recommendations for using coding agents (Claude Code, Gemini CLI, Codex and similar tools).
 
-These pages contain our recommendations using these tools in lab projects.
+These pages contain our recommendations on how to use these tools in lab projects.
 
 **Yes, these recommendations are quite subjective** - They are tailored to the needs of our students and researchers.
 
 ## Our approach
 
-We favor an involved use of coding agents. The learning and growth of students and
-researchers is central to our approach.
+We favor an active, hands-on use of coding agents. Learning is at the core of what we do, we must therefore use these tools in ways that reinforce this.
 
 We recommend that you:
 

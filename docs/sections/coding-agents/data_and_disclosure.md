@@ -23,7 +23,7 @@ your prompts. Treat everything in the agent's reach as shared.
 | Confidential material from peer review       | Submissions you review, and their code                                      |
 | Restricted data, unless the tool is approved | Personal data, data under a data use agreement, sensitive species locations |
 
-**Do:** keep secrets out of the repository (environment variables or a secrets manager), and use
+**Keep secrets out of the repository** (environment variables or a secrets manager), and use
 your tool's permission settings to block reads of secret files where supported. Check your data
 agreements before an agent touches the data.
 
