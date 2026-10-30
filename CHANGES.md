@@ -13,6 +13,7 @@ ______________________________________________________________________
 - Add documentation with example on where to store different kinds of data, and why
 - Show the project version in the site header, next to the repository link
 - Fix `pyproject.toml` project version not being updated by `bump-my-version`, and regenerate `uv.lock` on version bumps
+- Add footer and UI improvements to sidebar
 
 ## [2026.9.0](https://github.com/RolnickLab/best-practices-documentation/tree/2026.9.0) (2026-09-24)
 
