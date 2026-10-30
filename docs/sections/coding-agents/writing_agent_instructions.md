@@ -12,6 +12,10 @@ Instruction files hold the context you would otherwise repeat in every prompt. T
 them at the start of each session. Skills hold specialized knowledge the agent loads only when
 relevant.
 
+The lab maintains a set of [_starter skills_ for Claude Code](https://github.com/RolnickLab/lab-starter-skills).
+
+The instructions below are to help you understand what they are, how to use them, and how to create your own.
+
 ## Step 1: Understand the files
 
 An instruction file is a plain Markdown file that the agent reads automatically at the start of
