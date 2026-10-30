@@ -26,7 +26,7 @@ These templates are not intended for large-scale libraries or applications that 
 `Poetry` - the tool - can still be used, and converting from `uv` to `poetry` is relatively
 simple since the standardization of the `pyproject.toml` file format
 (see [PEP621](https://peps.python.org/pep-0735/) and [PEP621](https://peps.python.org/pep-0621/)),
-as well as the use of coding agents like Claude Code.
+as well as the use of [coding agents](../coding-agents/index.md) like Claude Code.
 
 `Poetry` is still a very valid and useful tool, but for new projects, `uv` is recommended as
 it fits our lab's use cases well.
@@ -81,9 +81,9 @@ Once you have a base environment (or a base Python install), you need to install
 
 For detailed instructions on creating a base environment in different systems, see the documentation:
 
-- [How to Create a Conda Environment](../python/env_creation_conda.md)
-- [How to Create a Virtual Environment on the Mila Cluster](../clusters/env_creation_mila.md)
-- [How to Create a Virtual Environment on DRAC](../clusters/env_creation_drac.md)
+- [How to Create a Conda Environment](../python/howto/env_creation_conda.md)
+- [How to Create a Virtual Environment on the Mila Cluster](../clusters/howto/env_creation_mila.md)
+- [How to Create a Virtual Environment on DRAC](../clusters/howto/env_creation_drac.md)
 
 ### Using Conda with the Poetry Template
 
@@ -170,7 +170,7 @@ ______________________________________________________________________
 Working on compute clusters often requires special considerations. See the
 [Compute Clusters](../clusters/index.md) section, in particular:
 
-- [How to Create a Virtual Environment on the Mila Cluster](../clusters/env_creation_mila.md)
-- [How to Create a Virtual Environment on DRAC](../clusters/env_creation_drac.md),
+- [How to Create a Virtual Environment on the Mila Cluster](../clusters/howto/env_creation_mila.md)
+- [How to Create a Virtual Environment on DRAC](../clusters/howto/env_creation_drac.md),
     including installing dependencies from DRAC's pre-built wheels with `pip` or `uv`
-- [How to Use Your Environment in DRAC Jobs](../clusters/env_drac_jobs.md)
+- [How to Use Your Environment in DRAC Jobs](../clusters/howto/env_drac_jobs.md)

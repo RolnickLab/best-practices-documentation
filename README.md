@@ -95,9 +95,22 @@ Navigate to the relevant directory and create/update your Markdown (`.md`) files
 | `docs/sections/templates/`         | Lab project templates, their configuration and tools. |
 | `docs/sections/research-projects/` | Project planning and publication preparation.         |
 | `docs/sections/data/`              | Data storage, sharing and discovery tools.            |
+| `docs/sections/coding-agents/`     | Recommendations for using coding agents.              |
 
-New files are added to their section's nav automatically (alphabetical order), except in
-`clusters/`, where pages are listed explicitly in `docs/SUMMARY.md` to keep reading order.
+When adding a page:
+
+- List it in `docs/SUMMARY.md`. That order sets the sidebar, the previous/next footer and
+    the section index list.
+- Start it with a one-line summary in front matter. Section index pages put
+    `<!-- subpages -->` where the generated list of pages and summaries should go.
+
+```markdown
+---
+description: the recommended package manager for new projects.
+---
+
+# Guide to uv
+```
 
 #### 3. Local Validation
 

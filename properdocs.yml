@@ -13,6 +13,7 @@ theme:
     - content.code.copy
     - toc.follow
     - navigation.tracking
+    - navigation.footer
 
   palette:
     - media: "(prefers-color-scheme)"
@@ -58,6 +59,9 @@ extra:
 
 extra_css:
   - css/extra.css
+
+hooks:
+  - hooks/subpages.py
 
 plugins:
   - awesome-pages

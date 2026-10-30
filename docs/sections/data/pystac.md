@@ -1,3 +1,7 @@
+---
+description: use this when you need to search satellite or aerial imagery by area and date, or describe your own geospatial dataset in a standard catalog.
+---
+
 # Finding and Cataloging Geospatial Data with STAC (pystac)
 
 ## What is STAC and pystac

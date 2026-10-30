@@ -1,3 +1,7 @@
+---
+description: compare hosting options for a dataset that accompanies a paper.
+---
+
 # Hosting Datasets for Publications
 
 ## Is this documentation for me?

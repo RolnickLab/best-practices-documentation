@@ -1,0 +1,69 @@
+{#-
+  Override of Material's partials/footer.html (9.7.5) so the previous/next
+  links never cross into another top-level section, while still flowing in and
+  out of subsections. The top-level section is the ancestor just below the nav
+  root (Home); for a top-level section's own index page (section-index plugin)
+  and for Home, it is the page itself.
+-#}
+{% set section = page.ancestors[-2] if page.ancestors | length > 1 else page %}
+{% set prev = page.previous_page %}
+{% if prev and not (prev.ancestors[-2] if prev.ancestors | length > 1 else prev) is sameas section %}
+  {% set prev = none %}
+{% endif %}
+{% set next = page.next_page %}
+{% if next and not (next.ancestors[-2] if next.ancestors | length > 1 else next) is sameas section %}
+  {% set next = none %}
+{% endif %}
+<footer class="md-footer">
+  {% if "navigation.footer" in features %}
+    {% if prev or next %}
+      {% if page.meta and page.meta.hide %}
+        {% set hidden = "hidden" if "footer" in page.meta.hide %}
+      {% endif %}
+      <nav class="md-footer__inner md-grid" aria-label="{{ lang.t('footer') }}" {{ hidden }}>
+        {% if prev %}
+          {% set direction = lang.t("footer.previous") %}
+          <a href="{{ prev.url | url }}" class="md-footer__link md-footer__link--prev" aria-label="{{ direction }}: {{ prev.title | e }}">
+            <div class="md-footer__button md-icon">
+              {% set icon = config.theme.icon.previous or "material/arrow-left" %}
+              {% include ".icons/" ~ icon ~ ".svg" %}
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                {{ direction }}
+              </span>
+              <div class="md-ellipsis">
+                {{ prev.title }}
+              </div>
+            </div>
+          </a>
+        {% endif %}
+        {% if next %}
+          {% set direction = lang.t("footer.next") %}
+          <a href="{{ next.url | url }}" class="md-footer__link md-footer__link--next" aria-label="{{ direction }}: {{ next.title | e }}">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                {{ direction }}
+              </span>
+              <div class="md-ellipsis">
+                {{ next.title }}
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              {% set icon = config.theme.icon.next or "material/arrow-right" %}
+              {% include ".icons/" ~ icon ~ ".svg" %}
+            </div>
+          </a>
+        {% endif %}
+      </nav>
+    {% endif %}
+  {% endif %}
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      {% include "partials/copyright.html" %}
+      {% if config.extra.social %}
+        {% include "partials/social.html" %}
+      {% endif %}
+    </div>
+  </div>
+</footer>

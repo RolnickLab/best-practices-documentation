@@ -1,3 +1,7 @@
+---
+description: use this when a dataset you need is hosted in a Google Cloud bucket, including "Requester Pays" buckets.
+---
+
 # Downloading Data from Google Cloud Storage
 
 This documentation is a quick intro to how download data from Google Cloud Storage.

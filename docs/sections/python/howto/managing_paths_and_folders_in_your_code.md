@@ -1,3 +1,7 @@
+---
+description: path handling with `pathlib`.
+---
+
 # How to Manage Paths and Other File and Folder Wizardry
 
 ## Managing Paths
@@ -16,7 +20,7 @@ Using dynamically created paths allow everyone in a project to use internally cr
 
 #### The lab-uv-template implementation
 
-The [lab-uv-template](../templates/template_basic.md) splits paths in two types:
+The [lab-uv-template](../../templates/template_basic.md) splits paths in two types:
 
 | Type                                           | Where it is defined                                     | Example                                       |
 | :--------------------------------------------- | :------------------------------------------------------ | :-------------------------------------------- |
@@ -57,7 +61,7 @@ dataset_path = DATA_DIR / "my_dataset"
 script_list = SCRIPTS_DIR.rglob("*.sh")
 ```
 
-To add a new path, put it in `paths.py` if it is fixed, or add a field to `EnvSettings` if it changes per machine. See the [env layer of the configuration management page](../templates/config_management.md#env-layer).
+To add a new path, put it in `paths.py` if it is fixed, or add a field to `EnvSettings` if it changes per machine. See the [env layer of the configuration management page](../../templates/config_management.md#env-layer).
 
 #### Quick and dirty implementation in existing projects
 
