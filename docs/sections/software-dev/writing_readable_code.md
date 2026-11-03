@@ -235,7 +235,7 @@ of models with a few arguments each, the dict is simpler.
 Nested dictionaries force you to remember their structure, or to read the code that builds them:
 
 ```python title="Bad"
-learning_rate = config["training"]["optim"]["lr"]  # or was it "learning_rate"?
+learning_rate = config["training"]["optim"]["lr"]
 ```
 
 A typo here is a `KeyError` at runtime, possibly deep into a cluster job. Describe your
@@ -255,6 +255,7 @@ class TrainingConfig:
 
 
 def train(model: nn.Module, config: TrainingConfig) -> None:
+    learning_rate = config.learning_rate
     for epoch in range(config.epochs):
         ...
 ```

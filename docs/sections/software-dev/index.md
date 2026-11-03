@@ -3,14 +3,14 @@
 Software engineering practices for research code: design, readability, testing, refactoring
 and review.
 
-These pages are written for ML researchers.
-
 **Yes, these recommendations are subjective** - They are tailored to the needs of our students and researchers.
 
 ## Our approach
 
 Your code is part of your research results. It deserves the same care as your methods and your papers
-This is not a rulebook: every recommendation here is a trade-off. "Good enough" is a valid
+This is not a rulebook: every recommendation here is a trade-off.
+
+"Good enough" is a valid
 target, but this target usually changes as a project evolves.
 
 !!! info "Write for the reader"
