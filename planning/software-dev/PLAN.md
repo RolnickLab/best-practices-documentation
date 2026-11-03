@@ -44,11 +44,34 @@ The index states these up front as admonitions, like the coding-agents "Our appr
     - Gerund filenames and titles without "How to" (as in `working_with_coding_agents.md`), except in `howto/`.
 - Tutorial and how-to pages live in a `howto/` subsection, as in `clusters/howto/`: own `index.md`
     titled "How-to and guides" with `<!-- subpages -->`, page titles starting with "How to".
-- No "Last reviewed" admonition: this content is not time-sensitive like agent tooling.
+- No "Last reviewed" admonition: principles are not time-sensitive. Agent specifics stay in
+    `coding-agents/`, which carries the dates; pages here link to it.
 - Deck code is screenshots: re-type it as copy-pasteable code blocks and check it runs.
 - Tooling matches the lab templates (`ruff`, pre-commit), not the decks (Flake8, Pylint, Black).
-- No duplication. LLM content (P1 s23-26, T s27-31) is covered by `coding-agents/`: link it.
-    Commit and branch rules stay in `python/python_programming_resources.md`.
+- No duplication: agent workflow (prompting, planning, instruction files, delegation) stays in
+    `coding-agents/`. Commit and branch rules stay in `python/python_programming_resources.md`.
+
+## Coding agents
+
+The decks predate the `coding-agents/` section. Practices here still matter for their own sake,
+and they also shape what agents produce: agents imitate the codebase they work in, and check their
+work against its tests, types and linters. The pages state this where it applies.
+
+Format: each page ends (before "Questions to ask yourself") with a short "With coding agents"
+section: 2 to 5 bullets on how the page's practices affect agents, linking `coding-agents/` pages
+for the how. Principle first, agents second, so the page still reads without agents.
+
+| Page                          | "With coding agents" content (source)                                                                                                                                                                                                                                                     |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `index.md`                    | New "Our approach" admonition: best practices make agents better, link to `coding-agents/`                                                                                                                                                                                                |
+| `why_code_quality_matters.md` | Building is cheap, maintaining is not; messy code makes agent output worse, a loop. You own all code, whoever wrote it. Agents need a plan, structure and supervision, which you provide (P1 s24-25, `understanding`, `what_to_delegate`)                                                 |
+| `designing_for_change.md`     | Modular code and small functions give agents small, scoped tasks. Agents follow existing structure (ABC example). Architecture stays your job: agents lack the big picture. Specs for agents: iterate, not waterfall (T s30-31, `understanding`, `working` step 1)                        |
+| `writing_readable_code.md`    | Agents imitate the code they see, good or bad. Type hints and fail-early checks let agents (and you) catch errors. Agents make errors disappear: watch for added `except Exception: pass`. Conventions go in the project instruction file (`understanding`, `writing_agent_instructions`) |
+| `design_patterns.md`          | Agents apply patterns from training data without judging fit; choosing is your job. Agent as tutor to explain a pattern in your code (`learning`)                                                                                                                                         |
+| `testing_research_code.md`    | Tests are the agent's harness. Agents write weak tests and may edit or delete failing ones: write or review tests yourself. Silent bugs (`understanding` #2, `working` step 1)                                                                                                            |
+| `howto/first_tests.md`        | Write these first tests yourself, without an agent (`learning`)                                                                                                                                                                                                                           |
+| `howto/refactoring.md`        | Refactors are "delegate with a harness": tests first. Plan-first loop. ClimateSet: tests and structure made agents usable (T s27, `what_to_delegate`, `working` step 4)                                                                                                                   |
+| `howto/code_review.md`        | Linters and type checkers are the agent's pass/fail criteria. Read every line of agent diffs; same review standard for generated code. Agent as a first reviewer of your code (`working` step 5, `learning`)                                                                              |
 
 ## Structure
 
@@ -80,14 +103,14 @@ Nav, in `docs/SUMMARY.md` after Python Development:
             - [How to Get Your Code Reviewed](sections/software-dev/howto/code_review.md)
 ```
 
-Spec-driven development with agents is already in `coding-agents/working_with_coding_agents.md`: page 2 links it.
-
-Dropped: title, agenda, joke and thank-you slides.
+Dropped: title, agenda, joke and thank-you slides. P1 s23, s26 and T s28 (LLM framing slides) are
+superseded by `coding-agents/`.
 
 ## Phases (one commit each, review between)
 
 1. This plan, both `index.md` files, empty page stubs with front matter and titles, `SUMMARY.md` entry. Check `properdocs build`.
 2. Pages 1-3 (why, designing for change, readability).
+    2b. Add the coding agents content to `index.md` and pages 1-3.
 3. Pages 4-5 (patterns).
 4. Pages 6 and 7.1 (testing).
 5. Pages 7.2-7.3 (refactoring, review), cross-links from Home and `python_programming_resources.md`, `CHANGES.md`.
