@@ -11,7 +11,7 @@ Patterns make a codebase easier to maintain and extend. They also give you a voc
 step to the pipeline" says more than "change the processing loop". But not every pattern fits
 every problem.
 
-The [Pattern Catalog](pattern_catalog.md) describes the patterns that are really useful for the problems most lab projects face.
+The [Pattern Catalog](patterns/index.md) describes the patterns that are really useful for the problems most lab projects face.
 
 ## Start with the programming style
 
@@ -31,11 +31,11 @@ transformations, and a procedural script or function that wires them together.
 
 ## Three families of patterns
 
-| Family     | Answers                             | In the catalog     |
-| ---------- | ----------------------------------- | ------------------ |
-| Creational | How objects are created             | Factory            |
-| Structural | How objects are assembled           | Bridge             |
-| Behavioral | How objects share work and interact | Strategy, Pipeline |
+| Family     | Answers                             | In the catalog                                                     |
+| ---------- | ----------------------------------- | ------------------------------------------------------------------ |
+| Creational | How objects are created             | [Factory](patterns/factory.md)                                     |
+| Structural | How objects are assembled           | [Bridge](patterns/bridge.md)                                       |
+| Behavioral | How objects share work and interact | [Strategy](patterns/strategy.md), [Pipeline](patterns/pipeline.md) |
 
 Research projects have recurring needs that map to these patterns:
 
