@@ -3,11 +3,11 @@
 Software engineering practices for research code: design, readability, testing, refactoring
 and review.
 
-**Yes, these recommendations are subjective** - They are tailored to the needs of our students and researchers.
+**Yes, these recommendations are subjective** - They are tailored to the needs of our lab's projects.
 
 ## Our approach
 
-Your code is part of your research results. It deserves the same care as your methods and your papers
+Your code is part of your research results. It deserves the same care as your methods and your papers.
 This is not a rulebook: every recommendation here is a trade-off.
 
 "Good enough" is a valid
@@ -28,12 +28,12 @@ target, but this target usually changes as a project evolves.
 
 !!! info "Refactor as you go"
 
-    "I'll do it after the deadline" never happens. Continously refactor the code in your project as it evolves, and
+    *"I'll do it after the deadline"* never happens. Continously refactor the code in your project as it evolves, and
     avoid rewriting from scratch.
 
 !!! info "Get reviewed"
 
-    Review by a more experienced developers/researchers is the fastest way to learn.
+    Review by a more experienced developers/researchers is the fastest and best way to learn.
 
 !!! info "Best practices make agents better"
 
