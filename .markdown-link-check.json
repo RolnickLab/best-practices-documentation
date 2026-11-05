@@ -41,6 +41,9 @@
     },
     {
       "pattern": "https://stackoverflow.com"
+    },
+    {
+      "pattern": "https://medium.com"
     }
   ]
 }

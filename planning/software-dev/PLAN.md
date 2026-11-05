@@ -103,7 +103,7 @@ Nav, in `docs/SUMMARY.md` after Python Development:
             - [How to Get Your Code Reviewed](sections/software-dev/howto/code_review.md)
 ```
 
-Dropped: title, agenda, joke and thank-you slides. P1 s23, s26 and T s28 (LLM framing slides) are
+Dropped: title, agenda, joke and thank-you slides, and P2 s16 (internal `geospatial-tools` code). P1 s23, s26 and T s28 (LLM framing slides) are
 superseded by `coding-agents/`.
 
 ## Phases (one commit each, review between)
