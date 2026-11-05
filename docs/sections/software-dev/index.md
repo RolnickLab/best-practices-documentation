@@ -11,7 +11,7 @@ Your code is part of your research results. It deserves the same care as your me
 This is not a rulebook: every recommendation here is a trade-off.
 
 "Good enough" is a valid
-target, but this target usually changes as a project evolves.
+target, but this target usually shifts as a project evolves.
 
 !!! info "Write for the reader"
 
@@ -21,10 +21,10 @@ target, but this target usually changes as a project evolves.
 
     Data, models and project direction **will** change. Structure your code so that it's easy to expand.
 
-!!! info "Test what must not fail silently"
+!!! info "Tests where they matter"
 
-    Data loading, preprocessing and shapes deserve tests. Create and run integration tests before
-    launching big jobs.
+    Anything that is not allowed to fail silently deserves a test - the same goes for behaviors that are not allowed to change.
+    Data loading, preprocessing and shapes. Create and run integration tests before launching big jobs.
 
 !!! info "Refactor as you go"
 
@@ -40,6 +40,10 @@ target, but this target usually changes as a project evolves.
     Coding agents imitate the code they work in. Tests, types and linters help them validate their outputs.
     Everything in this section also improves what agents produce. See
     [Working with Coding Agents](../coding-agents/index.md).
+
+!!! Warning "Notice"
+
+    Examples in this section are naive implementations for demonstration purposes only.
 
 ## Pages in this section
 

@@ -53,7 +53,11 @@ The index states these up front as admonitions, like the coding-agents "Our appr
         Explanations go inside their tab, ending with what the next tab fixes.
     - Mermaid diagrams for structure (Bridge class families, Pipeline flow).
     - `navigation.top` back-to-top button.
-    - `pattern_catalog.md` split into one page per pattern, the catalog page keeping the summary table.
+    - Explanation pages without code: card grids with icons (`pymdownx.emoji`) for key points, `!!! info`
+        boxes for asides, `!!! quote` for one-liners, tables for comparisons, conceptual charts as inline SVG
+        (Mermaid `xychart` has no legend), shapes only (no units, no citation). Chart styles in `docs/css/extra.css`.
+    - Pattern catalog split into `patterns/` (like `howto/`): `index.md` keeps the summary table, one page
+        per pattern.
     - Collapsible blocks only for optional depth, never the main lesson. Code annotations deferred.
 - No duplication: agent workflow (prompting, planning, instruction files, delegation) stays in
     `coding-agents/`. Commit and branch rules stay in `python/python_programming_resources.md`.
@@ -91,7 +95,7 @@ P1, P2: *How to write good code* parts 1 and 2. T: *Tests, Refactoring and Speci
 | 2     | `designing_for_change.md`     | Explanation | Design for uncertainty, SOLID with data loading and training examples, coupling, composition over inheritance, dependency injection, specifications as contracts, trade-offs (P1 s10-14, P2 s28, T s9, s28-29) |
 | 3     | `writing_readable_code.md`    | Explanation | Cognitive load: readability, complexity (`if/elif` dispatch to mapping, fail early), discoverability (dataclasses, Pydantic, type hints) (P1 s15-19)                                                           |
 | 4     | `design_patterns.md`          | Explanation | What a pattern is, procedural vs functional vs OOP, the 3 pattern families, patterns in practice, anti-patterns and smells, golden hammer, good enough (P2 s7-10, s27-30)                                      |
-| 5     | `pattern_catalog.md`          | Reference   | Strategy + Bridge, Pipeline, Factory (functional and abstract). Per pattern: problem, ML example, when not to use (P2 s11-26)                                                                                  |
+| 5     | `patterns/`                   | Reference   | `index.md` (summary table), `strategy.md`, `bridge.md`, `pipeline.md`, `factory.md`. Per pattern: problem, solution, ML example, when not to use (P2 s11-26)                                                   |
 | 6     | `testing_research_code.md`    | Explanation | Why ML code needs tests, tests vs validation, what to test (research vs application context), manual, unit and integration tests (T s4-15, s17-18)                                                             |
 | 7     | `howto/index.md`              | Index       | "How-to and guides", page list                                                                                                                                                                                 |
 | 7.1   | `howto/first_tests.md`        | Tutorial    | "How to Write Your First Tests": add `pytest` to a lab-template project, one unit test, one failure test, one integration test on a tiny dataset (T s13, s16). Mostly new writing                              |
@@ -103,7 +107,9 @@ Nav, in `docs/SUMMARY.md` after Python Development:
 ```markdown
     - [🛠️ Writing Good Code](sections/software-dev/index.md)
         - [Why Code Quality Matters](sections/software-dev/why_code_quality_matters.md)
-        - ...pages 2 to 6
+        - ...pages 2 to 4
+        - [Pattern Catalog](sections/software-dev/patterns/index.md), with one child page per pattern
+        - [Testing Research Code](sections/software-dev/testing_research_code.md)
         - [How-to and guides](sections/software-dev/howto/index.md)
             - [How to Write Your First Tests](sections/software-dev/howto/first_tests.md)
             - [How to Refactor Research Code](sections/software-dev/howto/refactoring.md)
@@ -124,6 +130,7 @@ superseded by `coding-agents/`.
 
 ## Follow-ups
 
-- Visual treatment, in progress: done for `writing_readable_code.md`. Next: split `pattern_catalog.md`
-    (with Bridge and Pipeline diagrams), then tabs in `designing_for_change.md`.
+- Visual treatment: done for `why_code_quality_matters.md`, `writing_readable_code.md`, `patterns/`
+    and `designing_for_change.md`.
+    Apply it to the remaining pages as they are written (phases 4 and 5).
 - Later, separate change: apply the same visual treatment to `docs/sections/coding-agents/`.
