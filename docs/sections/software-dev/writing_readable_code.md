@@ -70,195 +70,213 @@ Linters such as `ruff` flag several of these for you. See
 
 ## 2. Complexity
 
-A long `if/elif` chain is a common pattern that does not look complex at first:
+A long `if/elif` chain is a common pattern that does not look complex at first. Each tab below
+improves on the previous one:
 
-```python title="Bad"
-def load_model(model_type: str, num_classes: int, pretrained: bool = True) -> nn.Module:
-    if model_type == "resnet50":
-        model = timm.create_model("resnet50", pretrained=pretrained, num_classes=num_classes)
-    elif model_type == "timm_convnext-t":
-        model = timm.create_model(
-            "convnext_tiny_in22k", pretrained=pretrained, num_classes=num_classes
-        )
-    elif model_type == "timm_vit-b16-128":
-        model = timm.create_model(
-            "vit_base_patch16_224_in21k",
-            pretrained=pretrained,
-            img_size=128,
-            num_classes=num_classes,
-        )
-    # ...one branch per model
-    else:
-        raise RuntimeError(f"Model {model_type} not implemented")
-    return model
-```
+=== "Bad"
 
-Every new model adds a branch, and the function grows forever. Its job is to load a model,
-not to know the catalogue of available models. Move the catalogue into data:
+    ```python
+    def load_model(model_type: str, num_classes: int, pretrained: bool = True) -> nn.Module:
+        if model_type == "resnet50":
+            model = timm.create_model("resnet50", pretrained=pretrained, num_classes=num_classes)
+        elif model_type == "timm_convnext-t":
+            model = timm.create_model(
+                "convnext_tiny_in22k", pretrained=pretrained, num_classes=num_classes
+            )
+        elif model_type == "timm_vit-b16-128":
+            model = timm.create_model(
+                "vit_base_patch16_224_in21k",
+                pretrained=pretrained,
+                img_size=128,
+                num_classes=num_classes,
+            )
+        # ...one branch per model
+        else:
+            raise RuntimeError(f"Model {model_type} not implemented")
+        return model
+    ```
 
-```python title="Better"
-from collections.abc import Callable
+    Every new model adds a branch, and the function grows forever. Its job is to load a model,
+    not to know the catalogue of available models. Move the catalogue into data (next tab).
 
-from timm.models.convnext import convnext_tiny
-from timm.models.resnet import resnet50
-from timm.models.vision_transformer import vit_base_patch16_224
-from torch import nn
+=== "Better"
 
-# Config name -> (model constructor, extra arguments for that model)
-MODELS: dict[str, tuple[Callable[..., nn.Module], dict[str, int]]] = {
-    "resnet50": (resnet50, {}),
-    "convnext_tiny": (convnext_tiny, {}),
-    "vit_b16_128": (vit_base_patch16_224, {"img_size": 128}),
-}
+    ```python
+    from collections.abc import Callable
 
+    from timm.models.convnext import convnext_tiny
+    from timm.models.resnet import resnet50
+    from timm.models.vision_transformer import vit_base_patch16_224
+    from torch import nn
 
-def load_model(model_type: str, num_classes: int, pretrained: bool = True) -> nn.Module:
-    if model_type not in MODELS:
-        raise ValueError(f"Unknown model {model_type!r}, expected one of {sorted(MODELS)}")
-    create_model, extra_args = MODELS[model_type]
-    return create_model(pretrained=pretrained, num_classes=num_classes, **extra_args)
-```
-
-Adding a model is now one line, and the function never changes. It also **fails early**: an
-unknown model stops the run at the start, with a message listing the valid choices, not hours
-into a job.
-
-The models are imported functions, not strings. A misspelled model is an `ImportError` the
-moment the module loads, and your IDE can jump to each model's code and documentation.
-
-Imported functions load each model's default pretrained weights. To pick specific weights,
-pass their tag, for example `convnext_tiny(pretrained=True, pretrained_cfg="fb_in22k")`.
-
-The config names are still strings, repeated wherever you call `load_model` (scripts, tests).
-A typo there only fails at runtime. Define each name once, as a constant:
-
-```python title="Even better"
-from collections.abc import Callable
-
-from timm.models.convnext import convnext_tiny
-from timm.models.resnet import resnet50
-from timm.models.vision_transformer import vit_base_patch16_224
-from torch import nn
-
-# Config names, imported by scripts and tests instead of retyping the strings
-RESNET50 = "resnet50"
-CONVNEXT_TINY = "convnext_tiny"
-VIT_B16_128 = "vit_b16_128"
-
-# Config name -> (model constructor, extra arguments for that model)
-MODELS: dict[str, tuple[Callable[..., nn.Module], dict[str, int]]] = {
-    RESNET50: (resnet50, {}),
-    CONVNEXT_TINY: (convnext_tiny, {}),
-    VIT_B16_128: (vit_base_patch16_224, {"img_size": 128}),
-}
+    # Config name -> (model constructor, extra arguments for that model)
+    MODELS: dict[str, tuple[Callable[..., nn.Module], dict[str, int]]] = {
+        "resnet50": (resnet50, {}),
+        "convnext_tiny": (convnext_tiny, {}),
+        "vit_b16_128": (vit_base_patch16_224, {"img_size": 128}),
+    }
 
 
-def load_model(model_type: str, num_classes: int, pretrained: bool = True) -> nn.Module:
-    if model_type not in MODELS:
-        raise ValueError(f"Unknown model {model_type!r}, expected one of {sorted(MODELS)}")
-    create_model, extra_args = MODELS[model_type]
-    return create_model(pretrained=pretrained, num_classes=num_classes, **extra_args)
+    def load_model(model_type: str, num_classes: int, pretrained: bool = True) -> nn.Module:
+        if model_type not in MODELS:
+            raise ValueError(f"Unknown model {model_type!r}, expected one of {sorted(MODELS)}")
+        create_model, extra_args = MODELS[model_type]
+        return create_model(pretrained=pretrained, num_classes=num_classes, **extra_args)
+    ```
+
+    Adding a model is now one line, and the function never changes. It also **fails early**: an
+    unknown model stops the run at the start, with a message listing the valid choices, not hours
+    into a job.
+
+    The models are imported functions, not strings. A misspelled model is an `ImportError` the
+    moment the module loads, and your IDE can jump to each model's code and documentation.
+
+    Imported functions load each model's default pretrained weights. To pick specific weights,
+    pass their tag, for example `convnext_tiny(pretrained=True, pretrained_cfg="fb_in22k")`.
+
+    The config names are still strings, repeated wherever you call `load_model` (scripts, tests).
+    A typo there only fails at runtime. Define each name once, as a constant (next tab).
+
+=== "Even better"
+
+    ```python
+    from collections.abc import Callable
+
+    from timm.models.convnext import convnext_tiny
+    from timm.models.resnet import resnet50
+    from timm.models.vision_transformer import vit_base_patch16_224
+    from torch import nn
+
+    # Config names, imported by scripts and tests instead of retyping the strings
+    RESNET50 = "resnet50"
+    CONVNEXT_TINY = "convnext_tiny"
+    VIT_B16_128 = "vit_b16_128"
+
+    # Config name -> (model constructor, extra arguments for that model)
+    MODELS: dict[str, tuple[Callable[..., nn.Module], dict[str, int]]] = {
+        RESNET50: (resnet50, {}),
+        CONVNEXT_TINY: (convnext_tiny, {}),
+        VIT_B16_128: (vit_base_patch16_224, {"img_size": 128}),
+    }
 
 
-model = load_model(VIT_B16_128, num_classes=10)
-```
-
-A typo in `VIT_B16_128` is now caught by your IDE and linter before anything runs. Strings
-read from a config file still go through the check in `load_model`.
-
-As models grow beyond a few extra arguments (freezing layers, custom heads), the central dict
-gets crowded. A **registry** lets each model register itself with a decorator, next to its own
-setup code. The [autoregistry](https://autoregistry.readthedocs.io/) library provides one
-(`uv add autoregistry`):
-
-```python title="Advanced"
-from autoregistry import Registry
-from timm.models.convnext import convnext_tiny
-from timm.models.resnet import resnet50
-from timm.models.vision_transformer import vit_base_patch16_224
-from torch import nn
-
-# Filled by @MODEL_REGISTRY when the modules defining the models are imported
-MODEL_REGISTRY = Registry()
-
-RESNET50 = "resnet50"
-CONVNEXT_TINY = "convnext_tiny"
-VIT_B16_128 = "vit_b16_128"
+    def load_model(model_type: str, num_classes: int, pretrained: bool = True) -> nn.Module:
+        if model_type not in MODELS:
+            raise ValueError(f"Unknown model {model_type!r}, expected one of {sorted(MODELS)}")
+        create_model, extra_args = MODELS[model_type]
+        return create_model(pretrained=pretrained, num_classes=num_classes, **extra_args)
 
 
-@MODEL_REGISTRY(name=RESNET50)
-def build_resnet50(num_classes: int, pretrained: bool) -> nn.Module:
-    return resnet50(pretrained=pretrained, num_classes=num_classes)
+    model = load_model(VIT_B16_128, num_classes=10)
+    ```
+
+    A typo in `VIT_B16_128` is now caught by your IDE and linter before anything runs. Strings
+    read from a config file still go through the check in `load_model`.
+
+    As models grow beyond a few extra arguments (freezing layers, custom heads), the central dict
+    gets crowded. A registry solves this (next tab).
+
+=== "Advanced"
+
+    A **registry** lets each model register itself with a decorator, next to its own setup code.
+    The [autoregistry](https://autoregistry.readthedocs.io/) library provides one
+    (`uv add autoregistry`):
+
+    ```python
+    from autoregistry import Registry
+    from timm.models.convnext import convnext_tiny
+    from timm.models.resnet import resnet50
+    from timm.models.vision_transformer import vit_base_patch16_224
+    from torch import nn
+
+    # Filled by @MODEL_REGISTRY when the modules defining the models are imported
+    MODEL_REGISTRY = Registry()
+
+    RESNET50 = "resnet50"
+    CONVNEXT_TINY = "convnext_tiny"
+    VIT_B16_128 = "vit_b16_128"
 
 
-@MODEL_REGISTRY(name=CONVNEXT_TINY)
-def build_convnext_tiny(num_classes: int, pretrained: bool) -> nn.Module:
-    model = convnext_tiny(pretrained=pretrained, num_classes=num_classes)
-    # Fine-tune the classifier head only
-    for name, parameter in model.named_parameters():
-        parameter.requires_grad = name.startswith("head")
-    return model
+    @MODEL_REGISTRY(name=RESNET50)
+    def build_resnet50(num_classes: int, pretrained: bool) -> nn.Module:
+        return resnet50(pretrained=pretrained, num_classes=num_classes)
 
 
-@MODEL_REGISTRY(name=VIT_B16_128)
-def build_vit_b16_128(num_classes: int, pretrained: bool) -> nn.Module:
-    return vit_base_patch16_224(pretrained=pretrained, num_classes=num_classes, img_size=128)
+    @MODEL_REGISTRY(name=CONVNEXT_TINY)
+    def build_convnext_tiny(num_classes: int, pretrained: bool) -> nn.Module:
+        model = convnext_tiny(pretrained=pretrained, num_classes=num_classes)
+        # Fine-tune the classifier head only
+        for name, parameter in model.named_parameters():
+            parameter.requires_grad = name.startswith("head")
+        return model
 
 
-def load_model(model_type: str, num_classes: int, pretrained: bool = True) -> nn.Module:
-    if model_type not in MODEL_REGISTRY:
-        raise ValueError(
-            f"Unknown model {model_type!r}, expected one of {sorted(MODEL_REGISTRY)}"
-        )
-    return MODEL_REGISTRY[model_type](num_classes=num_classes, pretrained=pretrained)
+    @MODEL_REGISTRY(name=VIT_B16_128)
+    def build_vit_b16_128(num_classes: int, pretrained: bool) -> nn.Module:
+        return vit_base_patch16_224(pretrained=pretrained, num_classes=num_classes, img_size=128)
 
 
-model = load_model(CONVNEXT_TINY, num_classes=10)
-```
+    def load_model(model_type: str, num_classes: int, pretrained: bool = True) -> nn.Module:
+        if model_type not in MODEL_REGISTRY:
+            raise ValueError(
+                f"Unknown model {model_type!r}, expected one of {sorted(MODEL_REGISTRY)}"
+            )
+        return MODEL_REGISTRY[model_type](num_classes=num_classes, pretrained=pretrained)
 
-Adding a model is now one decorated function, which can live in its own module. `load_model`
-and the registry never change. Registering the same name twice raises a `KeyCollisionError`.
-`timm` itself works this way: its `@register_model` is what makes
-`timm.create_model("resnet50")` work.
 
-!!! warning "Registration happens on import"
+    model = load_model(CONVNEXT_TINY, num_classes=10)
+    ```
 
-    A model is only in the registry once the module that defines it has been imported. A model
-    in a module nobody imports is silently missing, and `load_model` reports it as unknown.
-    Import all model modules in one place, such as your package's `models/__init__.py`.
+    Adding a model is now one decorated function, which can live in its own module. `load_model`
+    and the registry never change. Registering the same name twice raises a `KeyCollisionError`.
+    `timm` itself works this way: its `@register_model` is what makes
+    `timm.create_model("resnet50")` work.
 
-Use a registry when per-model code grows or models are spread across modules. For a handful
-of models with a few arguments each, the dict is simpler.
+    !!! warning "Registration happens on import"
+
+        A model is only in the registry once the module that defines it has been imported. A
+        model in a module nobody imports is silently missing, and `load_model` reports it as
+        unknown. Import all model modules in one place, such as your package's
+        `models/__init__.py`.
+
+    Use a registry when per-model code grows or models are spread across modules. For a handful
+    of models with a few arguments each, the dict is simpler.
 
 ## 3. Discoverability
 
-Nested dictionaries force you to remember their structure, or to read the code that builds them:
+Nested dictionaries force you to remember their structure, or to read the code that builds them.
+Describe your parameters with a class instead:
 
-```python title="Bad"
-learning_rate = config["training"]["optim"]["lr"]
-```
+=== "Bad"
 
-A typo here is a `KeyError` at runtime, possibly deep into a cluster job. Describe your
-parameters with a class instead:
+    ```python
+    learning_rate = config["training"]["optim"]["lr"]
+    ```
 
-```python title="Better"
-from dataclasses import dataclass
+    A typo here is a `KeyError` at runtime, possibly deep into a cluster job.
 
-from torch import nn
+=== "Better"
 
+    ```python
+    from dataclasses import dataclass
 
-@dataclass(frozen=True)
-class TrainingConfig:
-    learning_rate: float = 1e-3
-    batch_size: int = 32
-    epochs: int = 10
+    from torch import nn
 
 
-def train(model: nn.Module, config: TrainingConfig) -> None:
-    learning_rate = config.learning_rate
-    for epoch in range(config.epochs):
-        ...
-```
+    @dataclass(frozen=True)
+    class TrainingConfig:
+        learning_rate: float = 1e-3
+        batch_size: int = 32
+        epochs: int = 10
+
+
+    def train(model: nn.Module, config: TrainingConfig) -> None:
+        learning_rate = config.learning_rate
+        for epoch in range(config.epochs):
+            ...
+    ```
+
+    A typo in `config.learning_rate` is caught by your IDE and type checker before anything runs.
 
 With dataclasses (or [Pydantic](https://docs.pydantic.dev/) models) and type hints:
 

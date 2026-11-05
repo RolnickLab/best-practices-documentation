@@ -48,6 +48,13 @@ The index states these up front as admonitions, like the coding-agents "Our appr
     `coding-agents/`, which carries the dates; pages here link to it.
 - Deck code is screenshots: re-type it as copy-pasteable code blocks and check it runs.
 - Tooling matches the lab templates (`ruff`, pre-commit), not the decks (Flake8, Pylint, Black).
+- Long pages are broken up with Material built-ins (enabled in `properdocs.yml`, no new plugins):
+    - Content tabs (`pymdownx.tabbed`) for example progressions (Bad, Better, Even better, Advanced).
+        Explanations go inside their tab, ending with what the next tab fixes.
+    - Mermaid diagrams for structure (Bridge class families, Pipeline flow).
+    - `navigation.top` back-to-top button.
+    - `pattern_catalog.md` split into one page per pattern, the catalog page keeping the summary table.
+    - Collapsible blocks only for optional depth, never the main lesson. Code annotations deferred.
 - No duplication: agent workflow (prompting, planning, instruction files, delegation) stays in
     `coding-agents/`. Commit and branch rules stay in `python/python_programming_resources.md`.
 
@@ -114,3 +121,9 @@ superseded by `coding-agents/`.
 3. Pages 4-5 (patterns).
 4. Pages 6 and 7.1 (testing).
 5. Pages 7.2-7.3 (refactoring, review), cross-links from Home and `python_programming_resources.md`, `CHANGES.md`.
+
+## Follow-ups
+
+- Visual treatment, in progress: done for `writing_readable_code.md`. Next: split `pattern_catalog.md`
+    (with Bridge and Pipeline diagrams), then tabs in `designing_for_change.md`.
+- Later, separate change: apply the same visual treatment to `docs/sections/coding-agents/`.
