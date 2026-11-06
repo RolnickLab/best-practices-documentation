@@ -11,6 +11,10 @@ the effort needed to understand it. Three things lower it:
 - **Low complexity:** the logic is easy to follow.
 - **Discoverability:** you can find what you need without reading the whole codebase.
 
+!!! Warning "Notice"
+
+    Examples in this section are naive implementations for demonstration purposes only.
+
 ## 1. Readability
 
 Can you explain what this function does?
@@ -76,12 +80,18 @@ improves on the previous one:
 === "Bad"
 
     ```python
-    def load_model(model_type: str, num_classes: int, pretrained: bool = True) -> nn.Module:
+    def load_model(model_type: str,
+                   num_classes: int, 
+                   pretrained: bool = True) -> nn.Module:
         if model_type == "resnet50":
-            model = timm.create_model("resnet50", pretrained=pretrained, num_classes=num_classes)
+            model = timm.create_model("resnet50", 
+                                      pretrained=pretrained, 
+                                      num_classes=num_classes)
         elif model_type == "timm_convnext-t":
             model = timm.create_model(
-                "convnext_tiny_in22k", pretrained=pretrained, num_classes=num_classes
+                "convnext_tiny_in22k", 
+                pretrained=pretrained, 
+                num_classes=num_classes
             )
         elif model_type == "timm_vit-b16-128":
             model = timm.create_model(
@@ -117,11 +127,17 @@ improves on the previous one:
     }
 
 
-    def load_model(model_type: str, num_classes: int, pretrained: bool = True) -> nn.Module:
+    def load_model(model_type: str, 
+                   num_classes: int, 
+                   pretrained: bool = True) -> nn.Module:
         if model_type not in MODELS:
-            raise ValueError(f"Unknown model {model_type!r}, expected one of {sorted(MODELS)}")
+            raise ValueError(
+                f"Unknown model {model_type!r}, expected one of {sorted(MODELS)}"
+            )
         create_model, extra_args = MODELS[model_type]
-        return create_model(pretrained=pretrained, num_classes=num_classes, **extra_args)
+        return create_model(pretrained=pretrained, 
+                            num_classes=num_classes, 
+                            **extra_args)
     ```
 
     Adding a model is now one line, and the function never changes. It also **fails early**: an
@@ -160,12 +176,17 @@ improves on the previous one:
     }
 
 
-    def load_model(model_type: str, num_classes: int, pretrained: bool = True) -> nn.Module:
+    def load_model(model_type: str, 
+                   num_classes: int, 
+                   pretrained: bool = True) -> nn.Module:
         if model_type not in MODELS:
-            raise ValueError(f"Unknown model {model_type!r}, expected one of {sorted(MODELS)}")
+            raise ValueError(
+                f"Unknown model {model_type!r}, expected one of {sorted(MODELS)}"
+            )
         create_model, extra_args = MODELS[model_type]
-        return create_model(pretrained=pretrained, num_classes=num_classes, **extra_args)
-
+        return create_model(pretrained=pretrained, 
+                            num_classes=num_classes, 
+                            **extra_args)
 
     model = load_model(VIT_B16_128, num_classes=10)
     ```
@@ -213,15 +234,21 @@ improves on the previous one:
 
     @MODEL_REGISTRY(name=VIT_B16_128)
     def build_vit_b16_128(num_classes: int, pretrained: bool) -> nn.Module:
-        return vit_base_patch16_224(pretrained=pretrained, num_classes=num_classes, img_size=128)
+        return vit_base_patch16_224(pretrained=pretrained, 
+                                    num_classes=num_classes, 
+                                    img_size=128)
 
 
-    def load_model(model_type: str, num_classes: int, pretrained: bool = True) -> nn.Module:
+    def load_model(model_type: str, 
+                   num_classes: int, 
+                   pretrained: bool = True) -> nn.Module:
         if model_type not in MODEL_REGISTRY:
             raise ValueError(
-                f"Unknown model {model_type!r}, expected one of {sorted(MODEL_REGISTRY)}"
+                f"Unknown model {model_type!r}, ",
+                 "expected one of {sorted(MODEL_REGISTRY)}"
             )
-        return MODEL_REGISTRY[model_type](num_classes=num_classes, pretrained=pretrained)
+        return MODEL_REGISTRY[model_type](num_classes=num_classes, 
+                                          pretrained=pretrained)
 
 
     model = load_model(CONVNEXT_TINY, num_classes=10)

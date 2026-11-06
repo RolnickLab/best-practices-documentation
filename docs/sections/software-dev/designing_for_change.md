@@ -168,7 +168,7 @@ function that both creates its components and runs the work. See the worked exam
 
 Inheritance is the first tool many people reach for. However, it quickly turns into a family tree
 that is very hard to maintain - Each modification done to a parent class must take into account
-how it affects all children subclasses in the branches below.
+how it affects all children subclasses.
 
 Building the behavior instead by assembling small, specialized classes avoids this problem.
 

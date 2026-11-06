@@ -47,7 +47,7 @@ still works and behaves the way you expect it to.
 
 ## The costs of bad code
 
-### 1. Technical debt
+### Technical debt
 
 *"I'll clean it up after the deadline..."*
 
@@ -71,14 +71,14 @@ go cost far less than a rewrite later.
 
     Technical debt is about making choices, setting priorities and managing them within a given scope.
 
-    It can take many forms, but generally, but it's generally shortcuts we take while writing code.
+    It can take many forms, but it's generally shortcuts we take while writing code.
 
     Every shortcut is a loan: you move faster today, but you'll have to pay **interest** on every downstream change
     that has to work around it. To pay back the loan, you have to fix and refactor the shortcut.
 
     **Debt comes in two kinds, and both are normal:**
 
-    - **Deliberate:** you hardcoded a training loop to test an idea before a deadline. You wante to validate the idea before committing to a full implementation.
+    - **Deliberate:** you hardcoded a training loop to test an idea before a deadline. You wanted to validate the idea before committing to a full implementation.
     - **Accidental:** you did not know a better way to do it at the time. You'll find out later, when making
         changes becomes painful.
 
@@ -98,16 +98,16 @@ go cost far less than a rewrite later.
 
     Debt becomes a problem when exploratory code quietly turns into core foundation of your project.
 
-### 2. Nobody else can work with it
+### Nobody else can work with it
 
 Code that is hard to understand is hard to share. Collaborators cannot extend it, cannot
 review it, and other people won't be able to build on your work.
 
 Write code for the next person who reads it - this person will often be you!
 
-### 3. Every change costs more than the last
+### Every change costs more than the last
 
-Building on top of bad code is a compounding problem. Each new model, dataset or data source
+Building on top of bad code is a compounding problem. Each new model, dataset or training loop
 takes longer to add, and each bug is harder to find and fix, until extending the codebase becomes a
 nightmare.
 
@@ -130,12 +130,12 @@ to keep the cost of a change flat.
 
 ## Code quality is not about production code
 
-These are two different things:
+These are two different concepts:
 
 |                               | Code quality                       | Production code                                                                                                                      |
 | ----------------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
 | What it's about               | Good programming practices         | Constraints and requirements                                                                                                         |
-| What it ooks like             | Readable, testable, easy to change | **Functional**: specific features, like loading parameters from config files. **Non-functional**: security, performance, scalability |
+| What it looks like            | Readable, testable, easy to change | **Functional**: specific features, like loading parameters from config files. **Non-functional**: security, performance, scalability |
 | A research project needs it ? | From day one                       | Rarely, at least until it's scope makes it necessary                                                                                 |
 
 ## With coding agents
@@ -143,7 +143,7 @@ These are two different things:
 Agents make writing code fast. They do not make it cheap to own:
 
 - **Building is cheap, maintaining is not.** Generated code still carries bugs and technical
-    debt, and you are the one who pays it back.
+    debt, and you're the one footing the bill.
 - **Bad code makes agents worse.** Agents imitate the codebase they work in. A messy codebase
     produces messier agent output, which makes the codebase messier still.
 - **You own all the code in your project, whoever wrote it.** Agents need a plan
