@@ -17,9 +17,13 @@ description: which tasks to hand over and which model size to use.
     ______________________________________________________________________
 
     - Boilerplate, CLIs, parsers, glue scripts
+
     - Plotting code and small utility apps
+
     - Decoding errors, tracebacks and logs
+
     - Data wrangling and format conversions
+
     - Summarizing docs and papers
 
 - :material-shield-check-outline:{ .lg .middle } **Delegate with a harness**
@@ -27,8 +31,11 @@ description: which tasks to hand over and which model size to use.
     ______________________________________________________________________
 
     - Refactors and library migrations (tests in place first)
+
     - Exploring an unfamiliar codebase ("where is X computed?")
+
     - Running and monitoring scripts and experiments
+
     - Tests, docstrings and docs (review them)
 
 - :material-account-outline:{ .lg .middle } **Still your job**
@@ -36,7 +43,9 @@ description: which tasks to hand over and which model size to use.
     ______________________________________________________________________
 
     - The science, the methodology and the design decisions
+
     - Domain-critical and core research code
+
     - Anything you are learning
 
 </div>
