@@ -8,9 +8,11 @@ description: what not to share with agents, and how to disclose their use in pub
 
     Tools and practices in this area can change quickly. Check the date before relying on specifics.
 
-These are recommendations based on the common ground of the NeurIPS, ICML and ICLR 2026
-policies. They are not an official policy. Venue policies change every cycle: always check the
-current policy of your target venue.
+!!! warning "Not an official policy"
+
+    These are recommendations based on the common ground of the NeurIPS, ICML and ICLR 2026
+    policies. Venue policies change every cycle: always check the current policy of your target
+    venue.
 
 ## What not to send to an agent
 
@@ -23,9 +25,11 @@ your prompts. Treat everything in the agent's reach as shared.
 | Confidential material from peer review       | Submissions you review, and their code                                      |
 | Restricted data, unless the tool is approved | Personal data, data under a data use agreement, sensitive species locations |
 
-**Keep secrets out of the repository** (environment variables or a secrets manager), and use
-your tool's permission settings to block reads of secret files where supported. Check your data
-agreements before an agent touches the data.
+!!! danger "Keep secrets out of the agent's reach"
+
+    **Keep secrets out of the repository** (environment variables or a secrets manager), and use
+    your tool's permission settings to block reads of secret files where supported. Check your
+    data agreements before an agent touches the data.
 
 ## Privacy-compliant tools
 
@@ -49,8 +53,12 @@ Check the training setting of your plan before you start.
 
 ## Reviewing
 
-Do not paste a submission, or its code, into an LLM or agent unless the venue explicitly allows
-it and names the tool. Policies differ: NeurIPS allows only its sanctioned tool, ICML lets
+!!! warning "Submissions are confidential"
+
+    Do not paste a submission, or its code, into an LLM or agent unless the venue explicitly
+    allows it and names the tool.
+
+Policies differ: NeurIPS allows only its sanctioned tool, ICML lets
 authors choose between no LLM use and limited privacy-compliant use, and ICLR requires
 reviewers to disclose any use. You remain responsible for every word of your review.
 

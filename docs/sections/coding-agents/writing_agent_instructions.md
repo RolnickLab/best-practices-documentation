@@ -12,25 +12,48 @@ Instruction files hold the context you would otherwise repeat in every prompt. T
 them at the start of each session. Skills hold specialized knowledge the agent loads only when
 relevant.
 
-The lab maintains a set of [_starter skills_ for Claude Code](https://github.com/RolnickLab/lab-starter-skills).
+!!! tip "Lab starter skills"
+
+    The lab maintains a set of [_starter skills_ for Claude Code](https://github.com/RolnickLab/lab-starter-skills).
 
 The instructions below are to help you understand what they are, how to use them, and how to create your own.
 
 ## Step 1: Understand the files
 
 An instruction file is a plain Markdown file that the agent reads automatically at the start of
-every session. Its content is added to the agent's context, as if you had pasted it into your
-first prompt. The agent treats it as guidance, not as enforced rules, so keep checks that must
+every session.
+
+Its content is added to the agent's context, as if you had pasted it into your
+first prompt.
+
+The agent treats it as guidance, not as enforced rules, so keep checks that must
 never fail in your tests and quality tools.
 
 There are two levels:
 
-- **Project file:** lives at the root of your repository, next to `README.md`, and is committed
-    with the code. It holds facts about this project: stack, commands, goals, layout. Everyone
-    working on the repository, and their agents, get the same instructions. Name it according
-    to the tool you are using and/or personal preference.
-- **User file:** lives in your home directory, outside any repository. It holds your personal
-    workflow rules, applies to all your projects, and is not shared.
+<div class="grid cards" markdown>
+
+- :material-folder-outline:{ .lg .middle } **Project file**
+
+    ______________________________________________________________________
+
+    - Lives at the root of your repository, next to `README.md`, and is committed with the code.
+
+    - It holds facts about this project: stack, commands, goals, layout.
+
+    - Everyone working on the repository, and their agents, get the same instructions.
+
+    - Name it according to the tool you are using and/or personal preference.
+
+- :material-account-cog-outline:{ .lg .middle } **User file**
+
+    ______________________________________________________________________
+
+    - Lives in your home directory, outside any repository.
+
+    - It holds your personal workflow rules, applies to all your projects, and is not shared.
+
+</div>
 
 ```text
 ~/.claude/CLAUDE.md             # user file: your workflow rules, all projects
@@ -56,10 +79,12 @@ In Claude Code, `/init` drafts a project file from your repository (review and s
 
 Every line costs context, so only write what the agent cannot find or guess. Cover four things:
 
-- **What:** the stack (uv, Ruff, geopandas, rasterio, etc.).
-- **Why:** the goals of the project.
-- **How:** hard constraints ("never use global variables", "always write docstrings").
-- **Where:** architecture docs, where data lives, where tests go.
+| Section   | Content                  | Examples                                                |
+| --------- | ------------------------ | ------------------------------------------------------- |
+| **What**  | The stack                | uv, Ruff, geopandas, rasterio                           |
+| **Why**   | The goals of the project | "Map wetland extent for a paper. Correctness first"     |
+| **How**   | Hard constraints         | "Never use global variables", "always write docstrings" |
+| **Where** | Pointers                 | Architecture docs, where data lives, where tests go     |
 
 ```markdown title="AGENTS.md"
 # Project: wetland mapping from Sentinel-2
@@ -118,9 +143,22 @@ matches the task.
 
 Two kinds of skills are useful:
 
-- **Domain experts:** preferences and pitfalls for one domain, such as geospatial processing,
-    system design or security.
-- **Outcome-focused:** the definition of done, how to validate, and the verification strategy.
+<div class="grid cards" markdown>
+
+- :material-school-outline:{ .lg .middle } **Domain experts**
+
+    ______________________________________________________________________
+
+    Preferences and pitfalls for one domain, such as geospatial processing, system design or
+    security.
+
+- :material-flag-checkered:{ .lg .middle } **Outcome-focused**
+
+    ______________________________________________________________________
+
+    The definition of done, how to validate, and the verification strategy.
+
+</div>
 
 Example of a domain expert skill:
 
@@ -159,16 +197,18 @@ description: >-
 - `references/sensors.md`: sensor specifications and selection
 ```
 
-Before you share a skill, check that:
+!!! Info "Before you share a skill"
 
-- The `description` states what the skill does **and** when to use it, in the third person,
-    with the key terms that should trigger it (libraries, file types).
-- Every line adds something the agent does not already know.
-- `SKILL.md` stays short (aim for under 50 lines). Details go in reference files linked
-    directly from `SKILL.md`, not from other reference files.
-- It gives one default, not a list of options.
-- You tested it on a real task in a fresh session, with and without the skill, and it
-    triggered and improved the result.
+    Check that:
+
+    - The `description` states what the skill does **and** when to use it, in the third person,
+        with the key terms that should trigger it (libraries, file types).
+    - Every line adds something the agent does not already know.
+    - `SKILL.md` stays short (aim for under 50 lines). Details go in reference files linked
+        directly from `SKILL.md`, not from other reference files.
+    - It gives one default, not a list of options.
+    - You tested it on a real task in a fresh session, with and without the skill, and it
+        triggered and improved the result.
 
 ## Further reading
 
