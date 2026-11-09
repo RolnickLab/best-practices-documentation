@@ -35,11 +35,13 @@ def process(data, _val, *args, **kwargs):
                                     else:
                                         mapping["count"] += 1
                                         if mapping["count"] > 0:
-                                            if _val:
-                                                if items[i].get("b"):
-                                                    res = eval(f"{items[i]['a']} * {items[i]['b']}")
-                                                    if res > 50:
-                                                        L.append(res)
+                                            if _val and items[i].get("b"):
+                                                res = eval(
+                                                    f"{items[i]['a']} * "
+                                                    f"{items[i]['b']}"
+                                                )
+                                                if res > 50:
+                                                    L.append(res)
                                 except Exception:
                                     pass
                         elif j == 7:
@@ -308,7 +310,8 @@ Describe your parameters with a class instead:
 ______________________________________________________________________
 
 ```
-A typo in `config.learning_rate` is caught by your IDE and type checker before anything runs.
+A typo in `config.learning_rate` is caught by your IDE and type checker
+before anything runs.
 ```
 
 With dataclasses (or [Pydantic](https://docs.pydantic.dev/) models) and type hints:

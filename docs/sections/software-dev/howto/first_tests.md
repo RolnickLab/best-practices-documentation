@@ -170,7 +170,7 @@ from pathlib import Path
 from core.preprocessing import prepare_dataset
 
 
-def test_prepare_dataset_writes_one_normalized_value_per_line(tmp_path: Path) -> None:
+def test_prepare_dataset_writes_normalized_values(tmp_path: Path) -> None:
     input_path = tmp_path / "raw.txt"
     output_path = tmp_path / "normalized.txt"
     input_path.write_text("10\n20\n30")
@@ -205,7 +205,8 @@ from core.data import load_dataset
 from core.model import build_model
 from core.training import train
 
-SAMPLE_DATA_DIR = Path(__file__).parent / "data"  # A few small files, committed with the tests
+# A few small files, committed with the tests
+SAMPLE_DATA_DIR = Path(__file__).parent / "data"
 
 
 def test_training_pipeline_runs_on_a_few_samples(tmp_path: Path) -> None:

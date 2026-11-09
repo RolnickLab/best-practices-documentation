@@ -48,7 +48,8 @@ Fix the bug.
 ```
 
 ```text title="Also bad"
-You are an elite ML researcher. Build me a benchmarking pipeline. Make no mistakes.
+You are an elite ML researcher. Build me a benchmarking pipeline.
+Make no mistakes.
 ```
 
 ```text title="Better"

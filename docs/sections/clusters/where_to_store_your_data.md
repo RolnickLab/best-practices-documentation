@@ -167,8 +167,8 @@ one you hit.
 Run the following commands from the folder that's full (ex. `$HOME`, `$SCRATCH`, etc.):
 
 ```console
-$ du -sh -- * .[!.]* 2>/dev/null | sort -h | tail             # biggest folders
-$ du --inodes -s -- * .[!.]* 2>/dev/null | sort -n | tail     # folders with the most files
+$ du -sh -- * .[!.]* 2>/dev/null | sort -h | tail         # biggest folders
+$ du --inodes -s -- * .[!.]* 2>/dev/null | sort -n | tail  # most files
 ```
 
 ### 2. Round Up the Usual Suspects

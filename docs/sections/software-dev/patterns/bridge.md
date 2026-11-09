@@ -73,7 +73,8 @@ each family, and only talks to them through their interfaces.
     PATCH_SIZE = 256
 
 
-    # Family 1, readers. Interface: read() returns one patch, shaped (bands, rows, columns).
+    # Family 1, readers.
+    # Interface: read() returns one patch, shaped (bands, rows, columns).
     class RasterReader(ABC):
         def __init__(self, path: Path) -> None:
             self.path = path
@@ -109,12 +110,16 @@ each family, and only talks to them through their interfaces.
         """Covers the whole image, patch after patch: for inference."""
 
         def windows(self) -> list[Window]:
-            offsets = range(0, self.image_size - self.patch_size + 1, self.patch_size)
+            last_offset = self.image_size - self.patch_size
+            offsets = range(0, last_offset + 1, self.patch_size)
             windows = []
             for row in offsets:
                 for column in offsets:
                     window = Window(
-                        col_off=column, row_off=row, width=self.patch_size, height=self.patch_size
+                        col_off=column,
+                        row_off=row,
+                        width=self.patch_size,
+                        height=self.patch_size,
                     )
                     windows.append(window)
             return windows
@@ -123,7 +128,9 @@ each family, and only talks to them through their interfaces.
     class RandomSampler(PatchSampler):
         """Patches at random positions: for training."""
 
-        def __init__(self, image_size: int, patch_size: int, num_patches: int, seed: int) -> None:
+        def __init__(
+            self, image_size: int, patch_size: int, num_patches: int, seed: int
+        ) -> None:
             super().__init__(image_size=image_size, patch_size=patch_size)
             self.num_patches = num_patches
             self.seed = seed
@@ -133,9 +140,14 @@ each family, and only talks to them through their interfaces.
             max_offset = self.image_size - self.patch_size
             windows = []
             for _ in range(self.num_patches):
-                row, column = rng.integers(low=0, high=max_offset, endpoint=True, size=2)
+                row, column = rng.integers(
+                    low=0, high=max_offset, endpoint=True, size=2
+                )
                 window = Window(
-                    col_off=column, row_off=row, width=self.patch_size, height=self.patch_size
+                    col_off=column,
+                    row_off=row,
+                    width=self.patch_size,
+                    height=self.patch_size,
                 )
                 windows.append(window)
             return windows
@@ -151,7 +163,8 @@ each family, and only talks to them through their interfaces.
             return len(self.windows)
 
         def __getitem__(self, index: int) -> torch.Tensor:
-            patch = self.reader.read(window=self.windows[index])  # Any RasterReader has read()
+            # Any RasterReader has read()
+            patch = self.reader.read(window=self.windows[index])
             return torch.from_numpy(patch).float()
 
 

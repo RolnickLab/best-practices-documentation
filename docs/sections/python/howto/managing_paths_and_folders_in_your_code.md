@@ -35,7 +35,8 @@ Fixed paths are resolved from the location of the module itself, so they work wh
 #
 from pathlib import Path
 
-# APP_ROOT is the package folder (src/core/), resolved from the full path of this file
+# APP_ROOT is the package folder (src/core/),
+# resolved from the full path of this file
 APP_ROOT = Path(__file__).resolve().parent
 
 # PROJECT_ROOT is the root of the repository, two levels above the package

@@ -35,7 +35,7 @@ flowchart LR
 
         @abstractmethod
         def run(self, input_dir: Path) -> Path:
-            """Processes the files in `input_dir` and returns the directory with the results."""
+            """Processes the files in `input_dir`, returns the results directory."""
 
 
     class ConvertUnitsStep(Step):
@@ -46,7 +46,9 @@ flowchart LR
         def run(self, input_dir: Path) -> Path:
             self.output_dir.mkdir(parents=True, exist_ok=True)
             for path in sorted(input_dir.glob("*.nc")):
-                ...  # Convert the variables in `path` to `self.target_units`, save to `self.output_dir`
+                # Convert the variables in `path` to `self.target_units`,
+                # then save them to `self.output_dir`
+                ...
             return self.output_dir
 
 
@@ -65,7 +67,9 @@ flowchart LR
     work_dir = Path("data/processed")
     steps = [
         RenameFilesStep(output_dir=work_dir / "1_renamed"),
-        ConvertUnitsStep(output_dir=work_dir / "2_units", target_units="kg m-2 s-1"),
+        ConvertUnitsStep(
+            output_dir=work_dir / "2_units", target_units="kg m-2 s-1"
+        ),
         RegridStep(output_dir=work_dir / "3_regridded", resolution_degrees=0.5),
     ]
     result_dir = run_pipeline(input_dir=Path("data/raw"), steps=steps)

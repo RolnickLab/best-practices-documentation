@@ -79,7 +79,8 @@ If on the cluster, make sure to use the *Linux* approach, and download the utils
 Then you can follow the directions while going through these commands:
 
 ```shell
-curl -O https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-cli-linux-x86_64.tar.gz
+GCLOUD_URL=https://dl.google.com/dl/cloudsdk/channels/rapid/downloads
+curl -O $GCLOUD_URL/google-cloud-cli-linux-x86_64.tar.gz
 ```
 
 ```shell
@@ -122,10 +123,12 @@ You can view and navigate the contents of the bucket like this:
 gsutil ls gs://gcp-public-data-landsat/
 ```
 
-We can also view a specific landsat scene:
+We can also view a specific landsat scene. The commands below use these two variables:
 
 ```shell
-gsutil ls gs://gcp-public-data-landsat/LC08/01/038/001/LC08_L1TP_038001_20210919_20210925_01_T1/
+SCENE_DIR=gs://gcp-public-data-landsat/LC08/01/038/001
+SCENE=LC08_L1TP_038001_20210919_20210925_01_T1
+gsutil ls $SCENE_DIR/$SCENE/
 ```
 
 #### Downloading
@@ -135,19 +138,19 @@ We can download with the following commands:
 With `gsutil`
 
 ```shell
-gsutil cp gs://gcp-public-data-landsat/LC08/01/038/001/LC08_L1TP_038001_20210919_20210925_01_T1/LC08_L1TP_038001_20210919_20210925_01_T1_B1.TIF .
+gsutil cp $SCENE_DIR/$SCENE/${SCENE}_B1.TIF .
 ```
 
 or with `gcloud`
 
 ```shell
-gcloud storage cp gs://gcp-public-data-landsat/LC08/01/038/001/LC08_L1TP_038001_20210919_20210925_01_T1/LC08_L1TP_038001_20210919_20210925_01_T1_B1.TIF .
+gcloud storage cp $SCENE_DIR/$SCENE/${SCENE}_B1.TIF .
 ```
 
 We can also download a whole directory:
 
 ```shell
-gsutil cp -r gs://gcp-public-data-landsat/LC08/01/038/001/LC08_L1TP_038001_20210919_20210925_01_T1/ .
+gsutil cp -r $SCENE_DIR/$SCENE/ .
 ```
 
 See the official documentation for other ways to access storage:
@@ -164,7 +167,7 @@ After this, all you need to do is to specify the billing project.
 For example, if my project is name `base-project`, then I would do the above commands with the `-u` flag:
 
 ```shell
-gsutil -u base-project ls gs://gcp-public-data-landsat/LC08/01/038/001/LC08_L1TP_038001_20210919_20210925_01_T1/
+gsutil -u base-project ls $SCENE_DIR/$SCENE/
 ```
 
 For more information about the *Requester Pays* function, see the following :

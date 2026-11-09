@@ -70,10 +70,12 @@ Every line costs context, so only write what the agent cannot find or guess. Cov
 - Ruff and Mypy must pass: `uv run nox -s check`. Tests: `uv run nox -s test`.
 
 ## Why
-- Map seasonal wetland extent in Quebec for a publication. Correctness over speed.
+- Map seasonal wetland extent in Quebec for a publication.
+  Correctness over speed.
 
 ## How
-- Reproject to a metric CRS (EPSG:32618) before any distance or area computation.
+- Reproject to a metric CRS (EPSG:32618) before any distance or area
+  computation.
 - Use `pathlib.Path` for file paths. No hardcoded paths: use the config files.
 - Google-style docstrings and type hints on all public functions.
 
@@ -93,13 +95,17 @@ lab's [hands-on approach](index.md#our-approach) comes into play:
 
 ```markdown title="~/.claude/CLAUDE.md"
 # Workflow
-- For changes spanning several files, write a plan in PLAN.md first. Wait for my approval.
-- Implement one step at a time. After each step, stop, summarize and wait for my review.
+- For changes spanning several files, write a plan in PLAN.md first.
+  Wait for my approval.
+- Implement one step at a time. After each step, stop, summarize and wait
+  for my review.
 - Ask me questions when the request is ambiguous. Do not guess.
-- Say directly when something is wrong or poorly scoped, with specifics. No flattery.
+- Say directly when something is wrong or poorly scoped, with specifics.
+  No flattery.
 
 # Code
-- Build the simplest thing that works. Ask before adding a new class or abstraction.
+- Build the simplest thing that works. Ask before adding a new class or
+  abstraction.
 - Comments explain why, never what.
 ```
 
@@ -121,20 +127,28 @@ Example of a domain expert skill:
 ```markdown title=".claude/skills/geospatial/SKILL.md"
 ---
 name: geospatial
-description: Vector and raster processing, CRS handling and satellite imagery preprocessing. Use when working with geopandas, rasterio, xarray, GeoTIFF, GeoParquet, or Sentinel and Landsat data.
+description: >-
+  Vector and raster processing, CRS handling and satellite imagery
+  preprocessing. Use when working with geopandas, rasterio, xarray, GeoTIFF,
+  GeoParquet, or Sentinel and Landsat data.
 ---
 
 # Geospatial
 
 ## Core principles
-- **CRS is law:** never assume a coordinate system. Check, define and transform it explicitly.
-- **Lazy loading:** use windowed reads or Dask. Never load multi-GB rasters into memory.
+- **CRS is law:** never assume a coordinate system. Check, define and
+  transform it explicitly.
+- **Lazy loading:** use windowed reads or Dask. Never load multi-GB rasters
+  into memory.
 
 ## Preferences
-- Vector: GeoParquet over Shapefiles. Vectorized geopandas methods, no row loops.
-- Raster: write Cloud Optimized GeoTIFFs. Copy `src.profile` and `transform` when writing.
+- Vector: GeoParquet over Shapefiles. Vectorized geopandas methods, no row
+  loops.
+- Raster: write Cloud Optimized GeoTIFFs. Copy `src.profile` and `transform`
+  when writing.
 - Distances and areas: project to UTM or an equal-area CRS first.
-- Imagery: L2A surface reflectance, not L1C top-of-atmosphere. Mask clouds and shadows.
+- Imagery: L2A surface reflectance, not L1C top-of-atmosphere. Mask clouds
+  and shadows.
 
 ## Forbidden patterns
 - ❌ **Random train/test splits on spatial data:** use spatial block splits.

@@ -4,39 +4,15 @@ description: improve existing code in small, tested steps.
 
 # How to Refactor Research Code
 
-Refactoring changes the structure of code without changing what it does. This guide shows when
-to refactor, and how, with a worked example.
+In this guide, you refactor a training class step by step, with tests to check that it still
+works after each change. For why and when to refactor, see
+[Refactoring Research Code](../refactoring_research_code.md).
 
 !!! Warning "Notice"
 
     Examples in this section are naive implementations for demonstration purposes only.
 
-## Refactor, don't rewrite
-
-Refactoring and rewriting are different processes:
-
-|             | Rewriting                                                          | Refactoring                                        |
-| ----------- | ------------------------------------------------------------------ | -------------------------------------------------- |
-| How         | Development stops while the code is rewritten                      | The code keeps working while you change it         |
-| When        | All at once, "when there is time"                                  | As needed, when a new requirement touches the code |
-| Scope       | Everything, including needs that may never come                    | What you need now                                  |
-| In practice | Rarely possible with research deadlines, and often a waste of time | Part of development, not a separate phase          |
-
-**Refactoring on its own never gets priority.** A new experiment or feature always seems more
-important, until the project falls apart. Refactor the code you touch, as you touch it.
-
-The goal is to keep development fast: code that is readable, and quick to change and debug.
-
 ## Step 1: Find the problem
-
-Refactor for a reason, such as:
-
-- Code that keeps causing bugs.
-- Code too complex to understand or change.
-- A new feature that does not fit the existing code.
-
-If the problem is critical, refactor now. Otherwise, refactor when a new feature touches the same
-code.
 
 Take this class. It looks convenient: give it a path, and it does the rest.
 
@@ -56,7 +32,9 @@ class DataProcessorAndTrainer:
 
     def process_and_train(self) -> float:
         data = pd.read_csv(self.filepath)
-        x = torch.tensor(data.drop(columns="target").values, dtype=torch.float32)
+        x = torch.tensor(
+            data.drop(columns="target").values, dtype=torch.float32
+        )
         y = torch.tensor(data["target"].values, dtype=torch.float32).view(-1, 1)
         x_train, x_test, y_train, y_test = train_test_split(x, y, test_size=0.2)
         criterion = nn.MSELoss()
@@ -136,7 +114,7 @@ into their own function:
 def preprocess(
     data: pd.DataFrame,
 ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
-    """Splits the data into features and target, then into train and test sets."""
+    """Splits the data into features and target, then train and test sets."""
     x = torch.tensor(data.drop(columns="target").values, dtype=torch.float32)
     y = torch.tensor(data["target"].values, dtype=torch.float32).view(-1, 1)
     x_train, x_test, y_train, y_test = train_test_split(x, y, test_size=0.2)
@@ -163,16 +141,21 @@ instead of creating them:
 
 ```python title="src/core/training.py"
 class ModelTrainer:
-    """Trains and evaluates any model, with the loss and optimizer it receives."""
+    """Trains and evaluates any model, with the given loss and optimizer."""
 
     def __init__(
-        self, model: nn.Module, criterion: nn.Module, optimizer: torch.optim.Optimizer
+        self,
+        model: nn.Module,
+        criterion: nn.Module,
+        optimizer: torch.optim.Optimizer,
     ) -> None:
         self.model = model
         self.criterion = criterion
         self.optimizer = optimizer
 
-    def train(self, x_train: torch.Tensor, y_train: torch.Tensor, epochs: int) -> None:
+    def train(
+        self, x_train: torch.Tensor, y_train: torch.Tensor, epochs: int
+    ) -> None:
         for _ in range(epochs):
             self.optimizer.zero_grad()
             loss = self.criterion(self.model(x_train), y_train)
@@ -338,9 +321,8 @@ The [lab-uv-template](https://github.com/RolnickLab/lab-uv-template) sets this u
 
 ### Other techniques
 
-On other code, the next steps could be to simplify the logic (see
-[Writing Readable Code](../writing_readable_code.md)), or to apply a pattern if one fits (see
-the [Pattern Catalog](../patterns/index.md)).
+On other code, other techniques may fit better: simplifying the logic, or applying a pattern.
+See [How to refactor safely](../refactoring_research_code.md#how-to-refactor-safely).
 
 ### The result
 
@@ -362,7 +344,9 @@ the [Pattern Catalog](../patterns/index.md)).
 
         def process_and_train(self) -> float:
             data = pd.read_csv(self.filepath)
-            x = torch.tensor(data.drop(columns="target").values, dtype=torch.float32)
+            x = torch.tensor(
+                data.drop(columns="target").values, dtype=torch.float32
+            )
             y = torch.tensor(data["target"].values, dtype=torch.float32).view(-1, 1)
             x_train, x_test, y_train, y_test = train_test_split(x, y, test_size=0.2)
             criterion = nn.MSELoss()
@@ -404,24 +388,31 @@ the [Pattern Catalog](../patterns/index.md)).
     def preprocess(
         data: pd.DataFrame,
     ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
-        """Splits the data into features and target, then into train and test sets."""
+        """Splits the data into features and target, then train and test sets."""
         x = torch.tensor(data.drop(columns="target").values, dtype=torch.float32)
         y = torch.tensor(data["target"].values, dtype=torch.float32).view(-1, 1)
-        x_train, x_test, y_train, y_test = train_test_split(x, y, test_size=TEST_SIZE)
+        x_train, x_test, y_train, y_test = train_test_split(
+            x, y, test_size=TEST_SIZE
+        )
         return x_train, x_test, y_train, y_test
 
 
     class ModelTrainer:
-        """Trains and evaluates any model, with the loss and optimizer it receives."""
+        """Trains and evaluates any model, with the given loss and optimizer."""
 
         def __init__(
-            self, model: nn.Module, criterion: nn.Module, optimizer: torch.optim.Optimizer
+            self,
+            model: nn.Module,
+            criterion: nn.Module,
+            optimizer: torch.optim.Optimizer,
         ) -> None:
             self.model = model
             self.criterion = criterion
             self.optimizer = optimizer
 
-        def train(self, x_train: torch.Tensor, y_train: torch.Tensor, epochs: int) -> None:
+        def train(
+            self, x_train: torch.Tensor, y_train: torch.Tensor, epochs: int
+        ) -> None:
             for _ in range(epochs):
                 self.optimizer.zero_grad()
                 loss = self.criterion(self.model(x_train), y_train)
@@ -515,19 +506,7 @@ def test_trainer_reduces_the_loss() -> None:
 Before the refactor, this test was not possible: the model, loss and optimizer were created
 inside the class.
 
-## With coding agents
-
-- **A refactor is a task to delegate with a harness.** Write or review the safety net tests
-    first: the agent checks its changes against them. See
-    [What to Delegate to Coding Agents](../../coding-agents/what_to_delegate.md).
-- **Plan first, then work in small steps.** Ask the agent for a plan, review it, then have it
-    apply one step at a time, with the tests run after each. See
-    [Plan first, then work in small steps](../../coding-agents/working_with_coding_agents.md#step-4-plan-first-then-work-in-small-steps).
-
 ## Further reading
 
-- [Refactoring](https://refactoring.guru/refactoring) (refactoring.guru): code smells, and the
-    techniques that fix them
-- [Refactoring data science code](https://www.youtube.com/watch?v=ka70COItN40&list=PLC0nd42SBTaNuP4iB4L6SJlMaHE71FG6N)
-    (ArjanCodes, video)
+- [Refactoring Research Code](../refactoring_research_code.md): why, when and how to refactor
 - [Refactoring code to make testing easier](https://www.youtube.com/watch?v=NI5IGAim8XU) (video)

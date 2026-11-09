@@ -38,7 +38,9 @@ def create_optimizer(
     name: str, model: nn.Module, learning_rate: float = 1e-3
 ) -> optim.Optimizer:
     if name not in OPTIMIZERS:
-        raise ValueError(f"Unknown optimizer {name!r}, expected one of {sorted(OPTIMIZERS)}")
+        raise ValueError(
+            f"Unknown optimizer {name!r}, expected one of {sorted(OPTIMIZERS)}"
+        )
     optimizer_class = OPTIMIZERS[name]
     return optimizer_class(model.parameters(), lr=learning_rate)
 
@@ -107,7 +109,9 @@ FACTORIES: dict[str, ExperimentFactory] = {
 
 def setup_experiment(task: str) -> tuple[nn.Module, nn.Module]:
     if task not in FACTORIES:
-        raise ValueError(f"Unknown task {task!r}, expected one of {sorted(FACTORIES)}")
+        raise ValueError(
+            f"Unknown task {task!r}, expected one of {sorted(FACTORIES)}"
+        )
     factory = FACTORIES[task]
     return factory.create_model(), factory.create_loss()
 
