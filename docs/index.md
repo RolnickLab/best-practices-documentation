@@ -24,6 +24,7 @@ _For additions, modifications or mistake correction, [please open an issue here]
     - [Python Resources](sections/python/python_programming_resources.md)
     - [Mila Docs How-tos and Guides](https://docs.mila.quebec/userguides/)
     - [Python Development Guides](sections/python/index.md)
+    - [Writing Good Code](sections/software-dev/index.md)
     - [Working with Coding Agents](sections/coding-agents/index.md)
 
 - Getting Ready for a Publication/Conference

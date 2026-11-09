@@ -130,7 +130,5 @@ superseded by `coding-agents/`.
 
 ## Follow-ups
 
-- Visual treatment: done for `why_code_quality_matters.md`, `writing_readable_code.md`, `patterns/`
-    `designing_for_change.md`, `testing_research_code.md` and `howto/first_tests.md`.
-    Apply it to the remaining pages as they are written (phase 5).
+- Visual treatment: done for all pages of the section.
 - Later, separate change: apply the same visual treatment to `docs/sections/coding-agents/`.
