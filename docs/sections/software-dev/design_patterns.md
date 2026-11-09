@@ -75,7 +75,7 @@ Linters such as `ruff`, and tools like `pylint` and `mypy` can flag many code sm
 3. **There is no silver bullet.** No pattern solves everything, and each adds code and
     indirection.
 4. **Good enough is fine.** A pattern pays off when the second or third case shows up. Knowing
-    when to introduce one is part of [refactoring](howto/refactoring.md).
+    when to introduce one is part of [refactoring](refactoring_research_code.md).
 
 ## With coding agents
 

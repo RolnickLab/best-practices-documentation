@@ -6,7 +6,7 @@ ______________________________________________________________________
 
 <!-- (New changes here in list form) -->
 
-- Add Writing Good Code section: code quality, designing for change, readable code, design patterns and a pattern catalog, testing research code, and how-to guides for first tests, refactoring and code review
+- Add Writing Good Code section: code quality, designing for change, readable code, design patterns and a pattern catalog, testing and refactoring research code, and how-to guides for first tests, refactoring and code review
 - Bold page and section headings, with a rule under section headings
 - Link the new section from the Home and Python Resources pages
 

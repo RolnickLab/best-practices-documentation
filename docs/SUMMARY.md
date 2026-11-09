@@ -25,6 +25,7 @@
             - [Pipeline](sections/software-dev/patterns/pipeline.md)
             - [Factory](sections/software-dev/patterns/factory.md)
         - [Testing Research Code](sections/software-dev/testing_research_code.md)
+        - [Refactoring Research Code](sections/software-dev/refactoring_research_code.md)
         - [How-to and guides](sections/software-dev/howto/index.md)
             - [How to Write Your First Tests](sections/software-dev/howto/first_tests.md)
             - [How to Refactor Research Code](sections/software-dev/howto/refactoring.md)

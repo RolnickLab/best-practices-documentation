@@ -125,7 +125,7 @@ nightmare.
 </svg>
 </figure>
 
-[Design for change](designing_for_change.md) and [refactor as you go](howto/refactoring.md)
+[Design for change](designing_for_change.md) and [refactor as you go](refactoring_research_code.md)
 to keep the cost of a change flat.
 
 ## Code quality is not about production code
