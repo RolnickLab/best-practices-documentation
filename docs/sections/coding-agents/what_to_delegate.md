@@ -6,17 +6,44 @@ description: which tasks to hand over and which model size to use.
 
 !!! info "Last reviewed: 2026-10"
 
-    Tools and practices in this can area change quickly. Check the date before relying on specifics.
+    Tools and practices in this area can change quickly. Check the date before relying on specifics.
 
 ## Tasks
 
-| Category                    | Tasks                                                                                                                                                                                                         |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Delegate, then review**   | Boilerplate, CLIs, parsers, glue scripts. Plotting code and small utility apps. Decoding errors, tracebacks and logs. Data wrangling and format conversions. Summarizing docs and papers.                     |
-| **Delegate with a harness** | Refactors and library migrations (tests in place first). Exploring an unfamiliar codebase ("where is X computed?"). Running and monitoring scripts and experiments. Tests, docstrings and docs (review them). |
-| **Your job**                | The science, the methodology and the design decisions. Domain-critical and core research code. Anything you are learning.                                                                                     |
+<div class="grid cards" markdown>
 
-You are responsible for all code in your project, whoever wrote it.
+- :material-eye-check-outline:{ .lg .middle } **Delegate, then review**
+
+    ______________________________________________________________________
+
+    - Boilerplate, CLIs, parsers, glue scripts
+    - Plotting code and small utility apps
+    - Decoding errors, tracebacks and logs
+    - Data wrangling and format conversions
+    - Summarizing docs and papers
+
+- :material-shield-check-outline:{ .lg .middle } **Delegate with a harness**
+
+    ______________________________________________________________________
+
+    - Refactors and library migrations (tests in place first)
+    - Exploring an unfamiliar codebase ("where is X computed?")
+    - Running and monitoring scripts and experiments
+    - Tests, docstrings and docs (review them)
+
+- :material-account-outline:{ .lg .middle } **Still your job**
+
+    ______________________________________________________________________
+
+    - The science, the methodology and the design decisions
+    - Domain-critical and core research code
+    - Anything you are learning
+
+</div>
+
+!!! warning "You own the code"
+
+    You are responsible for all code in your project, whoever wrote it.
 
 ## Model size
 
