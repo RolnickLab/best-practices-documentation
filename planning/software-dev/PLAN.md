@@ -133,4 +133,5 @@ superseded by `coding-agents/`.
 ## Follow-ups
 
 - Visual treatment: done for all pages of the section.
-- Later, separate change: apply the same visual treatment to `docs/sections/coding-agents/`.
+- Visual treatment of `docs/sections/coding-agents/`: done, see `planning/coding-agents/VISUAL_TREATMENT.md`.
+- Grid cards: content longer than one sentence goes in bullet points; very short items stay a plain list.

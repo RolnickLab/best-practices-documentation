@@ -103,28 +103,36 @@ Time is precious, so match the effort to the context:
 
     ______________________________________________________________________
 
-    You run the code yourself: in an interactive session, with a short test script, or with a
-    reference job you rerun after big changes.
+    - You run the code yourself: in an interactive session, with a short test script, or with
+        a reference job you rerun after big changes.
 
-    Better than nothing, but slow to run and more error-prone.
+    - Better than nothing.
+
+    - Slow to run and more error-prone.
 
 - :material-puzzle:{ .lg .middle } **Unit tests**
 
     ______________________________________________________________________
 
-    Test one component in isolation, like a function or a class.
+    - Test one component in isolation, like a function or a class.
 
-    Quick to run and the easiest to write, but they do not check that the components work
-    together, and they are more fragile to bigger changes in your code base.
+    - Quick to run and the easiest to write.
+
+    - Do not check that the components work together.
+
+    - More fragile to bigger changes in your code base.
 
 - :material-link-variant:{ .lg .middle } **Integration tests**
 
     ______________________________________________________________________
 
-    Test components together, such as loading, preprocessing and training. End-to-end tests
-    cover a complete workflow.
+    - Test components together, such as loading, preprocessing and training.
 
-    Slower and harder to write, but they are more robust and check that the codebase works as a whole.
+    - End-to-end tests cover a complete workflow.
+
+    - Slower and harder to write.
+
+    - More robust, and check that the codebase works as a whole.
 
 </div>
 
