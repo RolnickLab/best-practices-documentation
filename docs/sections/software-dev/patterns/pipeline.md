@@ -71,6 +71,8 @@ flowchart LR
     result_dir = run_pipeline(input_dir=Path("data/raw"), steps=steps)
     ```
 
+______________________________________________________________________
+
 The step list is a record of what was done to the data, and each step keeps its output. You can
 inspect intermediate results, and rerun from any step.
 

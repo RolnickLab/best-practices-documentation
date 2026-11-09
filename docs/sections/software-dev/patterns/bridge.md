@@ -5,7 +5,8 @@ description: separate families of classes, combined by composition instead of in
 # Bridge
 
 **Problem:** two things vary independently, and inheritance turns every combination into a
-class. Two data formats and two models make four trainers. A third format adds two more.
+class. Two file formats and two ways to cut an image into patches make four dataset classes. A
+third format adds two more.
 
 **Solution:** split the choices into separate families, each with its own
 [interface](strategy.md#defining-the-interface). A third class, the bridge, holds one member of
@@ -17,131 +18,178 @@ each family, and only talks to them through their interfaces.
 
     ```mermaid
     classDiagram
-        Trainer <|-- GeoTiffLinearTrainer
-        Trainer <|-- GeoTiffMlpTrainer
-        Trainer <|-- Hdf5LinearTrainer
-        Trainer <|-- Hdf5MlpTrainer
+        Dataset <|-- GeoTiffGridDataset
+        Dataset <|-- GeoTiffRandomDataset
+        Dataset <|-- ZarrGridDataset
+        Dataset <|-- ZarrRandomDataset
     ```
 
     ```python
-    class GeoTiffLinearTrainer(Trainer): ...
-    class GeoTiffMlpTrainer(Trainer): ...
-    class Hdf5LinearTrainer(Trainer): ...
-    class Hdf5MlpTrainer(Trainer): ...
+    class GeoTiffGridDataset(Dataset): ...
+    class GeoTiffRandomDataset(Dataset): ...
+    class ZarrGridDataset(Dataset): ...
+    class ZarrRandomDataset(Dataset): ...
     ```
 
 === "Better"
 
-    Two families, combined in `Trainer`:
+    Two families, combined in `PatchDataset`:
 
     ```mermaid
     classDiagram
         direction LR
-        class Trainer {
-            data_source: DataSource
-            model: nn.Module
-            train()
+        class PatchDataset {
+            reader: RasterReader
+            sampler: PatchSampler
         }
-        class DataSource {
+        class RasterReader {
             <<interface>>
-            load() DataFrame
+            read(window) ndarray
         }
-        class Module["nn.Module"] {
+        class PatchSampler {
             <<interface>>
-            forward(pixels) Tensor
+            windows() list~Window~
         }
-        class Linear["nn.Linear"]
-        Trainer o-- DataSource : uses
-        Trainer o-- Module : uses
-        DataSource <|-- GeoTiffSource
-        DataSource <|-- Hdf5Source
-        Module <|-- PixelMlp
-        Module <|-- Linear
+        PatchDataset o-- RasterReader : uses
+        PatchDataset o-- PatchSampler : uses
+        RasterReader <|-- GeoTiffReader
+        RasterReader <|-- ZarrReader
+        PatchSampler <|-- GridSampler
+        PatchSampler <|-- RandomSampler
     ```
 
     ```python
     from abc import ABC, abstractmethod
     from pathlib import Path
 
-    import pandas as pd
+    import numpy as np
+    import rasterio
     import torch
-    from torch import nn
+    import zarr
+    from rasterio.windows import Window
+    from torch.utils.data import DataLoader, Dataset
 
-    NUM_BANDS = 4
-    NUM_CLASSES = 10
+    TILE_SIZE = 10980  # Pixels per side of a Sentinel-2 tile, at 10 m
+    PATCH_SIZE = 256
 
 
-    # Family 1, data sources. Interface: load() returns one row per pixel, one column per band.
-    class DataSource(ABC):
+    # Family 1, readers. Interface: read() returns one patch, shaped (bands, rows, columns).
+    class RasterReader(ABC):
         def __init__(self, path: Path) -> None:
             self.path = path
 
         @abstractmethod
-        def load(self) -> pd.DataFrame: ...
+        def read(self, window: Window) -> np.ndarray: ...
 
 
-    class GeoTiffSource(DataSource):
-        def load(self) -> pd.DataFrame: ...  # Reads the raster, see Designing for Change
+    class GeoTiffReader(RasterReader):
+        def read(self, window: Window) -> np.ndarray:
+            with rasterio.open(self.path) as src:
+                return src.read(window=window)
 
 
-    class Hdf5Source(DataSource):
-        def load(self) -> pd.DataFrame:
-            return pd.read_hdf(self.path)
+    class ZarrReader(RasterReader):
+        def read(self, window: Window) -> np.ndarray:
+            array = zarr.open_array(store=self.path, mode="r")
+            rows, columns = window.toslices()
+            return np.asarray(array[:, rows, columns])
 
 
-    # Family 2, models. Interface: nn.Module, whose forward() maps pixels to class scores.
-    class PixelMlp(nn.Module):
-        def __init__(self, num_bands: int, num_classes: int) -> None:
-            super().__init__()
-            self.layers = nn.Sequential(
-                nn.Linear(in_features=num_bands, out_features=64),
-                nn.ReLU(),
-                nn.Linear(in_features=64, out_features=num_classes),
-            )
+    # Family 2, samplers. Interface: windows() returns the patches to read.
+    class PatchSampler(ABC):
+        def __init__(self, image_size: int, patch_size: int) -> None:
+            self.image_size = image_size
+            self.patch_size = patch_size
 
-        def forward(self, pixels: torch.Tensor) -> torch.Tensor:
-            return self.layers(pixels)
+        @abstractmethod
+        def windows(self) -> list[Window]: ...
+
+
+    class GridSampler(PatchSampler):
+        """Covers the whole image, patch after patch: for inference."""
+
+        def windows(self) -> list[Window]:
+            offsets = range(0, self.image_size - self.patch_size + 1, self.patch_size)
+            windows = []
+            for row in offsets:
+                for column in offsets:
+                    window = Window(
+                        col_off=column, row_off=row, width=self.patch_size, height=self.patch_size
+                    )
+                    windows.append(window)
+            return windows
+
+
+    class RandomSampler(PatchSampler):
+        """Patches at random positions: for training."""
+
+        def __init__(self, image_size: int, patch_size: int, num_patches: int, seed: int) -> None:
+            super().__init__(image_size=image_size, patch_size=patch_size)
+            self.num_patches = num_patches
+            self.seed = seed
+
+        def windows(self) -> list[Window]:
+            rng = np.random.default_rng(seed=self.seed)
+            max_offset = self.image_size - self.patch_size
+            windows = []
+            for _ in range(self.num_patches):
+                row, column = rng.integers(low=0, high=max_offset, endpoint=True, size=2)
+                window = Window(
+                    col_off=column, row_off=row, width=self.patch_size, height=self.patch_size
+                )
+                windows.append(window)
+            return windows
 
 
     # The bridge: holds one member of each family, and only uses their interfaces.
-    class Trainer:
-        def __init__(self, data_source: DataSource, model: nn.Module) -> None:
-            self.data_source = data_source
-            self.model = model
+    class PatchDataset(Dataset[torch.Tensor]):
+        def __init__(self, reader: RasterReader, sampler: PatchSampler) -> None:
+            self.reader = reader
+            self.windows = sampler.windows()  # Any PatchSampler has windows()
 
-        def train(self) -> None:
-            pixels = self.data_source.load()  # Any DataSource has load()
-            features = torch.tensor(pixels.to_numpy(), dtype=torch.float32)
-            scores = self.model(features)  # Any nn.Module can be called on a tensor
-            ...
+        def __len__(self) -> int:
+            return len(self.windows)
+
+        def __getitem__(self, index: int) -> torch.Tensor:
+            patch = self.reader.read(window=self.windows[index])  # Any RasterReader has read()
+            return torch.from_numpy(patch).float()
 
 
-    trainer = Trainer(
-        data_source=Hdf5Source(path=Path("data/pixels.h5")),
-        model=PixelMlp(num_bands=NUM_BANDS, num_classes=NUM_CLASSES),
+    # Training: random patches from a GeoTIFF
+    train_dataset = PatchDataset(
+        reader=GeoTiffReader(path=Path("data/sentinel2_tile.tif")),
+        sampler=RandomSampler(
+            image_size=TILE_SIZE, patch_size=PATCH_SIZE, num_patches=1000, seed=42
+        ),
     )
-    # A linear model is a member of the same family, so it works too
-    trainer = Trainer(
-        data_source=Hdf5Source(path=Path("data/pixels.h5")),
-        model=nn.Linear(in_features=NUM_BANDS, out_features=NUM_CLASSES),
+    # Inference: the whole tile, from a Zarr store
+    predict_dataset = PatchDataset(
+        reader=ZarrReader(path=Path("data/sentinel2_tile.zarr")),
+        sampler=GridSampler(image_size=TILE_SIZE, patch_size=PATCH_SIZE),
     )
+    train_loader = DataLoader(train_dataset, batch_size=16, shuffle=True)
     ```
+
+______________________________________________________________________
 
 ## Why this works
 
-- **`Trainer` depends on interfaces, never on implementations.** Its type hints name
-    `DataSource` and `nn.Module`, and its code only calls `load()` and `model(...)`.
-- **Every member of a family respects its interface.** Python refuses to create a `DataSource`
-    subclass without `load()`, and every PyTorch model implements `forward()`.
-- **So any data source works with any model.** You write one class per family member, not one
-    per combination: three formats and three models are six classes, not nine. A new format is
-    one new class, whatever the number of models.
+- **`PatchDataset` depends on interfaces, never on implementations.** Its type hints name
+    `RasterReader` and `PatchSampler`, and its code only calls `read()` and `windows()`.
+- **Every member of a family respects its interface.** Python refuses to create a
+    `RasterReader` or `PatchSampler` subclass without its abstract method.
+- **So any reader works with any sampler.** You write one class per family member, not one per
+    combination: three formats and three samplers are six classes, not nine. A new format is one
+    new class, whatever the number of samplers.
 
-An interface fixes method names and types, not everything: here, the number of columns from
-`load()` must match the model's `num_bands`. Check what the interface cannot with a test.
+An interface fixes method names and types, not everything: here, the sampler's `image_size`
+must match the image the reader opens, or windows fall outside it. Check what the interface
+cannot with a test.
 
-PyTorch itself is built this way: a `Dataset`, the `DataLoader` that iterates over it, and the
-`nn.Module` it feeds are independent families, combined by composition.
+PyTorch itself is built this way: a `Dataset`, the `Sampler` that picks its indices and the
+`DataLoader` that batches them are independent families, combined by composition.
+[TorchGeo](https://torchgeo.readthedocs.io/) splits geospatial datasets and samplers the same
+way. With Lightning, a `LightningDataModule` creates these datasets: the pattern does not change.
 
 Each family is a set of [strategies](strategy.md), so Bridge and Strategy usually come
 together. The same idea, applied to features instead of families, is in

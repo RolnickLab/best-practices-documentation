@@ -42,7 +42,7 @@ still works and behaves the way you expect it to.
 !!! Info "Questions to ask yourself"
 
     - Could a collaborator rerun your main experiment from your README alone?
-    - Could you reuse this code in your next project without rewriting it?
+    - Could you reuse your code base, without a major refactor, as a component in your new project?
     - If you make a change in your project, how do you know your results didn't change?
 
 ## The costs of bad code

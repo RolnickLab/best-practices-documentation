@@ -84,6 +84,8 @@ Python has two ways to define an interface: an abstract base class (ABC), or a `
             return pd.read_parquet(self.path)
     ```
 
+______________________________________________________________________
+
 |                  | ABC                                                                             | Protocol                                                                  |
 | ---------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
 | Implementations  | Inherit from it                                                                 | Only need the right methods                                               |

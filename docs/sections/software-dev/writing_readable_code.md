@@ -269,6 +269,8 @@ improves on the previous one:
     Use a registry when per-model code grows or models are spread across modules. For a handful
     of models with a few arguments each, the dict is simpler.
 
+______________________________________________________________________
+
 ## 3. Discoverability
 
 Nested dictionaries force you to remember their structure, or to read the code that builds them.
@@ -303,7 +305,11 @@ Describe your parameters with a class instead:
             ...
     ```
 
-    A typo in `config.learning_rate` is caught by your IDE and type checker before anything runs.
+______________________________________________________________________
+
+```
+A typo in `config.learning_rate` is caught by your IDE and type checker before anything runs.
+```
 
 With dataclasses (or [Pydantic](https://docs.pydantic.dev/) models) and type hints:
 
