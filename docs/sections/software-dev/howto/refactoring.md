@@ -61,6 +61,7 @@ Its problems:
     optimizer. Trying another loss means editing the class.
 - **Hard to test:** each test needs a CSV file and a full training run. When it fails, you do
     not know which part broke.
+- **Not reproducible:** the split has no seed, so each run gives a different test loss.
 
 Orchestration itself is fine: something has to run the steps in order. The problem is a class
 that both creates its components and runs all the work.
@@ -71,34 +72,49 @@ Before you change the code, make sure you can tell whether it still works. If it
 start with a few targeted integration tests: they check the behavior from the outside, so they
 keep working while the inside changes.
 
+A test that only checks that the code runs misses most mistakes: a refactor that swaps the train
+and test sets still runs. Record what the code computes today, and check that it does not
+change. This is a **characterization test**: it pins the current behavior, right or wrong.
+
 ```python title="tests/test_training.py"
-import math
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import pytest
+import torch
 
 from core.training import DataProcessorAndTrainer
 
+# Test loss of the original code, with fixed seeds
+RECORDED_LOSS = 4.1817007
 
-def test_training_runs_and_saves_the_model(tmp_path: Path) -> None:
+
+def test_training_gives_the_recorded_loss(tmp_path: Path) -> None:
     data_path = tmp_path / "data.csv"
     model_path = tmp_path / "model.pth"
     rng = np.random.default_rng(seed=0)
     data = pd.DataFrame(rng.normal(size=(20, 10)))
     data["target"] = rng.normal(size=20)
     data.to_csv(data_path, index=False)
+    # The class has no seed: fix the global ones it uses
+    np.random.seed(0)  # Train and test split
+    torch.manual_seed(0)  # Model initialization
 
     processor = DataProcessorAndTrainer(filepath=data_path)
     loss = processor.process_and_train()
     processor.save_model(model_path=model_path)
 
-    assert math.isfinite(loss)
+    assert loss == pytest.approx(RECORDED_LOSS)
     assert model_path.exists()
 ```
 
-Run it, and check that it passes before you change anything. New to tests? See
-[How to Write Your First Tests](first_tests.md).
+To get `RECORDED_LOSS`, run the original code once with these seeds, and copy the value. Without
+the seeds, the loss changes on every run, and there is no value to record.
+
+Run the test, and check that it passes before you change anything. Results can shift slightly
+between library versions or machines: if the test fails after an upgrade, with no code change,
+record the value again. New to tests? See [How to Write Your First Tests](first_tests.md).
 
 ## Step 3: Refactor in small steps
 
@@ -156,6 +172,7 @@ class ModelTrainer:
     def train(
         self, x_train: torch.Tensor, y_train: torch.Tensor, epochs: int
     ) -> None:
+        self.model.train()
         for _ in range(epochs):
             self.optimizer.zero_grad()
             loss = self.criterion(self.model(x_train), y_train)
@@ -163,6 +180,7 @@ class ModelTrainer:
             self.optimizer.step()
 
     def evaluate(self, x_test: torch.Tensor, y_test: torch.Tensor) -> float:
+        self.model.eval()
         with torch.no_grad():
             return float(self.criterion(self.model(x_test), y_test).item())
 ```
@@ -185,6 +203,9 @@ class ModelTrainer:
 - `ModelTrainer` works with any model, loss and optimizer: this is
     [dependency injection](../designing_for_change.md#inject-dependencies-in-as-arguments).
 - Training and evaluation are separate methods, each with one job.
+- Each method sets the model's mode, with `train()` or `eval()`. Dropout and batch norm behave
+    differently in each mode, so a model that uses them evaluates correctly. `nn.Linear` has
+    neither, so the result does not change.
 - The number of epochs is now an argument, instead of a number hidden in the loop.
 
 The safety net still passes.
@@ -258,42 +279,54 @@ test_loss = experiment.run(model_path=Path("model.pth"))
 ```
 
 To try another loss, you now change one line in this script, not `Experiment` or the training
-code. The test size, `0.2` in `preprocess()`, becomes a named constant at the top of the module:
+code. The test size, `0.2` in `preprocess()`, becomes a named constant at the top of the module.
+The split gets its own seed, `random_state=SEED`, instead of depending on NumPy's global
+generator:
 
 ```python title="src/core/training.py"
 TEST_SIZE = 0.2
+SEED = 0
 ```
 
-The safety net calls the old names, so update it. Only the code it calls changes:
+`random_state=0` gives the same split as the global generator seeded with 0, so the recorded
+loss does not change. With another seed, the safety net fails: the split changed, and so did
+the result.
 
-1. **Imports:** import `Experiment` instead of `DataProcessorAndTrainer`, and import `torch` and
-    `nn` to create the components.
-2. **Act:** replace the three calls (`DataProcessorAndTrainer(...)`, `process_and_train()` and
+The safety net calls the old names, so update it:
+
+1. **Imports:** import `Experiment` instead of `DataProcessorAndTrainer`, and import `nn` to
+    create the components.
+2. **Seeds:** `preprocess()` now seeds the split, so remove `np.random.seed(0)`.
+3. **Act:** replace the three calls (`DataProcessorAndTrainer(...)`, `process_and_train()` and
     `save_model()`) with the creation of the components, the `Experiment` and one call to
     `run()`.
 
-The "arrange" and "assert" parts do not change: the test still checks the same behavior. The
-changed lines are highlighted:
+The data, the recorded loss and the asserts do not change: the test still checks the same
+behavior. The changed lines are highlighted:
 
-```python title="tests/test_training.py" hl_lines="6 7 9 20-28"
-import math
+```python title="tests/test_training.py" hl_lines="7 9 24-32"
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import pytest
 import torch
 from torch import nn
 
 from core.training import Experiment
 
+# Test loss of the original code, with fixed seeds
+RECORDED_LOSS = 4.1817007
 
-def test_training_runs_and_saves_the_model(tmp_path: Path) -> None:
+
+def test_training_gives_the_recorded_loss(tmp_path: Path) -> None:
     data_path = tmp_path / "data.csv"
     model_path = tmp_path / "model.pth"
     rng = np.random.default_rng(seed=0)
     data = pd.DataFrame(rng.normal(size=(20, 10)))
     data["target"] = rng.normal(size=20)
     data.to_csv(data_path, index=False)
+    torch.manual_seed(0)  # Model initialization
 
     model = nn.Linear(in_features=10, out_features=1)
     experiment = Experiment(
@@ -305,11 +338,11 @@ def test_training_runs_and_saves_the_model(tmp_path: Path) -> None:
     )
     loss = experiment.run(model_path=model_path)
 
-    assert math.isfinite(loss)
+    assert loss == pytest.approx(RECORDED_LOSS)
     assert model_path.exists()
 ```
 
-Run it: if it passes, the refactor kept the behavior the test protects.
+Run it: the refactored code gives the recorded loss, so the refactor did not change the result.
 
 ### Further steps
 
@@ -383,6 +416,7 @@ See [How to refactor safely](../refactoring_research_code.md#how-to-refactor-saf
     from torch import nn
 
     TEST_SIZE = 0.2
+    SEED = 0
 
 
     def preprocess(
@@ -392,7 +426,7 @@ See [How to refactor safely](../refactoring_research_code.md#how-to-refactor-saf
         x = torch.tensor(data.drop(columns="target").values, dtype=torch.float32)
         y = torch.tensor(data["target"].values, dtype=torch.float32).view(-1, 1)
         x_train, x_test, y_train, y_test = train_test_split(
-            x, y, test_size=TEST_SIZE
+            x, y, test_size=TEST_SIZE, random_state=SEED
         )
         return x_train, x_test, y_train, y_test
 
@@ -413,6 +447,7 @@ See [How to refactor safely](../refactoring_research_code.md#how-to-refactor-saf
         def train(
             self, x_train: torch.Tensor, y_train: torch.Tensor, epochs: int
         ) -> None:
+            self.model.train()
             for _ in range(epochs):
                 self.optimizer.zero_grad()
                 loss = self.criterion(self.model(x_train), y_train)
@@ -420,6 +455,7 @@ See [How to refactor safely](../refactoring_research_code.md#how-to-refactor-saf
                 self.optimizer.step()
 
         def evaluate(self, x_test: torch.Tensor, y_test: torch.Tensor) -> float:
+            self.model.eval()
             with torch.no_grad():
                 return float(self.criterion(self.model(x_test), y_test).item())
 
