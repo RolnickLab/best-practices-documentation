@@ -57,8 +57,8 @@ A test checks that your code:
 - Behaves as expected.
 - Fails as expected, with a clear error on bad input.
 
-Good tests are **quick**, **automated** and **reproducible**: same result on every run, no
-dependence on random seeds, the network or files on your machine.
+Good tests are **quick**, **automated** and **reproducible**: same result on every run: fixed
+random seeds, and no dependence on the network or on files on your machine.
 
 Tests are not validation, and you need both:
 

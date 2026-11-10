@@ -10,7 +10,7 @@ optimizer. The choice comes from a configuration string.
 **Solution:** a function or class whose only job is to create objects. Creation is separate from
 execution: swapping a model or optimizer does not touch the training code.
 
-## Functional factory
+## Simple factory
 
 A dict maps each name to what it creates, and a function checks the name and creates it. The
 `load_model` function in [Writing Readable Code](../writing_readable_code.md#2-complexity) is one.
@@ -123,6 +123,9 @@ model, loss_fn = setup_experiment(task=CLASSIFICATION)
 Each factory implements the `ExperimentFactory` [interface](strategy.md#defining-the-interface),
 so `setup_experiment` works with any of them.
 
+Two objects keep the example short. The factory pays off when each task brings more, such as its
+own metrics or data transforms.
+
 ## When not to use it
 
 One configuration string maps to one object: a functional factory is enough. For a family of
@@ -132,4 +135,4 @@ two objects without setup logic, a dict of pairs also works.
 
 - [Factory Method](https://refactoring.guru/design-patterns/factory-method) and
     [Abstract Factory](https://refactoring.guru/design-patterns/abstract-factory)
-    (refactoring.guru)
+    (refactoring.guru): the class-based versions

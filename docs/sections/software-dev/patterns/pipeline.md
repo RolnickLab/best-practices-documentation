@@ -80,8 +80,8 @@ ______________________________________________________________________
 The step list is a record of what was done to the data, and each step keeps its output. You can
 inspect intermediate results, and rerun from any step.
 
-The Pipeline combines other patterns: each step is a command (an action stored as an object),
-`run_pipeline` iterates over them, and each step is a [strategy](strategy.md) for its stage.
+The Pipeline combines other patterns: each step is a command (an action stored as an object) and
+a [strategy](strategy.md) for its stage.
 
 ## When not to use it
 
@@ -91,5 +91,6 @@ caching and cluster scheduling, use a workflow manager such as
 
 ## Further reading
 
-- [Command](https://refactoring.guru/design-patterns/command) and
-    [Iterator](https://refactoring.guru/design-patterns/iterator) (refactoring.guru)
+- [Pipes and Filters](https://learn.microsoft.com/en-us/azure/architecture/patterns/pipes-and-filters)
+    (Azure Architecture Center)
+- [Command](https://refactoring.guru/design-patterns/command) (refactoring.guru)

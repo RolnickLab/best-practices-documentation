@@ -31,11 +31,14 @@ transformations, and a procedural script or function that wires them together.
 
 ## Three families of patterns
 
-| Family     | Answers                             | In the catalog                                                     |
-| ---------- | ----------------------------------- | ------------------------------------------------------------------ |
-| Creational | How objects are created             | [Factory](patterns/factory.md)                                     |
-| Structural | How objects are assembled           | [Bridge](patterns/bridge.md)                                       |
-| Behavioral | How objects share work and interact | [Strategy](patterns/strategy.md), [Pipeline](patterns/pipeline.md) |
+| Family     | Answers                             | In the catalog                   |
+| ---------- | ----------------------------------- | -------------------------------- |
+| Creational | How objects are created             | [Factory](patterns/factory.md)   |
+| Structural | How objects are assembled           | [Bridge](patterns/bridge.md)     |
+| Behavioral | How objects share work and interact | [Strategy](patterns/strategy.md) |
+
+[Pipeline](patterns/pipeline.md) is not one of the book's patterns: it is an architectural
+pattern (pipes and filters), built from behavioral ones.
 
 Research projects have recurring needs that map to these patterns:
 

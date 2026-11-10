@@ -71,7 +71,8 @@ To fix it:
 - Pass state in and return results, instead of using globals.
 - Catch only the exceptions you expect and can handle.
 
-Linters such as `ruff` flag several of these for you. See
+Linters such as `ruff` flag several of these for you, once you enable rules beyond the defaults
+(for example `B`, `S` and `C90`). See
 [How to Get Your Code Reviewed](howto/code_review.md).
 
 ## 2. Complexity

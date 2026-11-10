@@ -9,8 +9,11 @@ class. Two file formats and two ways to cut an image into patches make four data
 third format adds two more.
 
 **Solution:** split the choices into separate families, each with its own
-[interface](strategy.md#defining-the-interface). A third class, the bridge, holds one member of
-each family, and only talks to them through their interfaces.
+[interface](strategy.md#defining-the-interface). One class holds a member of each family, and only
+talks to them through their interfaces.
+
+In the original pattern, one family stays a class hierarchy (a dataset subclass per sampling
+method) that holds the other. Passing both in, as below, is simpler in Python.
 
 === "Bad"
 
@@ -157,7 +160,7 @@ each family, and only talks to them through their interfaces.
             return windows
 
 
-    # The bridge: holds one member of each family, and only uses their interfaces.
+    # Holds one member of each family, and only uses their interfaces.
     class PatchDataset(Dataset[torch.Tensor]):
         def __init__(self, reader: RasterReader, sampler: PatchSampler) -> None:
             self.reader = reader
@@ -193,8 +196,8 @@ ______________________________________________________________________
 
 - **`PatchDataset` depends on interfaces, never on implementations.** Its type hints name
     `RasterReader` and `PatchSampler`, and its code only calls `read()` and `windows()`.
-- **Every member of a family respects its interface.** Python refuses to create a
-    `RasterReader` or `PatchSampler` subclass without its abstract method.
+- **Every member of a family respects its interface.** Python refuses to create an
+    object from a `RasterReader` or `PatchSampler` subclass that lacks its abstract method.
 - **So any reader works with any sampler.** You write one class per family member, not one per
     combination: three formats and three samplers are six classes, not nine. A new format is one
     new class, whatever the number of samplers.

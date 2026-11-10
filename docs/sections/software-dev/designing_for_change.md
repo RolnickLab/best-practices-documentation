@@ -23,13 +23,13 @@ The goal is simple: **a change in one place should not force changes everywhere 
 
 SOLID is a set of five design principles. Here is what they mean for ML projects.
 
-| Principle                 | Means                                         | In an ML project                                                                      |
-| ------------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------- |
-| **S**ingle responsibility | A class or function has one job               | A data loading class only loads data. It does not also train the model.               |
-| **O**pen-closed           | Open for extension, closed for modification   | A new data source means adding a class, not editing an existing one.                  |
-| **L**iskov substitution   | Implementations of an interface are swappable | Any data loading class works with any training class. PyTorch relies on this heavily. |
-| **I**nterface segregation | Many small, specialized classes over one big  | Several focused training classes, not one class handling every model and parameter.   |
-| **D**ependency inversion  | Depend on abstractions, not on details        | The training class uses a data loader, but does not care how the data is loaded.      |
+| Principle                 | Means                                                         | In an ML project                                                                      |
+| ------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| **S**ingle responsibility | A class or function has one job                               | A data loading class only loads data. It does not also train the model.               |
+| **O**pen-closed           | Open for extension, closed for modification                   | A new data source means adding a class, not editing an existing one.                  |
+| **L**iskov substitution   | Implementations of an interface are swappable                 | Any data loading class works with any training class. PyTorch relies on this heavily. |
+| **I**nterface segregation | Small interfaces: no class depends on methods it does not use | A data source implements `load()`, not also `save()` and `plot()` it never needs.     |
+| **D**ependency inversion  | Depend on abstractions, not on details                        | The training class uses a data loader, but does not care how the data is loaded.      |
 
 ### Example
 
@@ -175,7 +175,7 @@ Building the behavior instead by assembling small, specialized classes avoids th
 Composition is not a SOLID letter in itself, it comes from the
 [Design Patterns](https://en.wikipedia.org/wiki/Design_Patterns) book, published in 1994.
 
-In essence, it embodies all of the SOLID principles:
+It makes each SOLID principle easy to follow:
 
 - **Single responsibility:** each part has one job (the cloud masking hides clouds, the metric
     scores predictions).

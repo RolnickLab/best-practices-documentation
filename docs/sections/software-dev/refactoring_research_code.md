@@ -4,8 +4,10 @@ description: why and when to refactor, and how to do it safely.
 
 # Refactoring Research Code
 
-Refactoring changes the structure of code without (hopefully) changing what it does. It is how code stays
-easier to change while the project, the data and the models evolve.
+Refactoring changes the structure of code, but every change in the code can also
+introduce changes in its behavior, and even introduce bugs.
+
+Tests and validations are the safeguards you need to ensure your project still works.
 
 ## Refactor, don't rewrite
 
