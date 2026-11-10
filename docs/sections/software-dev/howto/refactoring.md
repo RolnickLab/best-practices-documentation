@@ -254,6 +254,10 @@ class Experiment:
         return test_loss
 ```
 
+As a class, `Experiment` can serve as a base for different flavors of experiments, such as
+fine-tuning or cross-validation. Each flavor reuses the same components and settings, and only
+redefines `run()`.
+
 The optimizer is built from the model's parameters, so the model is injected too. A script now
 creates the components, and passes them in:
 

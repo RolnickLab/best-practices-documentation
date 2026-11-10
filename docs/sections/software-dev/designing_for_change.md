@@ -218,20 +218,20 @@ It makes each SOLID principle easy to follow:
     ```mermaid
     classDiagram
         direction LR
-        class Trainer {
+        class SegmentationTrainer {
             model
             preprocessing
             logger
             metric
         }
-        Trainer o-- UNet
-        Trainer o-- CloudMasking
-        Trainer o-- CsvLogger
-        Trainer o-- MeanIoU
+        SegmentationTrainer o-- UNet
+        SegmentationTrainer o-- CloudMasking
+        SegmentationTrainer o-- CsvLogger
+        SegmentationTrainer o-- MeanIoU
     ```
 
     ```python
-    trainer = Trainer(
+    trainer = SegmentationTrainer(
         model=UNet(in_channels=4, num_classes=10),
         preprocessing=CloudMasking(),  # Hide cloudy pixels from the loss
         logger=CsvLogger(path=Path("logs/metrics.csv")),
