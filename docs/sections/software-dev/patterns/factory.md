@@ -58,8 +58,9 @@ tab of the same example).
 ## Abstract factory
 
 Some objects only work together. A classification model needs a classification loss: pair
-`nn.CrossEntropyLoss` with a single-output regression model and the loss is always zero. The
-model trains on nothing, without an error.
+`nn.CrossEntropyLoss` with a single-output regression model, with targets shaped `(N, 1)` like
+its output, and the loss is always zero. The loss reads these targets as probabilities over a
+single class, which always has a probability of 1. The model trains on nothing, without an error.
 
 An abstract factory creates a whole family of objects, so they always match:
 

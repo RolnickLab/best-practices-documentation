@@ -246,8 +246,8 @@ improves on the previous one:
                    pretrained: bool = True) -> nn.Module:
         if model_type not in MODEL_REGISTRY:
             raise ValueError(
-                f"Unknown model {model_type!r}, ",
-                 "expected one of {sorted(MODEL_REGISTRY)}"
+                f"Unknown model {model_type!r}, "
+                f"expected one of {sorted(MODEL_REGISTRY)}"
             )
         return MODEL_REGISTRY[model_type](num_classes=num_classes, 
                                           pretrained=pretrained)
@@ -307,12 +307,10 @@ Describe your parameters with a class instead:
             ...
     ```
 
-______________________________________________________________________
+    A typo in `config.learning_rate` is caught by your IDE and type checker before anything
+    runs.
 
-```
-A typo in `config.learning_rate` is caught by your IDE and type checker
-before anything runs.
-```
+______________________________________________________________________
 
 With dataclasses (or [Pydantic](https://docs.pydantic.dev/) models) and type hints:
 
