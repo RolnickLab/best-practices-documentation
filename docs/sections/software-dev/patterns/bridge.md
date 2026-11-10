@@ -75,6 +75,7 @@ each family, and only talks to them through their interfaces.
 
     # Family 1, readers.
     # Interface: read() returns one patch, shaped (bands, rows, columns).
+    # Readers open the file on each read, so each DataLoader worker gets its own handle.
     class RasterReader(ABC):
         def __init__(self, path: Path) -> None:
             self.path = path
@@ -111,7 +112,10 @@ each family, and only talks to them through their interfaces.
 
         def windows(self) -> list[Window]:
             last_offset = self.image_size - self.patch_size
-            offsets = range(0, last_offset + 1, self.patch_size)
+            offsets = list(range(0, last_offset + 1, self.patch_size))
+            if offsets[-1] < last_offset:
+                # The last patch overlaps the previous one, to reach the edge
+                offsets.append(last_offset)
             windows = []
             for row in offsets:
                 for column in offsets:
