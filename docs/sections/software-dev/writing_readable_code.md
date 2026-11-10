@@ -91,13 +91,13 @@ improves on the previous one:
                                       num_classes=num_classes)
         elif model_type == "timm_convnext-t":
             model = timm.create_model(
-                "convnext_tiny_in22k", 
+                "convnext_tiny", 
                 pretrained=pretrained, 
                 num_classes=num_classes
             )
         elif model_type == "timm_vit-b16-128":
             model = timm.create_model(
-                "vit_base_patch16_224_in21k",
+                "vit_base_patch16_224",
                 pretrained=pretrained,
                 img_size=128,
                 num_classes=num_classes,
