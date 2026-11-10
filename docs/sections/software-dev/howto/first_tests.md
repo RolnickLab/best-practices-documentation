@@ -13,7 +13,7 @@ In this tutorial, you write three tests for a small module:
 You need a Python project managed with `uv`, and about 20 minutes. For why and what to test,
 see [Testing Research Code](../testing_research_code.md).
 
-!!! Tip
+!!! tip
 
     Write these first tests yourself, without a coding agent. You learn what a good test looks
     like by writing a few, and you need that knowledge to review the tests an agent writes.
@@ -47,8 +47,9 @@ uv run pytest --version
 
 ## Step 2: Add the code to test
 
-Create `src/core/preprocessing.py`, with two functions:
+Create `src/core/preprocessing.py`, with three functions:
 
+- `read_data()` reads one value per line from a file.
 - `normalize()` scales a list of values to the range 0 to 1.
 - `prepare_dataset()` reads values from a file, normalizes them and writes them to another file.
 

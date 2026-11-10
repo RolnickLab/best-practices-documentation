@@ -28,12 +28,12 @@ target, but this target usually shifts as a project evolves.
 
 !!! info "Refactor as you go"
 
-    *"I'll do it after the deadline"* never happens. Continously refactor the code in your project as it evolves, and
+    *"I'll do it after the deadline"* never happens. Continuously refactor the code in your project as it evolves, and
     avoid rewriting from scratch.
 
 !!! info "Get reviewed"
 
-    Review by a more experienced developers/researchers is the fastest and best way to learn.
+    Review by a more experienced developer or researcher is the fastest and best way to learn.
 
 !!! info "Best practices make agents better"
 
@@ -41,7 +41,7 @@ target, but this target usually shifts as a project evolves.
     Everything in this section also improves what agents produce. See
     [Working with Coding Agents](../coding-agents/index.md).
 
-!!! Warning "Notice"
+!!! warning "Notice"
 
     Examples in this section are naive implementations for demonstration purposes only.
 

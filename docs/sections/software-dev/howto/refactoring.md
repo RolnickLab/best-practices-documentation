@@ -8,10 +8,6 @@ In this guide, you refactor a training class step by step, with tests to check t
 works after each change. For why and when to refactor, see
 [Refactoring Research Code](../refactoring_research_code.md).
 
-!!! Warning "Notice"
-
-    Examples in this section are naive implementations for demonstration purposes only.
-
 ## Step 1: Find the problem
 
 Take this class. It looks convenient: give it a path, and it does the rest.

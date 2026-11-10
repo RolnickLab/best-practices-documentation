@@ -11,10 +11,6 @@ the effort needed to understand it. Three things lower it:
 - **Low complexity:** the logic is easy to follow.
 - **Discoverability:** you can find what you need without reading the whole codebase.
 
-!!! Warning "Notice"
-
-    Examples in this section are naive implementations for demonstration purposes only.
-
 ## 1. Readability
 
 Can you explain what this function does?
@@ -323,6 +319,12 @@ With dataclasses (or [Pydantic](https://docs.pydantic.dev/) models) and type hin
 Pydantic also validates values when loading a YAML or JSON file. The lab templates use it for
 their configuration: see [Configuration Management](../templates/config_management.md).
 
+!!! info "Questions to ask yourself"
+
+    - Could a collaborator explain each of your functions in a few minutes?
+    - Does adding a model, dataset or option mean adding a branch to an existing function?
+    - Can you find every parameter of an experiment without running it?
+
 ## With coding agents
 
 - **Agents imitate the code they see.** Clear names and consistent conventions give the agent
@@ -336,9 +338,3 @@ their configuration: see [Configuration Management](../templates/config_manageme
 - **Write your conventions down.** Naming rules, where configs live, "use the model constants":
     put them in your project's instruction file, so agents follow them in every session. See
     [Writing Agent Instructions](../coding-agents/writing_agent_instructions.md).
-
-## Questions to ask yourself
-
-- Could a collaborator explain each of your functions in a few minute?
-- Does adding a model, dataset or option mean adding a branch to an existing function?
-- Can you find every parameter of an experiment without running it?

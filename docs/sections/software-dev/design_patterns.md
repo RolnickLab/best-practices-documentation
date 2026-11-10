@@ -80,6 +80,12 @@ Linters such as `ruff`, and tools like `pylint` and `mypy` can flag many code sm
 4. **Good enough is fine.** A pattern pays off when the second or third case shows up. Knowing
     when to introduce one is part of [refactoring](refactoring_research_code.md).
 
+!!! info "Questions to ask yourself"
+
+    - Which problem does this class or abstraction solve today?
+    - Do you use the same pattern everywhere because you know it well?
+    - Could you remove this abstraction without losing anything?
+
 ## With coding agents
 
 - **Agents know every pattern, but not your project.** They have seen thousands of factories and
@@ -93,12 +99,6 @@ Linters such as `ruff`, and tools like `pylint` and `mypy` can flag many code sm
 - **Use the agent as a tutor.** Ask which patterns your code uses, why, and what the alternatives
     would cost, then check the answer against the catalog. See
     [Use the agent as a tutor](../coding-agents/learning_with_coding_agents.md#use-the-agent-as-a-tutor).
-
-## Questions to ask yourself
-
-- Which problem does this class or abstraction solve today?
-- Do you use the same pattern everywhere because you know it well?
-- Could you remove this abstraction without losing anything?
 
 ## Further reading
 

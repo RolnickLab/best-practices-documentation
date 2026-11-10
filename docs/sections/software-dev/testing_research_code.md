@@ -71,7 +71,7 @@ Tests are not runtime checks, and you need both:
 ## What to test in ML code
 
 **You are not testing the trained model.** Checking its accuracy is evaluation, part of your
-research. Testing model behavior (robustness, invariance) is usually only important for applied use cases (or even production concern).
+research. Testing model behavior (robustness, invariance) is usually only important for applied use cases and production systems.
 
 You are testing the code that produces the model:
 
@@ -92,9 +92,9 @@ Time is precious, so match the effort to the context:
 | **Research**    | Unit tests for what cannot fail silently (preprocessing, data loading, shapes), for success and for failure. A handful of integration tests that confirm the pipeline works before running big jobs. |
 | **Application** | As many tests as are useful, of every kind, for almost everything.                                                                                                                                   |
 
-!!! Info "Questions to ask yourself"
+!!! info "Questions to ask yourself"
 
-    - If your preprocessing silently produced wrong values, how long will it take until you noticed?
+    - If your preprocessing silently produced wrong values, how long would it take until you noticed?
     - Before running your last big job, how did you check that the pipeline worked as expected?
     - Which behaviors of your code are not allowed to change? How do you protect them?
 
@@ -150,7 +150,7 @@ codebase.** A single, well-designed integration test is often the most useful te
 
 Coverage tools report which lines your tests run. A high coverage does not mean your tests are good.
 
-!!! Warning "Warning!"
+!!! warning "Coverage is not quality"
 
     Having good test coverage does not guarantee your code will be free of bugs or failures.
     Tests are only as good as their quality.

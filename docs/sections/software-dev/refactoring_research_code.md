@@ -89,7 +89,7 @@ The common techniques:
 
 For a step-by-step example, see [How to Refactor Research Code](howto/refactoring.md).
 
-!!! Info "Questions to ask yourself"
+!!! info "Questions to ask yourself"
 
     - Which part of your code do you avoid touching? Why?
     - When you last changed your code, how did you know it still worked?

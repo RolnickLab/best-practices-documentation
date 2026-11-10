@@ -15,10 +15,6 @@ This is true of all software, not only ML research. Most programs follow the sam
 
 The goal is simple: **a change in one place should not force changes everywhere else.**
 
-!!! Warning "Notice"
-
-    Examples in this section are naive implementations for demonstration purposes only.
-
 ## SOLID, applied to an ML project
 
 SOLID is a set of five design principles. Here is what they mean for ML projects.
@@ -167,7 +163,7 @@ function that both creates its components and runs the work. See the worked exam
 ### Prefer composition to inheritance
 
 Inheritance is the first tool many people reach for. However, it quickly turns into a family tree
-that is very hard to maintain - Each modification done to a parent class must take into account
+that is very hard to maintain: each modification done to a parent class must take into account
 how it affects all children subclasses.
 
 Building the behavior instead by assembling small, specialized classes avoids this problem.
@@ -340,7 +336,7 @@ Clean code is not a religion. Every principle on this page is a trade-off:
     before adding an abstract class**, unless you know it is coming.
 - "Good enough" is a valid target - don't try to predict the future.
 
-!!! Info "Questions to ask yourself"
+!!! info "Questions to ask yourself"
 
     - To add a new dataset or model, how many files do you have to edit?
     - Can you run your training function on a tiny model and dataset, without editing it?
@@ -355,7 +351,7 @@ Clean code is not a religion. Every principle on this page is a trade-off:
     one more branch to the `if/elif`, or might even duplicate code and create a whole new way
     of handling data sources.
 - **Decoupled code makes for smaller, scoped tasks.** "Add a `ParquetSource`" in our
-    "Better" example is single new class to create - an agent can do it quickly and you
+    "Better" example is a single new class to create: an agent can do it quickly and you
     can review easily. In strongly coupled code, the same feature might interact with a
     larger portion of the code base, making changes both more complex and riskier.
 - **Architecture stays your job.** Agents solve the problem in front of them, not the structural

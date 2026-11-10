@@ -39,7 +39,7 @@ internally, and ultimately affect your results (or worse, stop working altogethe
 Write it cleanly from the start, keep it clean and use tests to make sure your project
 still works and behaves the way you expect it to.
 
-!!! Info "Questions to ask yourself"
+!!! info "Questions to ask yourself"
 
     - Could a collaborator rerun your main experiment from your README alone?
     - Could you reuse your code base, without a major refactor, as a component in your new project?
@@ -56,7 +56,7 @@ still works and behaves the way you expect it to.
 The next project/publication/semester will start soon after, and the free time you
 thought you'd have will disappear into the next item on your to-do list.
 
-And then, when you'll want to reuse the code:
+And then, when you want to reuse the code:
 
 - You'll have trouble recreating the environment, and you'll spend days fighting with dependencies.
 - The code will fight you for every change you try to implement.
@@ -92,11 +92,11 @@ go cost far less than a rewrite later.
     - **Delete what you no longer need.** Exploration code that led nowhere is not debt to repay.
         It will still live on in your git history if you need it again.
 
-!!! warning "Warning!"
+!!! warning "Temporary code becomes permanent"
 
     There is nothing more permanent than a temporary solution.
 
-    Debt becomes a problem when exploratory code quietly turns into core foundation of your project.
+    Debt becomes a problem when exploratory code quietly turns into the core foundation of your project.
 
 ### Nobody else can work with it
 
@@ -132,11 +132,11 @@ to keep the cost of a change flat.
 
 These are two different concepts:
 
-|                               | Code quality                       | Production code                                                                                                                      |
-| ----------------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| What it's about               | Good programming practices         | Constraints and requirements                                                                                                         |
-| What it looks like            | Readable, testable, easy to change | **Functional**: specific features, like loading parameters from config files. **Non-functional**: security, performance, scalability |
-| A research project needs it ? | From day one                       | Rarely, at least until it's scope makes it necessary                                                                                 |
+|                              | Code quality                       | Production code                                                                                                                      |
+| ---------------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| What it's about              | Good programming practices         | Constraints and requirements                                                                                                         |
+| What it looks like           | Readable, testable, easy to change | **Functional**: specific features, like loading parameters from config files. **Non-functional**: security, performance, scalability |
+| A research project needs it? | From day one                       | Rarely, at least until its scope makes it necessary                                                                                  |
 
 ## With coding agents
 

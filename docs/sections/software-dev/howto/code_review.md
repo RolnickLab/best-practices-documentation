@@ -73,7 +73,7 @@ Reviewing is the other half of learning. When you review:
 - Explain why: link the page or the principle behind a comment.
 - Say what is good, too.
 
-!!! Info "Questions to ask yourself"
+!!! info "Questions to ask yourself"
 
     - When did someone last read your code?
     - Could a reviewer understand your last pull request without asking you?
