@@ -60,9 +60,9 @@ A test checks that your code:
 Good tests are **quick**, **automated** and **reproducible**: same result on every run: fixed
 random seeds, and no dependence on the network or on files on your machine.
 
-Tests are not validation, and you need both:
+Tests are not runtime checks, and you need both:
 
-|         | Tests                                              | Validation                                                      |
+|         | Tests                                              | Runtime checks                                                  |
 | ------- | -------------------------------------------------- | --------------------------------------------------------------- |
 | When    | During development, before launching jobs          | At runtime, inside the job                                      |
 | Goal    | Catch bugs in your code                            | Handle bad inputs, so the job stops clearly or continues safely |
@@ -79,8 +79,11 @@ You are testing the code that produces the model:
 - **Data transformations**: normalization, augmentation, patch extraction.
 - **Experiment and configuration management**: configs load and give the expected values.
 - **Training and evaluation modules**: one training step runs, a metric gives the known answer on a
-    tiny example.
+    tiny example. The model can drive the loss close to zero on one small batch, and every
+    parameter that should train gets a gradient.
 - Input and output **shapes**, **at every boundary** between components.
+- **Results that must not change**: a seeded run on a tiny dataset gives a recorded value. See
+    the [safety net](howto/refactoring.md#step-2-add-a-safety-net) in the refactoring guide.
 
 Time is precious, so match the effort to the context:
 
