@@ -161,7 +161,5 @@ See [Understanding Coding Agents](../coding-agents/understanding_coding_agents.m
     (book): one of the most accessible books on becoming a better developer
 - [Technical Debt Quadrant](https://martinfowler.com/bliki/TechnicalDebtQuadrant.html)
     (Martin Fowler): deliberate and accidental debt, prudent and reckless
-- [Designing Data-Intensive Applications](https://www.oreilly.com/library/view/designing-data-intensive-applications/9781491903063/)
-    (book)
 - [My MLOps journey](https://www.the-odd-dataguy.com/en/blog/2023/03/05/my_mlops_journey/#crafting-the-future-joining-an-ml-platform-team):
-    production machine learning at Ubisoft
+    what production machine learning adds on top of code quality, at Ubisoft

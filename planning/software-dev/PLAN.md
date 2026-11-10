@@ -41,7 +41,8 @@ The index states these up front as admonitions, like the coding-agents "Our appr
     - Code as titled `Bad` / `Better` blocks. Reference content as tables.
     - Concrete research examples (data loading, training, configs, geospatial pitfalls).
     - Self-check questions where they help (as in "Questions to ask regularly").
-    - Per-page "Further reading" with the deck links, instead of merging them into `python_programming_resources.md`.
+    - Per-page "Further reading" with external resources, instead of merging them into `python_programming_resources.md`.
+        Deck links are not published, and the index has no "read before the talks" note: the section stands on its own.
     - Gerund filenames and titles without "How to" (as in `working_with_coding_agents.md`), except in `howto/`.
 - Tutorial and how-to pages live in a `howto/` subsection, as in `clusters/howto/`: own `index.md`
     titled "How-to and guides" with `<!-- subpages -->`, page titles starting with "How to".
@@ -91,7 +92,7 @@ P1, P2: *How to write good code* parts 1 and 2. T: *Tests, Refactoring and Speci
 
 | Order | File                           | Type        | Content (source slides)                                                                                                                                                                                                 |
 | ----- | ------------------------------ | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0     | `index.md`                     | Index       | Audience, scope, "read before the talks" note, "Our approach" admonitions, page list                                                                                                                                    |
+| 0     | `index.md`                     | Index       | Audience, scope, "Our approach" admonitions, page list                                                                                                                                                                  |
 | 1     | `why_code_quality_matters.md`  | Explanation | Code as scientific protocol, research debt, cost of bad code, quality vs production code, the scientist-developer (P1 s4-9)                                                                                             |
 | 2     | `writing_readable_code.md`     | Explanation | Cognitive load: readability, complexity (`if/elif` dispatch to mapping, fail early), discoverability (dataclasses, Pydantic, type hints) (P1 s15-19)                                                                    |
 | 3     | `designing_for_change.md`      | Explanation | Design for uncertainty, SOLID with data loading and training examples, coupling, composition over inheritance, dependency injection, specifications as contracts, trade-offs (P1 s10-14, P2 s28, T s9, s28-29)          |

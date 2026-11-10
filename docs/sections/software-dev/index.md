@@ -1,6 +1,6 @@
 # Writing Good Code
 
-Software engineering practices for research code: design, readability, testing, refactoring
+Software engineering practices for research code: readability, design, testing, refactoring
 and review.
 
 **Yes, these recommendations are subjective** - They are tailored to the needs of our lab's projects.
