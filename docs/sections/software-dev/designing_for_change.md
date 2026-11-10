@@ -235,8 +235,7 @@ It makes each SOLID principle easy to follow:
         model=UNet(in_channels=4, num_classes=10),
         preprocessing=CloudMasking(),  # Hide cloudy pixels from the loss
         logger=CsvLogger(path=Path("logs/metrics.csv")),
-        metric=MeanIoU(),  # Segmentation score: overlap between 
-                           # predicted and true classes
+        metric=MeanIoU(),  # Overlap between predicted and true classes
     )
     ```
 
@@ -307,7 +306,9 @@ one component promises and the others rely on: shape, order, type, units.
         """
         with rasterio.open(path) as src:
             if src.count != len(BANDS):
-                raise ValueError(f"{path}: expected {len(BANDS)} bands, got {src.count}")
+                raise ValueError(
+                    f"{path}: expected {len(BANDS)} bands, got {src.count}"
+                )
             return src.read().astype(np.float32)
 
 

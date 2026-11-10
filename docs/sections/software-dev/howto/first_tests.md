@@ -55,10 +55,12 @@ Create `src/core/preprocessing.py`, with two functions:
 ```python title="src/core/preprocessing.py"
 from pathlib import Path
 
+
 def read_data(input_path: Path) -> list[float]:
     """Read and prepare values"""
     values = [float(line) for line in input_path.read_text().splitlines()]
     return values
+
 
 def normalize(values: list[float]) -> list[float]:
     """Scales values to the range 0 to 1."""
@@ -67,11 +69,12 @@ def normalize(values: list[float]) -> list[float]:
     low = min(values)
     high = max(values)
     return [(value - low) / (high - low) for value in values]
-    
+
+
 def prepare_dataset(input_path: Path, output_path: Path) -> None:
     """Prepare the dataset by normalizing values.
-    
-    Example that represents a function that could import, orchestrate 
+
+    Example that represents a function that could import, orchestrate
     and execute multiple functions from across your project."""
     values = read_data(input_path)
     normalized = normalize(values=values)
