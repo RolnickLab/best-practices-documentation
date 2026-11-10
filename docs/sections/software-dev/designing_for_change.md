@@ -250,6 +250,86 @@ several classes implement.
 Used as an interface, inheritance acts as a behavior and structure enforcer. The
 [Bridge](patterns/bridge.md) pattern applies the same idea to whole families of classes.
 
+## Specify the contract between components
+
+An interface fixes method names and types, not what the data means. A **contract** states what
+one component promises and the others rely on: shape, order, type, units.
+
+=== "Bad"
+
+    ```python
+    from pathlib import Path
+
+    import numpy as np
+    import rasterio
+
+
+    def load_tile(path: Path) -> np.ndarray:
+        with rasterio.open(path) as src:
+            return src.read()
+
+
+    def compute_ndvi(tile: np.ndarray) -> np.ndarray:
+        red, nir = tile[2], tile[3]
+        return (nir - red) / (nir + red)
+    ```
+
+    `compute_ndvi()` relies on three things that `load_tile()` never states:
+
+    - Bands come first, as in `(bands, rows, columns)`.
+    - Red and near-infrared are bands 2 and 3.
+    - Values are floats. Most rasters store integers, and with integers `nir - red` wraps
+        around instead of going negative: an NDVI of 12.9 instead of -0.2.
+
+    Change any of them, in the file or in `load_tile()`, and `compute_ndvi()` still runs, with
+    wrong results.
+
+=== "Better"
+
+    ```python
+    from pathlib import Path
+
+    import numpy as np
+    import numpy.typing as npt
+    import rasterio
+
+    BANDS = ("blue", "green", "red", "nir")  # Band order in every tile
+
+
+    def load_tile(path: Path) -> npt.NDArray[np.float32]:
+        """Loads a raster tile.
+
+        Returns:
+            Array shaped (bands, rows, columns), with the bands in `BANDS` order.
+
+        Raises:
+            ValueError: If the file does not have one band per entry in `BANDS`.
+        """
+        with rasterio.open(path) as src:
+            if src.count != len(BANDS):
+                raise ValueError(f"{path}: expected {len(BANDS)} bands, got {src.count}")
+            return src.read().astype(np.float32)
+
+
+    def compute_ndvi(tile: npt.NDArray[np.float32]) -> npt.NDArray[np.float32]:
+        """Computes NDVI from a tile returned by `load_tile()`."""
+        red = tile[BANDS.index("red")]
+        nir = tile[BANDS.index("nir")]
+        return (nir - red) / (nir + red)
+    ```
+
+    The contract is now written down, in one place:
+
+    - **Type hints:** the values are `float32`.
+    - **Docstring and `BANDS`:** the shape and the band order, used by both functions.
+    - **Check at the boundary:** a file that breaks the contract stops the run before any
+        computation.
+
+______________________________________________________________________
+
+Write the contract before the implementation: components that agree on one can be written,
+tested and replaced separately.
+
 ## Principles, not rules
 
 Clean code is not a religion. Every principle on this page is a trade-off:
@@ -264,6 +344,8 @@ Clean code is not a religion. Every principle on this page is a trade-off:
     - To add a new dataset or model, how many files do you have to edit?
     - Can you run your training function on a tiny model and dataset, without editing it?
     - Which of your classes would you describe with "and" ("loads the data **and** trains")?
+    - Could someone call your data loading function correctly from its signature and docstring
+        alone?
 
 ## With coding agents
 
@@ -280,8 +362,10 @@ Clean code is not a religion. Every principle on this page is a trade-off:
 - **Specifications keep agents consistent, if you iterate.** Spec-driven development hands the
     agent a detailed specification before any code is written. Written all up front, it becomes
     waterfall development in disguise: it assumes you know every requirement of a feature you
-    do not yet know how to build. Refine the specification step by step, and only specify what
-    you understand (context, domain, libraries). Otherwise, the specification does not describe
+    do not yet know how to build. Start with the
+    [contracts between components](#specify-the-contract-between-components), refine the
+    specification step by step, and only specify what you understand (context, domain,
+    libraries). Otherwise, the specification does not describe
     what you need, and the implementation hides problems that surface near the deadline.
 
 See [Working with Coding Agents](../coding-agents/working_with_coding_agents.md).
