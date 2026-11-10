@@ -30,7 +30,8 @@ The index states these up front as admonitions, like the coding-agents "Our appr
 ## Decisions
 
 - New topic section `docs/sections/software-dev/`, one Diátaxis type per page (as in `planning/archive/doc-restructure`).
-- Nav: explicit page list in `docs/SUMMARY.md`, after Python Development. Reading order is a learning path.
+- Nav: explicit page list in `docs/SUMMARY.md`, after Python Development. Reading order is a learning path: readability before design, and testing and refactoring before
+    patterns. Refactoring depends on tests, not on patterns, and patterns are the most optional content.
 - Flow and tone match `docs/sections/coding-agents/` (the pages, which drifted from its plan):
     - Front matter `description:` as a short lowercase fragment, used by the `<!-- subpages -->` hook.
     - Index: short scope paragraph, "subjective recommendations" framing, "Our approach" admonitions, page list.
@@ -92,26 +93,24 @@ P1, P2: *How to write good code* parts 1 and 2. T: *Tests, Refactoring and Speci
 | ----- | ------------------------------ | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 0     | `index.md`                     | Index       | Audience, scope, "read before the talks" note, "Our approach" admonitions, page list                                                                                                                                    |
 | 1     | `why_code_quality_matters.md`  | Explanation | Code as scientific protocol, research debt, cost of bad code, quality vs production code, the scientist-developer (P1 s4-9)                                                                                             |
-| 2     | `designing_for_change.md`      | Explanation | Design for uncertainty, SOLID with data loading and training examples, coupling, composition over inheritance, dependency injection, specifications as contracts, trade-offs (P1 s10-14, P2 s28, T s9, s28-29)          |
-| 3     | `writing_readable_code.md`     | Explanation | Cognitive load: readability, complexity (`if/elif` dispatch to mapping, fail early), discoverability (dataclasses, Pydantic, type hints) (P1 s15-19)                                                                    |
-| 4     | `design_patterns.md`           | Explanation | What a pattern is, procedural vs functional vs OOP, the 3 pattern families, patterns in practice, anti-patterns and smells, golden hammer, good enough (P2 s7-10, s27-30)                                               |
-| 5     | `patterns/`                    | Reference   | `index.md` (summary table), `strategy.md`, `bridge.md`, `pipeline.md`, `factory.md`. Per pattern: problem, solution, ML example, when not to use (P2 s11-26)                                                            |
-| 6     | `testing_research_code.md`     | Explanation | Why ML code needs tests, tests vs validation, what to test (research vs application context), manual, unit and integration tests (T s4-15, s17-18)                                                                      |
-| 6.5   | `refactoring_research_code.md` | Explanation | Refactor vs rewrite, why, when (and when not), how to refactor safely, techniques table linking the other pages (T s19-23). Split from `howto/refactoring.md`                                                           |
-| 7     | `howto/index.md`               | Index       | "How-to and guides", page list                                                                                                                                                                                          |
-| 7.1   | `howto/first_tests.md`         | Tutorial    | "How to Write Your First Tests": add `pytest` to a lab-template project, one unit test, one failure test, one integration test on a tiny dataset (T s13, s16). Mostly new writing                                       |
-| 7.2   | `howto/refactoring.md`         | How-to      | "How to Refactor Research Code": worked example only, `DataProcessorAndTrainer` to `preprocess`, `ModelTrainer`, `Experiment`, in small tested steps, ending with Before/After tabs (T s24-25). ClimateSet case dropped |
-| 7.3   | `howto/code_review.md`         | How-to      | "How to Get Your Code Reviewed": automated pre-review (link templates and pre-commit), small PRs, asking for and giving review (P1 s20-22)                                                                              |
+| 2     | `writing_readable_code.md`     | Explanation | Cognitive load: readability, complexity (`if/elif` dispatch to mapping, fail early), discoverability (dataclasses, Pydantic, type hints) (P1 s15-19)                                                                    |
+| 3     | `designing_for_change.md`      | Explanation | Design for uncertainty, SOLID with data loading and training examples, coupling, composition over inheritance, dependency injection, specifications as contracts, trade-offs (P1 s10-14, P2 s28, T s9, s28-29)          |
+| 4     | `testing_research_code.md`     | Explanation | Why ML code needs tests, tests vs validation, what to test (research vs application context), manual, unit and integration tests (T s4-15, s17-18)                                                                      |
+| 5     | `refactoring_research_code.md` | Explanation | Refactor vs rewrite, why, when (and when not), how to refactor safely, techniques table linking the other pages (T s19-23). Split from `howto/refactoring.md`                                                           |
+| 6     | `design_patterns.md`           | Explanation | What a pattern is, procedural vs functional vs OOP, the 3 pattern families, patterns in practice, anti-patterns and smells, golden hammer, good enough (P2 s7-10, s27-30)                                               |
+| 7     | `patterns/`                    | Reference   | `index.md` (summary table), `strategy.md`, `bridge.md`, `pipeline.md`, `factory.md`. Per pattern: problem, solution, ML example, when not to use (P2 s11-26)                                                            |
+| 8     | `howto/index.md`               | Index       | "How-to and guides", page list                                                                                                                                                                                          |
+| 8.1   | `howto/first_tests.md`         | Tutorial    | "How to Write Your First Tests": add `pytest` to a lab-template project, one unit test, one failure test, one integration test on a tiny dataset (T s13, s16). Mostly new writing                                       |
+| 8.2   | `howto/refactoring.md`         | How-to      | "How to Refactor Research Code": worked example only, `DataProcessorAndTrainer` to `preprocess`, `ModelTrainer`, `Experiment`, in small tested steps, ending with Before/After tabs (T s24-25). ClimateSet case dropped |
+| 8.3   | `howto/code_review.md`         | How-to      | "How to Get Your Code Reviewed": automated pre-review (link templates and pre-commit), small PRs, asking for and giving review (P1 s20-22)                                                                              |
 
 Nav, in `docs/SUMMARY.md` after Python Development:
 
 ```markdown
     - [🛠️ Writing Good Code](sections/software-dev/index.md)
         - [Why Code Quality Matters](sections/software-dev/why_code_quality_matters.md)
-        - ...pages 2 to 4
+        - ...pages 2 to 6
         - [Pattern Catalog](sections/software-dev/patterns/index.md), with one child page per pattern
-        - [Testing Research Code](sections/software-dev/testing_research_code.md)
-        - [Refactoring Research Code](sections/software-dev/refactoring_research_code.md)
         - [How-to and guides](sections/software-dev/howto/index.md)
             - [How to Write Your First Tests](sections/software-dev/howto/first_tests.md)
             - [How to Refactor Research Code](sections/software-dev/howto/refactoring.md)
@@ -124,11 +123,11 @@ superseded by `coding-agents/`.
 ## Phases (one commit each, review between)
 
 1. This plan, both `index.md` files, empty page stubs with front matter and titles, `SUMMARY.md` entry. Check `properdocs build`.
-2. Pages 1-3 (why, designing for change, readability).
-    2b. Add the coding agents content to `index.md` and pages 1-3.
-3. Pages 4-5 (patterns).
-4. Pages 6 and 7.1 (testing).
-5. Pages 7.2-7.3 (refactoring, review), cross-links from Home and `python_programming_resources.md`, `CHANGES.md`.
+2. Why, designing for change and readability pages.
+    2b. Add the coding agents content to `index.md` and these three pages.
+3. Design patterns and pattern catalog.
+4. Testing and `howto/first_tests.md`.
+5. `howto/refactoring.md` and `howto/code_review.md`, cross-links from Home and `python_programming_resources.md`, `CHANGES.md`.
 
 ## Follow-ups
 
