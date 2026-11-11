@@ -23,3 +23,64 @@
   padding: 0.2rem 0.4rem;
   font-weight: 700;
 }
+
+/* Material draws h1 and h2 at a light weight (300): bold them so sections stand out on long
+   pages. h2 also gets a GitHub-style rule underneath, in a theme color for light and dark. */
+.md-typeset h1,
+.md-typeset h2 {
+  font-weight: 700;
+}
+.md-typeset h2 {
+  padding-bottom: 0.3em;
+  border-bottom: 2px solid var(--md-default-fg-color--lightest);
+}
+
+/* Hand-drawn SVG line charts, inlined in the page so they follow the light and dark themes.
+   Series colors: reference data-viz palette, slots 1 and 2, stepped for each surface. */
+.line-chart {
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+}
+[data-md-color-scheme="slate"] .line-chart {
+  --series-1: #3987e5;
+  --series-2: #d95926;
+}
+/* Material sizes figures to their content, and an SVG without a width falls back to 300px:
+   give the figure an explicit width, full width on phones. */
+.md-typeset .line-chart {
+  width: 70%;
+}
+@media screen and (max-width: 44.9375em) {
+  .md-typeset .line-chart {
+    width: 100%;
+  }
+}
+.line-chart svg {
+  width: 100%;
+  height: auto;
+}
+.line-chart polyline {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.line-chart .series-1 {
+  stroke: var(--series-1);
+}
+.line-chart .series-2 {
+  stroke: var(--series-2);
+}
+.line-chart .baseline {
+  stroke: var(--md-default-fg-color--lighter);
+  stroke-width: 1;
+}
+.line-chart text {
+  fill: var(--md-default-fg-color);
+  font-size: 19px;
+}
+.line-chart .axis-label {
+  fill: var(--md-default-fg-color--light);
+  font-size: 19px;
+  font-weight: 700;
+}
