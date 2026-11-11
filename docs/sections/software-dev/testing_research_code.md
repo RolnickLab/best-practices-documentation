@@ -13,11 +13,11 @@ Here's a short guide on why research code needs tests, what to test, and how muc
 
 You may have heard these reasons to skip tests in ML projects:
 
-| You may hear                                 | In practice                                                                                                |
-| -------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| ***"Research code is disposable"***          | It rarely is. It produces your results, and often becomes the base of your next project.                   |
-| ***"ML is too complex to test"***            | You do not test what the model learns. You test the code around it: data loading, transformations, shapes. |
-| ***"We're not doing software development"*** | Yes, you are! You write software that produces your scientific results.                                    |
+| You may hear                                 | In practice                                                                                              |
+| -------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| ***"Research code is disposable"***          | It rarely is. It produces your results, and often becomes the base of your next project.                 |
+| ***"ML is too complex to test"***            | Don't try to test what the model learns. Test the code around it: data loading, transformations, shapes. |
+| ***"We're not doing software development"*** | Yes, you are! You write software that produces your scientific results.                                  |
 
 A training pipeline can quickly feel like a [Rube Goldberg machine](https://en.wikipedia.org/wiki/Rube_Goldberg_machine).
 Resetting and rerunning the whole machine after every change is a waste of time.
@@ -70,10 +70,10 @@ Tests are not runtime checks, and you need both:
 
 ## What to test in ML code
 
-**You are not testing the trained model.** Checking its accuracy is evaluation, part of your
+**You are not testing the trained model.** Checking its accuracy is evaluation - part of your
 research. Testing model behavior (robustness, invariance) is usually only important for applied use cases and production systems.
 
-You are testing the code that produces the model:
+What you want to be testing is the code that produces the model:
 
 - **Data ingestion**: files load, with the expected bands, types and coordinates.
 - **Data transformations**: normalization, augmentation, patch extraction.
@@ -94,8 +94,8 @@ Time is precious, so match the effort to the context:
 
 !!! info "Questions to ask yourself"
 
-    - If your preprocessing silently produced wrong values, how long would it take until you noticed?
-    - Before running your last big job, how did you check that the pipeline worked as expected?
+    - If your code silently produced wrong values, how long would it take until you noticed?
+    - Before running your training script, how did you validate that the pipeline worked as expected?
     - Which behaviors of your code are not allowed to change? How do you protect them?
 
 ## Kinds of tests
@@ -121,9 +121,9 @@ Time is precious, so match the effort to the context:
 
     - Quick to run and the easiest to write.
 
-    - Do not check that the components work together.
+    - Does not check that the components work together.
 
-    - More fragile to bigger changes in your code base.
+    - More fragile to bigger changes in your codebase.
 
 - :material-link-variant:{ .lg .middle } **Integration tests**
 
@@ -135,7 +135,7 @@ Time is precious, so match the effort to the context:
 
     - Slower and harder to write.
 
-    - More robust, and check that the codebase works as a whole.
+    - More robust, and checks that the codebase works as a whole.
 
 </div>
 
@@ -148,14 +148,16 @@ To make manual tests faster:
 **One integration test that runs the whole pipeline on a tiny dataset covers most of your
 codebase.** A single, well-designed integration test is often the most useful test in a research project.
 
-Coverage tools report which lines your tests run. A high coverage does not mean your tests are good.
+### Coverage
+
+A high test coverage does not mean your tests are good.
 
 !!! warning "Coverage is not quality"
 
     Having good test coverage does not guarantee your code will be free of bugs or failures.
     Tests are only as good as their quality.
 
-    You need to anticipate where, how and why your code base might fail in order to
+    You need to anticipate where, how and why your codebase might fail in order to
     create good tests.
 
 ## Write code you can test
@@ -176,7 +178,7 @@ The principles from [Designing for Change](designing_for_change.md) make code te
     function that receives its model and data can be tested with a tiny model and a few
     samples.
 
-As you write code, think about how you will test it. The worked example in
+As you write code, think about how you will test it. The example in
 [How to Refactor Research Code](howto/refactoring.md) turns this `train()` function into testable
 components.
 

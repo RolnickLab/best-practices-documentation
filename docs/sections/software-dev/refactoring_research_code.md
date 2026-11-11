@@ -61,10 +61,9 @@ Refactor for a reason, such as:
     functions, growing `if/elif` chains.
 
 If the problem is critical, refactor now. Otherwise, refactor when a new feature touches the same
-code: leave it a bit better than you found it.
+code: leave code in a better state than you found it.
 
-Do not refactor code you are about to delete, or exploration code that led nowhere. Working code
-that nobody needs to change can stay as it is.
+**Do not** refactor code you are about to delete, or exploration code that led nowhere. If it ain't broke, don't fix it.
 
 ## How to refactor safely
 
@@ -73,9 +72,9 @@ that nobody needs to change can stay as it is.
     from the outside, so they keep working while the inside changes. See
     [Testing Research Code](testing_research_code.md).
 2. **Change one thing at a time.** After each change, run the tests, and commit if they pass. If
-    the next change goes wrong, you can go back.
-3. **Do not mix refactoring with new behavior.** Refactor first, commit, then add the feature or
-    fix the bug. When a test fails, you know which of the two caused it.
+    the next change goes wrong, it will be easier to revert it.
+3. **Do not mix refactoring with new behavior.** Refactor first, commit, then add the new feature or
+    fix the bug. When a test fails, you'll have a better idea what caused it.
 
 The common techniques:
 
@@ -92,8 +91,8 @@ For a step-by-step example, see [How to Refactor Research Code](howto/refactorin
 !!! info "Questions to ask yourself"
 
     - Which part of your code do you avoid touching? Why?
-    - When you last changed your code, how did you know it still worked?
-    - Would your next feature be easier to add after a refactor?
+    - When you last modified your codebase, how did you know it still worked?
+    - Are you dreading adding new features to your project because of the amount of work needed?
 
 ## With coding agents
 
@@ -101,7 +100,7 @@ For a step-by-step example, see [How to Refactor Research Code](howto/refactorin
     first: the agent checks its changes against them. See
     [What to Delegate to Coding Agents](../coding-agents/what_to_delegate.md).
 - **Plan first, then work in small steps.** Ask the agent for a plan, review it, then have it
-    apply one step at a time, with the tests run after each. See
+    implement one step at a time, with the tests run after each step. See
     [Plan first, then work in small steps](../coding-agents/working_with_coding_agents.md#step-4-plan-first-then-work-in-small-steps).
 - **A refactor must not change behavior.** Check that the agent did not edit a test to make it
     pass, and that the diff does not sneak in new features.

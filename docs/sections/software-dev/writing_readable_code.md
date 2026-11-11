@@ -4,8 +4,7 @@ description: lower the cognitive load of your code with readability, simple logi
 
 # Writing Readable Code
 
-You read code far more often than you write it. Good code keeps the **cognitive load** low:
-the effort needed to understand it. Three things lower it:
+Good code keeps the **cognitive load** low, and so, good code promotes:
 
 - **Readability:** the code is easy to read.
 - **Low complexity:** the logic is easy to follow.
@@ -50,7 +49,7 @@ def process(data, _val, *args, **kwargs):
     return result
 ```
 
-Neither can its author, a month later. Its problems:
+Neither can its author, a month later. The problems:
 
 - **Names say nothing:** `process`, `inner`, `L`, `_val`, `args[0]`.
 - **Ten levels of nesting:** you must hold every condition in your head at once.
@@ -60,16 +59,16 @@ Neither can its author, a month later. Its problems:
 - **`eval`** to multiply two numbers: slow, and a security risk.
 - **Dead code:** `* 1` and `if mapping["count"] > 0` change nothing.
 
-To fix it:
+How to fix it:
 
 - Name things after what they mean in your domain (`threshold`, `scores`), not their type.
 - Keep nesting shallow: return or `continue` early instead of wrapping everything in `if`.
 - Pass state in and return results, instead of using globals.
 - Catch only the exceptions you expect and can handle.
 
-Linters such as `ruff` flag several of these for you, once you enable rules beyond the defaults
-(for example `B`, `S` and `C90`). See
-[How to Get Your Code Reviewed](howto/code_review.md).
+Linters such as `ruff` flag several of these for you, but only if you use the updated defaults (`F`, `E`, `B`, `UP`, `RUF`, as of version `0.16.0`), and extend them with optional ones (`PL`, `C90`, `I`, `W`) [Ruff's rules](https://docs.astral.sh/ruff/rules/).
+
+See [How to Get Your Code Reviewed](howto/code_review.md#step-1-let-the-tools-do-the-first-review) for next steps on how to use linters.
 
 ## 2. Complexity
 
@@ -266,7 +265,7 @@ improves on the previous one:
         `models/__init__.py`.
 
     Use a registry when per-model code grows or models are spread across modules. For a handful
-    of models with a few arguments each, the dict is simpler.
+    of models with a few arguments each, the `dict` is simpler.
 
 ______________________________________________________________________
 

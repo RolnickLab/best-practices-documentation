@@ -5,12 +5,13 @@ description: automated checks, pull requests and peer review.
 # How to Get Your Code Reviewed
 
 Review by a more experienced developer or researcher is the fastest way to learn to write good
-code. This guide shows how to prepare your code for review, ask for one, and give one.
+code.
 
 ## Step 1: Let the tools do the first review
 
-Linters and formatters are not there to make your code pretty. They are the first review, run
-as you write:
+Linters and formatters are not there just to make your code pretty.
+
+They are the first layer in any review, and you can run them for every line of code you write:
 
 - **Formatters** make all the code look the same, so readers focus on what it does.
 - **Linters** flag common mistakes and complexity: unused variables, bare `except`, functions

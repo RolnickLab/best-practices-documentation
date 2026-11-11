@@ -115,7 +115,7 @@ record the value again. New to tests? See [How to Write Your First Tests](first_
 ## Step 3: Refactor in small steps
 
 Change one thing at a time. After each change, run the tests, and commit if they pass: if the
-next change goes wrong, you can go back.
+next change breaks something, it will be easier to revert.
 
 ### Extract the data preparation
 
@@ -199,9 +199,14 @@ class ModelTrainer:
 - `ModelTrainer` works with any model, loss and optimizer: this is
     [dependency injection](../designing_for_change.md#inject-dependencies-in-as-arguments).
 - Training and evaluation are separate methods, each with one job.
-- Each method sets the model's mode, with `train()` or `eval()`. Dropout and batch norm behave
-    differently in each mode, so a model that uses them evaluates correctly. `nn.Linear` has
-    neither, so the result does not change.
+- Each method puts the model in the right mode: `self.model.train()` before training,
+    `self.model.eval()` before evaluating. Layers such as dropout and batch norm behave
+    differently in each mode.
+    - Yes, this is introducing a new behavior too, you caught me!
+        The original code never set the mode, so this is new behavior,
+        [which you shouldn't do at the same time](../refactoring_research_code.md#how-to-refactor-safely).
+    - Here, `nn.Linear` behaves the same in both modes, so the test loss does not change.
+        In your own code, make it a separate commit.
 - The number of epochs is now an argument, instead of a number hidden in the loop.
 
 The safety net still passes.

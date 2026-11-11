@@ -33,7 +33,7 @@ an integral part of the results:
 
 This is why ***"cleaning up the code after the submission"*** is a bad idea.
 
-The cleaned or refactored code base could introduce changes to how your project works
+The cleaned or refactored codebase could introduce changes to how your project works
 internally, and ultimately affect your results (or worse, stop working altogether!).
 
 Write it cleanly from the start, keep it clean and use tests to make sure your project
@@ -42,7 +42,7 @@ still works and behaves the way you expect it to.
 !!! info "Questions to ask yourself"
 
     - Could a collaborator rerun your main experiment from your README alone?
-    - Could you reuse your code base, without a major refactor, as a component in your new project?
+    - Could you reuse your codebase, without a major refactor, as a component in your new project?
     - If you make a change in your project, how do you know your results didn't change?
 
 ## The costs of bad code

@@ -12,7 +12,7 @@ execution: swapping a model or optimizer does not touch the training code.
 
 ## Simple factory
 
-A dict maps each name to what it creates, and a function checks the name and creates it. The
+A `dict` maps each name to what it creates, and a function checks the name and creates it. The
 `load_model` function in [Writing Readable Code](../writing_readable_code.md#2-complexity) is one.
 The same for optimizers:
 

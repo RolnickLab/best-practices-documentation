@@ -17,12 +17,10 @@ The goal is simple: **a change in one place should not force changes everywhere 
 
 ## SOLID, applied to an ML project
 
-SOLID is a set of five design principles. Here is what they mean for ML projects.
-
 | Principle                 | Means                                                         | In an ML project                                                                      |
 | ------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
 | **S**ingle responsibility | A class or function has one job                               | A data loading class only loads data. It does not also train the model.               |
-| **O**pen-closed           | Open for extension, closed for modification                   | A new data source means adding a class, not editing an existing one.                  |
+| **O**pen-closed           | Open for extension, closed for modification                   | A new data source means adding a class (or function), not editing an existing one.    |
 | **L**iskov substitution   | Implementations of an interface are swappable                 | Any data loading class works with any training class. PyTorch relies on this heavily. |
 | **I**nterface segregation | Small interfaces: no class depends on methods it does not use | A data source implements `load()`, not also `save()` and `plot()` it never needs.     |
 | **D**ependency inversion  | Depend on abstractions, not on details                        | The training class uses a data loader, but does not care how the data is loaded.      |
@@ -273,8 +271,8 @@ one component promises and the others rely on: shape, order, type, units.
 
     - Bands come first, as in `(bands, rows, columns)`.
     - Red and near-infrared are bands 2 and 3.
-    - Values are floats. Most rasters store integers, and with integers `nir - red` wraps
-        around instead of going negative: an NDVI of 12.9 instead of -0.2.
+    - Values are floats. `load_tile()` returns whatever type the file stores, often integers for satellite imagery,
+        and the NDVI formula silently gives wrong results on those.
 
     Change any of them, in the file or in `load_tile()`, and `compute_ndvi()` still runs, with
     wrong results.
@@ -353,7 +351,7 @@ Clean code is not a religion. Every principle on this page is a trade-off:
 - **Decoupled code makes for smaller, scoped tasks.** "Add a `ParquetSource`" in our
     "Better" example is a single new class to create: an agent can do it quickly and you
     can review easily. In strongly coupled code, the same feature might interact with a
-    larger portion of the code base, making changes both more complex and riskier.
+    larger portion of the codebase, making changes both more complex and riskier.
 - **Architecture stays your job.** Agents solve the problem in front of them, not the structural
     one behind it, and rarely anticipate the next phase of the project.
 - **Specifications keep agents consistent, if you iterate.** Spec-driven development hands the

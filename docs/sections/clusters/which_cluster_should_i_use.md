@@ -19,7 +19,7 @@ The Mila cluster is hosted in the province of Quebec. It is mainly aimed for reg
 - [Official description of the Mila cluster](https://docs.mila.quebec/technical_reference/clusters/mila/)
 - [How to use the Mila cluster](https://docs.mila.quebec/getting_started/my_first_job/)
 
-The Mila cluster, jobs can preempt each other according to priority. To read more about it, consult the [preemption documentation here](https://docs.mila.quebec/technical_reference/general_theory/multigpu/?h=preem#handling-preemption). It is therefore strongly recommended to [implement checkpointing in your code base](https://docs.mila.quebec/examples/good_practices/checkpointing/).
+The Mila cluster, jobs can preempt each other according to priority. To read more about it, consult the [preemption documentation here](https://docs.mila.quebec/technical_reference/general_theory/multigpu/?h=preem#handling-preemption). It is therefore strongly recommended to [implement checkpointing in your codebase](https://docs.mila.quebec/examples/good_practices/checkpointing/).
 
 ![image](../../img/mila_cluster_pros_and_cons.png){width="671" height="372"}
 
