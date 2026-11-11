@@ -65,7 +65,7 @@ markdown_extensions:
 
 extra:
   # Shown in the header next to the repo link, kept in sync by bump-my-version
-  app_version: 2026.10.0
+  app_version: 2026.11.0
 
 extra_css:
   - css/extra.css
