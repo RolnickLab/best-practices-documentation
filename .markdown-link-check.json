@@ -38,6 +38,12 @@
     },
     {
       "pattern": "https://info.figshare.com"
+    },
+    {
+      "pattern": "https://stackoverflow.com"
+    },
+    {
+      "pattern": "https://medium.com"
     }
   ]
 }

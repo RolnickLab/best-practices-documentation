@@ -172,7 +172,8 @@ Add this configuration to `~/.config/uv/uv.toml` on DRAC, not to your project's
 ```toml
 python-preference = "system"
 
-# Consider DRAC and PyPI versions and use the best match for the requested version.
+# Consider DRAC and PyPI versions and use the best match for the requested
+# version.
 # In a tie, choose the DRAC wheel. Other strategies:
 # https://docs.astral.sh/uv/reference/settings/#index-strategy
 index-strategy = "unsafe-best-match"

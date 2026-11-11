@@ -79,9 +79,10 @@ Alternatively, you can also use `poetry`'s experimental python management featur
 (Requires `poetry >= 2.1.1`):
 
 ```shell
-# This makes poetry use a local .venv environment instead of a centrally managed one
-# Optional, but recommended for simple projects to keep things simpler and local, 
-# particularly for env activation and management. 
+# This makes poetry use a local .venv environment,
+# instead of a centrally managed one.
+# Optional, but recommended for simple projects to keep things simpler and
+# local, particularly for env activation and management.
 # It will create a 'poetry.toml' file that is already ignored by git.
 poetry config virtualenvs.in-project true --local
 

@@ -10,7 +10,7 @@ _All videos linked on this page are from the [ArjanCodes](https://www.youtube.co
 
 1. [Manage your project with uv](pkg_uv.md): the lab's default tool for environments and dependencies
 2. [Fullstack Deep Learning course](https://fullstackdeeplearning.com/course/2022/): the full lifecycle of an ML project, beyond model training
-3. [Getting started with tests](https://realpython.com/pytest-python-testing/): write your first tests with `pytest`
+3. [How to Write Your First Tests](../software-dev/howto/first_tests.md): write your first tests with `pytest`
 4. [Learn Git Branching](https://learngitbranching.js.org/): interactive exercises for branching, merging and rebasing
 5. [Your new best friend - How to use a debugger](https://www.youtube.com/watch?v=XmpIBsnc3xU)
 
@@ -91,6 +91,7 @@ Projects started from the [lab-uv-template](../templates/template_basic.md) get 
 
 ## Writing better code
 
+- [Writing Good Code](../software-dev/index.md): the lab's guide to design, readability, design patterns, testing, refactoring and code review
 - Design patterns
     - [Python-Patterns.guide](https://python-patterns.guide/): classic patterns, and which ones Python makes unnecessary
     - [Refactoring Guru](https://refactoring.guru/design-patterns/python): illustrated catalog with Python examples
@@ -120,6 +121,7 @@ Projects started from the [lab-uv-template](../templates/template_basic.md) get 
 
 ## Testing
 
+- [Testing Research Code](../software-dev/testing_research_code.md): why and what to test in ML projects
 - [Getting started with tests](https://realpython.com/pytest-python-testing/): Intro to `pytest`
 - [Tests in an ML context](https://fullstackdeeplearning.com/course/2022/lecture-3-troubleshooting-and-testing/): testing data, models and training code
 - [Software testing theory](https://www.youtube.com/watch?v=K47pr6lPxsA) (video): testing concepts, and a few less obvious techniques

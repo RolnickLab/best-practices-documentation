@@ -68,11 +68,16 @@ source $SLURM_TMPDIR/.venv/bin/activate
 
 # Install from the uv cache. Change the path below to your repository.
 cd ~/git-repositories/test-uv && \
-    UV_PROJECT_ENVIRONMENT=$SLURM_TMPDIR/.venv uv sync --no-progress --link-mode=copy --offline
+    UV_PROJECT_ENVIRONMENT=$SLURM_TMPDIR/.venv uv sync \
+    --no-progress --link-mode=copy --offline
 
 # Test the installation
 python3 --version
-python3 -c "import torch; print(torch.cuda.is_available()); t = torch.rand(10, 10).cuda(); print(t.device)"
+python3 -c "
+import torch
+print(torch.cuda.is_available())
+print(torch.rand(10, 10).cuda().device)
+"
 ```
 
 Known issues:
@@ -119,7 +124,8 @@ cp $REPO_DIR/venv.zip $SLURM_TMPDIR/venv.zip
 unzip -q $SLURM_TMPDIR/venv.zip -d $SLURM_TMPDIR/
 rm $SLURM_TMPDIR/venv.zip
 
-# Point the copied scripts to the new location (text files only, symlinks are skipped)
+# Point the copied scripts to the new location
+# (text files only, symlinks are skipped)
 grep -lI --directories=skip "$ORIGINAL_VENV" $SLURM_TMPDIR/.venv/bin/* \
     | xargs -r sed -i "s#$ORIGINAL_VENV#$SLURM_TMPDIR/.venv#g"
 source $SLURM_TMPDIR/.venv/bin/activate
@@ -132,7 +138,11 @@ fi
 
 # Test the installation
 python3 --version
-python3 -c "import torch; print(torch.cuda.is_available()); t = torch.rand(10, 10).cuda(); print(t.device)"
+python3 -c "
+import torch
+print(torch.cuda.is_available())
+print(torch.rand(10, 10).cuda().device)
+"
 ```
 
 !!! warning "Check the active environment"

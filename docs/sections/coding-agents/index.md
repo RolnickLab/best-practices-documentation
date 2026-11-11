@@ -30,7 +30,7 @@ We recommend that you:
 
 !!! warning "Be careful what you delegate to agents"
 
-    You can delegate things you understand very well, have already implemeted in different contexts, and/or are trivial enough that there is little value of doing it manually (eg. Matplotlib code).
+    You can delegate things you understand very well, have already implemented in different contexts, and/or are trivial enough that there is little value in doing it manually (for example, Matplotlib code).
 
 ## Pages in this section
 

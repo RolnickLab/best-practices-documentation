@@ -6,6 +6,11 @@ ______________________________________________________________________
 
 <!-- (New changes here in list form) -->
 
+- Add Writing Good Code section: code quality, designing for change, readable code, design patterns and a pattern catalog, testing and refactoring research code, and how-to guides for first tests, refactoring and code review
+- Bold page and section headings, with a rule under section headings
+- Link the new section from the Home and Python Resources pages
+- Restyle the Coding Agents pages with cards, tabs and callout boxes, and fix typos
+
 ## [2026.10.0](https://github.com/RolnickLab/best-practices-documentation/tree/2026.10.0) (2026-10-30)
 
 ______________________________________________________________________
