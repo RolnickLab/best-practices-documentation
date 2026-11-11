@@ -1,6 +1,6 @@
-# Review of `docs/sections/software-dev/` ("Writing Good Code")
+# Review of `../../../docs/sections/software-dev` ("Writing Good Code")
 
-**Scope:** Review of [docs/sections/software-dev/](../../docs/sections/software-dev/index.md) and [planning/software-dev/PLAN.md](../../planning/software-dev/PLAN.md) against the goal of introducing advanced software engineering practices to ML researchers.
+**Scope:** Review of [docs/sections/software-dev/](../../../docs/sections/software-dev/index.md) and [planning/software-dev/PLAN.md](PLAN.md) against the goal of introducing advanced software engineering practices to ML researchers.
 
 ______________________________________________________________________
 
@@ -21,7 +21,7 @@ ______________________________________________________________________
 
 ### 1.1. Bug in `load_model` ("Advanced" tab) in `writing_readable_code.md`
 
-In [writing_readable_code.md](../../docs/sections/software-dev/writing_readable_code.md#L247-L251):
+In [writing_readable_code.md](../../../docs/sections/software-dev/writing_readable_code.md#L247-L251):
 
 ```python
         if model_type not in MODEL_REGISTRY:
@@ -36,7 +36,7 @@ In [writing_readable_code.md](../../docs/sections/software-dev/writing_readable_
 
 ### 1.2. Accidental code fence around prose in `writing_readable_code.md`
 
-In [writing_readable_code.md](../../docs/sections/software-dev/writing_readable_code.md#L310-L315):
+In [writing_readable_code.md](../../../docs/sections/software-dev/writing_readable_code.md#L310-L315):
 
 ```markdown
 ______________________________________________________________________
@@ -54,7 +54,7 @@ before anything runs.
 
 ### 1.3. Inaccurate ML/PyTorch explanation in `patterns/factory.md`
 
-In [patterns/factory.md](../../docs/sections/software-dev/patterns/factory.md#L60-L62):
+In [patterns/factory.md](../../../docs/sections/software-dev/patterns/factory.md#L60-L62):
 
 > *"A classification model needs a classification loss: pair `nn.CrossEntropyLoss` with a single-output regression model and the loss is always zero. The model trains on nothing, without an error."*
 
@@ -64,7 +64,7 @@ In [patterns/factory.md](../../docs/sections/software-dev/patterns/factory.md#L6
 
 ### 1.4. `zarr.open_array` API usage in `patterns/bridge.md`
 
-In [patterns/bridge.md](../../docs/sections/software-dev/patterns/bridge.md#L92-L96):
+In [patterns/bridge.md](../../../docs/sections/software-dev/patterns/bridge.md#L92-L96):
 
 ```python
     class ZarrReader(RasterReader):
@@ -78,7 +78,7 @@ In [patterns/bridge.md](../../docs/sections/software-dev/patterns/bridge.md#L92-
 
 ### 1.5. Missing `model.train()` and `model.eval()` in `howto/refactoring.md`
 
-In [howto/refactoring.md](../../docs/sections/software-dev/howto/refactoring.md#L156-L168) (and lines 413–425):
+In [howto/refactoring.md](../../../docs/sections/software-dev/howto/refactoring.md#L156-L168) (and lines 413–425):
 
 ```python
     def train(
@@ -100,7 +100,7 @@ In [howto/refactoring.md](../../docs/sections/software-dev/howto/refactoring.md#
 
 ### 1.6. Missing `random_state` in `train_test_split` in `howto/refactoring.md`
 
-In [howto/refactoring.md](../../docs/sections/software-dev/howto/refactoring.md#L114-L121) (and lines 388–397):
+In [howto/refactoring.md](../../../docs/sections/software-dev/howto/refactoring.md#L114-L121) (and lines 388–397):
 
 ```python
 def preprocess(
@@ -114,20 +114,20 @@ def preprocess(
 ```
 
 - **What's wrong:** `train_test_split` is called without `random_state`. Every call to `preprocess(data)` produces a different random split!
-- **Why it matters:** [testing_research_code.md](../../docs/sections/software-dev/testing_research_code.md#L60-L61) explicitly states: *"Good tests are quick, automated and reproducible: same result on every run, no dependence on random seeds"*. Yet in `howto/refactoring.md`, the refactored `preprocess()` is non-deterministic by default.
+- **Why it matters:** [testing_research_code.md](../../../docs/sections/software-dev/testing_research_code.md#L60-L61) explicitly states: *"Good tests are quick, automated and reproducible: same result on every run, no dependence on random seeds"*. Yet in `howto/refactoring.md`, the refactored `preprocess()` is non-deterministic by default.
 
 ### 1.7. Grammatical, Typo, and Formatting Issues Across Pages
 
-- [index.md](../../docs/sections/software-dev/index.md#L31): *"Continously"* → *"Continuously"*.
-- [index.md](../../docs/sections/software-dev/index.md#L36): *"Review by a more experienced developers/researchers"* → *"Review by a more experienced developer or researcher"* (as in `howto/code_review.md`).
-- [why_code_quality_matters.md](../../docs/sections/software-dev/why_code_quality_matters.md#L99): *"turns into core foundation"* → *"turns into the core foundation"*.
-- [why_code_quality_matters.md](../../docs/sections/software-dev/why_code_quality_matters.md#L139): *"A research project needs it ?"* (extra space before `?`) and *"until it's scope"* → *"until its scope"*.
-- [designing_for_change.md](../../docs/sections/software-dev/designing_for_change.md#L170): *"- Each modification"* → lowercase *"each modification"* after dash.
-- [designing_for_change.md](../../docs/sections/software-dev/designing_for_change.md#L275): *"is single new class"* → *"is a single new class"*.
-- [writing_readable_code.md](../../docs/sections/software-dev/writing_readable_code.md#L343): *"in a few minute?"* → *"in a few minutes?"*.
-- [testing_research_code.md](../../docs/sections/software-dev/testing_research_code.md#L74): *"for applied use cases (or even production concern)."* → *"for applied use cases (or production systems)."*
-- [testing_research_code.md](../../docs/sections/software-dev/testing_research_code.md#L94): *"If your preprocessing silently produced wrong values, how long will it take until you noticed?"* → tense mismatch (*"would it take until you noticed?"*).
-- [howto/first_tests.md](../../docs/sections/software-dev/howto/first_tests.md#L50): *"Create `src/core/preprocessing.py`, with two functions:"* — the code block immediately below actually defines **three** functions (`read_data`, `normalize`, `prepare_dataset`).
+- [index.md](../../../docs/sections/software-dev/index.md#L31): *"Continously"* → *"Continuously"*.
+- [index.md](../../../docs/sections/software-dev/index.md#L36): *"Review by a more experienced developers/researchers"* → *"Review by a more experienced developer or researcher"* (as in `howto/code_review.md`).
+- [why_code_quality_matters.md](../../../docs/sections/software-dev/why_code_quality_matters.md#L99): *"turns into core foundation"* → *"turns into the core foundation"*.
+- [why_code_quality_matters.md](../../../docs/sections/software-dev/why_code_quality_matters.md#L139): *"A research project needs it ?"* (extra space before `?`) and *"until it's scope"* → *"until its scope"*.
+- [designing_for_change.md](../../../docs/sections/software-dev/designing_for_change.md#L170): *"- Each modification"* → lowercase *"each modification"* after dash.
+- [designing_for_change.md](../../../docs/sections/software-dev/designing_for_change.md#L275): *"is single new class"* → *"is a single new class"*.
+- [writing_readable_code.md](../../../docs/sections/software-dev/writing_readable_code.md#L343): *"in a few minute?"* → *"in a few minutes?"*.
+- [testing_research_code.md](../../../docs/sections/software-dev/testing_research_code.md#L74): *"for applied use cases (or even production concern)."* → *"for applied use cases (or production systems)."*
+- [testing_research_code.md](../../../docs/sections/software-dev/testing_research_code.md#L94): *"If your preprocessing silently produced wrong values, how long will it take until you noticed?"* → tense mismatch (*"would it take until you noticed?"*).
+- [howto/first_tests.md](../../../docs/sections/software-dev/howto/first_tests.md#L50): *"Create `src/core/preprocessing.py`, with two functions:"* — the code block immediately below actually defines **three** functions (`read_data`, `normalize`, `prepare_dataset`).
 
 ______________________________________________________________________
 
@@ -135,7 +135,7 @@ ______________________________________________________________________
 
 ### 2.1. Learning Path Ordering: `writing_readable_code.md` Should Come Before `designing_for_change.md`
 
-Currently, the reading order in [SUMMARY.md](../../docs/SUMMARY.md#L18-L21) and [PLAN.md](../../planning/software-dev/PLAN.md#L94-L96) is:
+Currently, the reading order in [SUMMARY.md](../../../docs/SUMMARY.md#L18-L21) and [PLAN.md](PLAN.md#L94-L96) is:
 
 1. `why_code_quality_matters.md`
 2. `designing_for_change.md` (SOLID, ABCs, Polymorphism, Composition vs. Inheritance, Dependency Injection, Mermaid class diagrams)
@@ -150,7 +150,7 @@ Currently, the reading order in [SUMMARY.md](../../docs/SUMMARY.md#L18-L21) and 
 
 ### 2.2. Missing Content Planned in `PLAN.md`
 
-Comparing [PLAN.md](../../planning/software-dev/PLAN.md) against the actual pages reveals a few gaps where planned topics were dropped or only mentioned in passing:
+Comparing [PLAN.md](PLAN.md) against the actual pages reveals a few gaps where planned topics were dropped or only mentioned in passing:
 
 1. **Specifications as contracts (`designing_for_change.md`):**
     - `PLAN.md` (line 95) and the `description` front matter of [designing_for_change.md](../../docs/sections/software-dev/designing_for_change.md#L2) explicitly state: `description: SOLID principles, dependency injection and specifications, with ML examples.`
@@ -159,14 +159,14 @@ Comparing [PLAN.md](../../planning/software-dev/PLAN.md) against the actual page
 2. **"Read before the talks" framing (`index.md`):**
     - `PLAN.md` (line 93) specifies that `index.md` should include the *"read before the talks"* note (or context on how this section relates to the lab's tech talks), and `PLAN.md` (line 44) specifies *"Per-page 'Further reading' with the deck links"*. Neither appears in the pages (though omitting internal Google Drive deck links may have been an intentional change, the front matter of `designing_for_change.md` still advertises specifications when the section isn't there).
 3. **`howto/index.md` is completely bare:**
-    - [howto/index.md](../../docs/sections/software-dev/howto/index.md) has no front matter `description:` and no introductory sentence. Because it lacks a `description:` field in front matter, on the parent [software-dev/index.md](../../docs/sections/software-dev/index.md) page, every bullet has a description *except* the last one:
+    - [howto/index.md](../../../docs/sections/software-dev/howto/index.md) has no front matter `description:` and no introductory sentence. Because it lacks a `description:` field in front matter, on the parent [software-dev/index.md](../../../docs/sections/software-dev/index.md) page, every bullet has a description *except* the last one:
         - `- [Refactoring Research Code](refactoring_research_code.md): why and when to refactor, and how to do it safely.`
         - `- [How-to and guides](howto/index.md)` *(no description!)*
-    - **How to fix:** Add `description: step-by-step tutorials and guides for testing, refactoring and code review.` to `docs/sections/software-dev/howto/index.md` (and consider doing the same for `clusters/howto/index.md` and `python/howto/index.md`).
+    - **How to fix:** Add `description: step-by-step tutorials and guides for testing, refactoring and code review.` to `../../../docs/sections/software-dev/howto/index.md` (and consider doing the same for `clusters/howto/index.md` and `python/howto/index.md`).
 
 ### 2.3. Duplication Between `designing_for_change.md` and `patterns/strategy.md`
 
-- [designing_for_change.md](../../docs/sections/software-dev/designing_for_change.md#L71-L129) and [patterns/strategy.md](../../docs/sections/software-dev/patterns/strategy.md#L15-L60) use the **exact same `Trainer` + `DataSource(ABC)` + `Hdf5Source` / `GeoTiffSource` diagram and code**.
+- [designing_for_change.md](../../../docs/sections/software-dev/designing_for_change.md#L71-L129) and [patterns/strategy.md](../../../docs/sections/software-dev/patterns/strategy.md#L15-L60) use the **exact same `Trainer` + `DataSource(ABC)` + `Hdf5Source` / `GeoTiffSource` diagram and code**.
 - While cross-referencing a familiar example helps reduce cognitive load, having `strategy.md` repeat the same diagram and `DataSource` ABC makes the Strategy pattern feel indistinguishable from basic SOLID.
 - **Recommendation:** In `strategy.md`, briefly reference `DataSource` from `designing_for_change.md`, and make the primary class-based Strategy example something with **algorithmic/behavioral state** in ML—for example, a **Patch/Tile Normalizer** (e.g., `PerTileNormalizer` vs. `GlobalStatsNormalizer(mean, std)` vs. `PercentileClipNormalizer(low, high)`) or a **Missing Data Imputer** or **Loss Function Strategy**. That also makes the contrast with the stateless `Normalizer = Callable[[np.ndarray], np.ndarray]` section on the same page much clearer!
 
@@ -178,34 +178,34 @@ The section does a very good job avoiding generic enterprise Java examples (like
 
 ### 3.1. Address Stateful Preprocessing & Data Leakage in `howto/refactoring.md` and `howto/first_tests.md`
 
-- In [howto/first_tests.md](../../docs/sections/software-dev/howto/first_tests.md#L63-L69), `normalize(values)` computes `min(values)` and `max(values)` on the input list itself.
-- In [howto/refactoring.md](../../docs/sections/software-dev/howto/refactoring.md#L114-L121), `preprocess(data)` converts the whole dataframe to tensors and splits it.
+- In [howto/first_tests.md](../../../docs/sections/software-dev/howto/first_tests.md#L63-L69), `normalize(values)` computes `min(values)` and `max(values)` on the input list itself.
+- In [howto/refactoring.md](../../../docs/sections/software-dev/howto/refactoring.md#L114-L121), `preprocess(data)` converts the whole dataframe to tensors and splits it.
 - **Why it matters for ML researchers:** One of the most common scientific bugs in ML research code is **computing normalization statistics (`min`/`max` or `mean`/`std`) on the whole dataset before splitting**, or normalizing the test set using the test set's own `min`/`max` instead of the training set's statistics.
 - Adding a 2-sentence `!!! warning` or note in `testing_research_code.md` or `howto/refactoring.md` about testing that preprocessing statistics are fit *only* on `train` and applied to `val`/`test` would immediately resonate with ML researchers and reinforce *why* code structure affects scientific validity.
 
 ### 3.2. Overfit-One-Batch Test & Shape/Gradient Checks in `testing_research_code.md`
 
-- [testing_research_code.md](../../docs/sections/software-dev/testing_research_code.md#L76-L84) lists what to test in ML code, and [howto/refactoring.md](../../docs/sections/software-dev/howto/refactoring.md#L489-L504) has a great `test_trainer_reduces_the_loss()` test.
+- [testing_research_code.md](../../../docs/sections/software-dev/testing_research_code.md#L76-L84) lists what to test in ML code, and [howto/refactoring.md](../../../docs/sections/software-dev/howto/refactoring.md#L489-L504) has a great `test_trainer_reduces_the_loss()` test.
 - **What could be improved:**
     - Explicitly name the **"overfit a single batch" test** and **"gradient flow / non-zero gradient check"** in `testing_research_code.md`. In ML research, checking that a model can drive loss down on 1 tiny synthetic batch in 10–20 steps (and that all trainable parameters receive non-`None`, non-zero gradients) catches broken loss functions, detached computation graphs, wrong learning rates, and frozen-layer bugs (`requires_grad` typos like the one in `writing_readable_code.md` line 233).
     - Mention **shape typing / assertions** (`einops` or explicit `assert tensor.shape == (B, C, H, W)` at boundary points).
 
 ### 3.3. Terminology: "Tests vs. Validation" in `testing_research_code.md`
 
-- In [testing_research_code.md](../../docs/sections/software-dev/testing_research_code.md#L63-L70), there is a comparison table between **Tests** and **Validation** (meaning *runtime input validation / sanity checks*).
+- In [testing_research_code.md](../../../docs/sections/software-dev/testing_research_code.md#L63-L70), there is a comparison table between **Tests** and **Validation** (meaning *runtime input validation / sanity checks*).
 - **Why it can confuse ML readers:** In ML, "validation" almost universally means the **validation split / validation loop** (`val_loss`), which is discussed in the very next paragraph (`## What to test in ML code` — *"Checking its accuracy is evaluation..."*).
 - **How to fix:** Rename "Validation" in that table to **"Runtime validation (input checks)"** or **"Runtime checks"**, and explicitly note the distinction from ML model validation on a held-out set.
 
 ### 3.4. Clarify When to Use Functions vs. Classes in `howto/refactoring.md`
 
-- In [howto/refactoring.md](../../docs/sections/software-dev/howto/refactoring.md#L207-L234), `DataProcessorAndTrainer` is refactored into `preprocess()` (a function), `ModelTrainer` (a class), and `Experiment` (a class with `__init__` + a single method `run()`).
+- In [howto/refactoring.md](../../../docs/sections/software-dev/howto/refactoring.md#L207-L234), `DataProcessorAndTrainer` is refactored into `preprocess()` (a function), `ModelTrainer` (a class), and `Experiment` (a class with `__init__` + a single method `run()`).
 - **Constructive critique:** A class that only has `__init__` and a single `run()` method (`Experiment`) is often pointed out in Python best practices (including the ArjanCodes videos linked in `python_programming_resources.md`!) as a class that could simply be a function `run_experiment(...)`, *unless* it needs to hold state or satisfy an interface.
 - Either turn `run_experiment(...)` into a function (which also shows researchers they don't need to wrap everything in a class!), or add a sentence explaining *why* `Experiment` is a class here (e.g., to hold experiment state, log artifacts, or be instantiated from a config object).
 
 ### 3.5. Connecting `patterns/factory.md` and `writing_readable_code.md` to Hydra / Pydantic Configs
 
-- The lab templates use **Pydantic** and **Hydra-style YAML configs** ([config_management.md](../../docs/sections/templates/config_management.md)).
-- In [writing_readable_code.md](../../docs/sections/software-dev/writing_readable_code.md#L169-L178) and [patterns/factory.md](../../docs/sections/software-dev/patterns/factory.md#L25-L34), the examples recommend module-level string constants (`RESNET50 = "resnet50"`, `ADAM = "adam"`).
+- The lab templates use **Pydantic** and **Hydra-style YAML configs** ([config_management.md](../../../docs/sections/templates/config_management.md)).
+- In [writing_readable_code.md](../../../docs/sections/software-dev/writing_readable_code.md#L169-L178) and [patterns/factory.md](../../../docs/sections/software-dev/patterns/factory.md#L25-L34), the examples recommend module-level string constants (`RESNET50 = "resnet50"`, `ADAM = "adam"`).
 - **What could be improved:**
     1. Mention `enum.StrEnum` (standard in Python 3.11+) or `typing.Literal["resnet50", "convnext_tiny", "vit_b16_128"]`. Unlike bare string constants (`model_type: str`), a `StrEnum` or `Literal` allows **both** Pydantic (when parsing YAML configs!) and `mypy` (when calling `load_model` in code) to reject invalid strings automatically!
     2. Briefly note how Factory/Registry relates to Hydra's `_target_` instantiation or the lab template's `ExperimentConfig`, so students using `lab-uv-template` know how the two connect.
@@ -236,7 +236,7 @@ However, the actual pages are inconsistent:
 
 ### 4.2. Admonition Type Casing and Titles
 
-Across `docs/sections/software-dev/`, admonition syntax varies between lowercase and capitalized types and titles:
+Across `../../../docs/sections/software-dev`, admonition syntax varies between lowercase and capitalized types and titles:
 
 - `!!! info` vs `!!! Info` vs `!!! Warning "Notice"` vs `!!! warning "Warning!"` vs `!!! Tip`
 - While Python-Markdown/Material is case-insensitive for admonition types (`info` vs `Info`), the rest of the repository (`coding-agents/`, `python/`) uses lowercase `!!! info`, `!!! warning`, `!!! tip`.

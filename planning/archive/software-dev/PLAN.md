@@ -29,10 +29,10 @@ The index states these up front as admonitions, like the coding-agents "Our appr
 
 ## Decisions
 
-- New topic section `docs/sections/software-dev/`, one Diátaxis type per page (as in `planning/archive/doc-restructure`).
-- Nav: explicit page list in `docs/SUMMARY.md`, after Python Development. Reading order is a learning path: readability before design, and testing and refactoring before
-    patterns. Refactoring depends on tests, not on patterns, and patterns are the most optional content.
-- Flow and tone match `docs/sections/coding-agents/` (the pages, which drifted from its plan):
+- New topic section `../../../docs/sections/software-dev`, one Diátaxis type per page (as in `planning/archive/doc-restructure`).
+- Nav: explicit page list in `../../../docs/SUMMARY.md`, after Python Development. Reading order is a learning path: readability before design, and testing and refactoring before
+  patterns. Refactoring depends on tests, not on patterns, and patterns are the most optional content.
+- Flow and tone match `../../../docs/sections/coding-agents` (the pages, which drifted from its plan):
     - Front matter `description:` as a short lowercase fragment, used by the `<!-- subpages -->` hook.
     - Index: short scope paragraph, "subjective recommendations" framing, "Our approach" admonitions, page list.
     - Condensed, scannable pages. Short sentences, no filler, no talk storytelling or jokes.
@@ -50,14 +50,14 @@ The index states these up front as admonitions, like the coding-agents "Our appr
     `coding-agents/`, which carries the dates; pages here link to it.
 - Deck code is screenshots: re-type it as copy-pasteable code blocks and check it runs.
 - Tooling matches the lab templates (`ruff`, pre-commit), not the decks (Flake8, Pylint, Black).
-- Long pages are broken up with Material built-ins (enabled in `properdocs.yml`, no new plugins):
+- Long pages are broken up with Material built-ins (enabled in `../../../properdocs.yml`, no new plugins):
     - Content tabs (`pymdownx.tabbed`) for example progressions (Bad, Better, Even better, Advanced).
         Explanations go inside their tab, ending with what the next tab fixes.
     - Mermaid diagrams for structure (Bridge class families, Pipeline flow).
     - `navigation.top` back-to-top button.
     - Explanation pages without code: card grids with icons (`pymdownx.emoji`) for key points, `!!! info`
         boxes for asides, `!!! quote` for one-liners, tables for comparisons, conceptual charts as inline SVG
-        (Mermaid `xychart` has no legend), shapes only (no units, no citation). Chart styles in `docs/css/extra.css`.
+      (Mermaid `xychart` has no legend), shapes only (no units, no citation). Chart styles in `../../../docs/css/extra.css`.
     - Pattern catalog split into `patterns/` (like `howto/`): `index.md` keeps the summary table, one page
         per pattern.
     - Collapsible blocks only for optional depth, never the main lesson. Code annotations deferred.
@@ -105,7 +105,7 @@ P1, P2: *How to write good code* parts 1 and 2. T: *Tests, Refactoring and Speci
 | 8.2   | `howto/refactoring.md`         | How-to      | "How to Refactor Research Code": worked example only, `DataProcessorAndTrainer` to `preprocess`, `ModelTrainer`, `Experiment`, in small tested steps, ending with Before/After tabs (T s24-25). ClimateSet case dropped |
 | 8.3   | `howto/code_review.md`         | How-to      | "How to Get Your Code Reviewed": automated pre-review (link templates and pre-commit), small PRs, asking for and giving review (P1 s20-22)                                                                              |
 
-Nav, in `docs/SUMMARY.md` after Python Development:
+Nav, in `../../../docs/SUMMARY.md` after Python Development:
 
 ```markdown
     - [🛠️ Writing Good Code](sections/software-dev/index.md)
@@ -128,10 +128,10 @@ superseded by `coding-agents/`.
     2b. Add the coding agents content to `index.md` and these three pages.
 3. Design patterns and pattern catalog.
 4. Testing and `howto/first_tests.md`.
-5. `howto/refactoring.md` and `howto/code_review.md`, cross-links from Home and `python_programming_resources.md`, `CHANGES.md`.
+5. `howto/refactoring.md` and `howto/code_review.md`, cross-links from Home and `python_programming_resources.md`, `../../../CHANGES.md`.
 
 ## Follow-ups
 
 - Visual treatment: done for all pages of the section.
-- Visual treatment of `docs/sections/coding-agents/`: done, see `planning/coding-agents/VISUAL_TREATMENT.md`.
+- Visual treatment of `../../../docs/sections/coding-agents`: done, see `../coding-agents`.
 - Grid cards: content longer than one sentence goes in bullet points; very short items stay a plain list.

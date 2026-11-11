@@ -1,6 +1,6 @@
-# Review of `docs/sections/software-dev/` ("Writing Good Code")
+# Review of `../../../docs/sections/software-dev` ("Writing Good Code")
 
-**Reviewer:** Claude. Read all 16 pages, `planning/software-dev/PLAN.md`, `ARGON_REVIEW.md` and `CAIRN_REVIEW.md`.
+**Reviewer:** Claude. Read all 16 pages, `PLAN.md`, `ARGON_REVIEW.md` and `CAIRN_REVIEW.md`.
 
 **Method:** Disputed technical claims were checked by execution, not by reasoning: torch 2.2.1, 2.6.0, 2.8.0 and 2.10.0 (CPU), timm 1.0.22 source, pytest. The tutorial's failure output and the refactoring example's determinism were run. Talks were not consulted.
 

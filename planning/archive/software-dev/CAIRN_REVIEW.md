@@ -1,8 +1,8 @@
-# Review of `docs/sections/software-dev/` ("Writing Good Code")
+# Review of `../../../docs/sections/software-dev` ("Writing Good Code")
 
 **Reviewer:** Cairn (independent review; `ARGON_REVIEW.md` read after drafting findings, cross-references added below).
 
-**Method:** Read all 16 pages and `planning/software-dev/PLAN.md`; checked the talks' absence is not a problem (content judged on its own); ran `properdocs build` (clean, no broken links or anchors); verified the `autoregistry` API claims against its documentation; verified Python/PyTorch behavior claims by reasoning against the APIs. The page presentations were not available, and none of the findings depend on them.
+**Method:** Read all 16 pages and `PLAN.md`; checked the talks' absence is not a problem (content judged on its own); ran `properdocs build` (clean, no broken links or anchors); verified the `autoregistry` API claims against its documentation; verified Python/PyTorch behavior claims by reasoning against the APIs. The page presentations were not available, and none of the findings depend on them.
 
 **Goal under review:** an intro to advanced software practices for ML researchers (Masters/PhD, no formal SE training).
 
@@ -86,7 +86,7 @@ Current order: why → **designing_for_change** (ABCs, Liskov, dependency invers
 - The readability page's registry progression flows directly into `patterns/factory.md`, which cites it.
 - SOLID/composition flows directly into Strategy/Bridge, which reuse `DataSource` and the composition idea.
 
-The current order was inherited from the talks' running order (P1 s10-14 before s15-19), which is no longer a constraint since the docs are now the primary artifact. The swap requires updating `docs/SUMMARY.md`, `PLAN.md` (its "no plan drift" rule applies), and a few cross-link anchors, nothing more.
+The current order was inherited from the talks' running order (P1 s10-14 before s15-19), which is no longer a constraint since the docs are now the primary artifact. The swap requires updating `../../../docs/SUMMARY.md`, `PLAN.md` (its "no plan drift" rule applies), and a few cross-link anchors, nothing more.
 
 ### S2. "Specifications as contracts" is promised and absent (confirms Argon 2.2.1)
 
@@ -136,7 +136,7 @@ ______________________________________________________________________
 
 ### C2. Admonition casing and titles drift within the section (partially confirms Argon 4.2)
 
-Same section: `!!! info`, `!!! Info`, `!!! warning`, `!!! Warning`, `!!! Tip` all coexist; two boxes are titled `"Warning!"` with nothing added; the `!!! Warning "Notice"` disclaimer appears verbatim on four pages (index, designing, readable, howto/refactoring) but not on `patterns/*` or `first_tests.md`, which need it just as much. Keep the notice once on `index.md` (the pages readers hit first), give the two `"Warning!"` boxes descriptive titles, and pick one casing. Small correction to Argon: the claim that "the rest of the repository uses lowercase" is not accurate; `coding-agents/` uses `!!! Info` in places too. Pick one convention repo-wide or at least section-wide, and say which in `CONTRIBUTING.md`.
+Same section: `!!! info`, `!!! Info`, `!!! warning`, `!!! Warning`, `!!! Tip` all coexist; two boxes are titled `"Warning!"` with nothing added; the `!!! Warning "Notice"` disclaimer appears verbatim on four pages (index, designing, readable, howto/refactoring) but not on `patterns/*` or `first_tests.md`, which need it just as much. Keep the notice once on `index.md` (the pages readers hit first), give the two `"Warning!"` boxes descriptive titles, and pick one casing. Small correction to Argon: the claim that "the rest of the repository uses lowercase" is not accurate; `coding-agents/` uses `!!! Info` in places too. Pick one convention repo-wide or at least section-wide, and say which in `../../../CONTRIBUTING.md`.
 
 ### C3. Typos and small wording errors (verified line by line; Argon 1.7 list confirmed, additions marked +)
 

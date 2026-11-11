@@ -1,6 +1,6 @@
 # Coding Agents: Visual Treatment Plan
 
-Apply the `software-dev/` visual treatment (see `planning/software-dev/PLAN.md`, Decisions) to
+Apply the `software-dev/` visual treatment (see `../software-dev/PLAN.md`, Decisions) to
 `docs/sections/coding-agents/`. Content stays the same: layout only, plus typo fixes.
 
 ## Rules (from software-dev)
@@ -36,4 +36,4 @@ All pages: fix "in this can area" typo in the "Last reviewed" box.
 
 1. `index.md`, `understanding_coding_agents.md`, `what_to_delegate.md`
 2. `working_with_coding_agents.md`, `writing_agent_instructions.md`
-3. `learning_with_coding_agents.md`, `data_and_disclosure.md`, `CHANGES.md` line, mark follow-up done in `planning/software-dev/PLAN.md`
+3. `learning_with_coding_agents.md`, `data_and_disclosure.md`, `../../../CHANGES.md` line, mark follow-up done in `planning/software-dev/PLAN.md`

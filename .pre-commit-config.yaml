@@ -61,6 +61,7 @@ repos:
   hooks:
     - id: markdown-link-check
       args: ["-q", "--config", ".markdown-link-check.json"]
+      exclude: ^(planning/archive/)
 
 - repo: https://github.com/hukkin/mdformat
   rev: 1.0.0

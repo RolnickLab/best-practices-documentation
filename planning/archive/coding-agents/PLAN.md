@@ -23,7 +23,7 @@ reference pages apply it (e.g. the delegation table defaults to "your job" when 
 
 ## Decisions
 
-- New topic section, one Diátaxis type per page (matches `planning/archive/doc-restructure`).
+- New topic section, one Diátaxis type per page (matches `../doc-restructure`).
 - Vendor-neutral wording. Claude and Gemini appear as examples only; `AGENTS.md` is the generic case.
 - Time-sensitive material (METR numbers, hype, jobs, infrastructure annex) is not reproduced.
     It becomes a dated "Further reading" list of links.
@@ -34,7 +34,7 @@ reference pages apply it (e.g. the delegation table defaults to "your job" when 
 
 ## Structure
 
-Folder: `docs/sections/coding-agents/`. Nav entry in `docs/SUMMARY.md`, after Research Projects:
+Folder: `../../../docs/sections/coding-agents`. Nav entry in `docs/SUMMARY.md`, after Research Projects:
 
 Pages are listed explicitly, as in `clusters/`, because a glob would sort them alphabetically
 and break the reading order:
@@ -70,8 +70,8 @@ the last content review (a typo fix resets it), and adds a dependency plus CI `f
 ## Open questions
 
 - `data_and_disclosure.md`: based on the common ground of NeurIPS, ICML and ICLR 2026 policies
-    (`RESEARCH.md`). Default to the strictest rule (ICLR: disclose any use) when the venue is
-    unknown. Always tell readers to check their target venue's current policy.
+  (`RESEARCH.md`). Default to the strictest rule (ICLR: disclose any use) when the venue is
+  unknown. Always tell readers to check their target venue's current policy.
     - Answer: Default to strictest when unknown + check venue's current policy
 - Lab starter template for skills/instructions ("coming soon" in talk): link when it exists.
     - Answer : don't do anything for now, I'll add it later when done
@@ -88,7 +88,7 @@ Changes from the revised talk that affect pages already written:
     - Big picture: context improved (memory files, larger windows), global vision still weak.
     - Quotas: soften "never depend" to "do not rely on it near deadlines".
     - Further reading: replace links no longer in the talk (METR, Cursor, The Register,
-        C compiler) with the new ones (see `RESEARCH.md`).
+      C compiler) with the new ones (see `RESEARCH.md`).
 - `how_to_work_with_coding_agents.md`:
     - Step 1: modular design helps agents too; agents may edit or delete tests to pass them;
         abstract base class as a specification example.
