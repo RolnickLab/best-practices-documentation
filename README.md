@@ -122,9 +122,10 @@ Before committing, ensure the site builds correctly and passes linting checks ([
 make preview-docs
 ```
 
-#### 4. Create and merge a your Pull Request
+#### 4. Create and merge your Pull Request
 
-One the pull request is reviewed and merged, it will automatically be deployed to the live GitHub page.
+Merging the pull request does not deploy it. The live GitHub page is deployed when a maintainer releases a new
+version: `make bump` creates the release commit and tag, then `git push --follow-tags` triggers the deployment.
 
 ### Adding Dependencies
 
